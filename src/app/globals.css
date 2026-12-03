@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-jakarta: "Plus Jakarta Sans Variable";
+  --font-fraunces: "Fraunces Variable";
+  --font-sinhala: "Noto Sans Sinhala Variable";
+  --color-teal: #15343d;
+  --color-teal-dark: #0e252c;
+  --color-gold: #d8c09d;
+  --color-gold-muted: #c4a77d;
+  --color-ivory: #faf8f4;
+  --color-charcoal: #202529;
+  --color-terracotta: #c97860;
+  --color-terracotta-text: #a85a43; /* AA contrast on ivory/white */
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-teal);
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-gold-muted);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+button,
+a,
+[role="button"] {
+  cursor: pointer;
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#A85A43];
+  }
+  .eyebrow::before {
+    content: "";
+    @apply inline-block h-[3px] w-7 rounded-full bg-gradient-to-r from-[#C97860] to-[#D8C09D];
+  }
+  .eyebrow-light {
+    @apply eyebrow text-[#D8C09D];
+  }
+  .section-title {
+    @apply font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#202529];
+  }
+  .btn-primary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#15343D] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0E252C] hover:shadow-lg active:translate-y-0;
+  }
+  .btn-gold {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#D8C09D] px-6 py-3 text-sm font-bold text-[#15343D] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C4A77D] hover:shadow-xl active:translate-y-0;
+  }
+}
+
+/* Infinite brand marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+.marquee-wrap:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Hero slide progress */
+@keyframes progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.progress-fill {
+  transform-origin: left;
+  animation: progress-fill var(--slide-duration, 6s) linear forwards;
+}
+.paused .progress-fill {
+  animation-play-state: paused;
+}
+
+/* Ken Burns zoom on active hero slide */
+@keyframes ken-burns {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+.ken-burns {
+  animation: ken-burns 7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Soft floating for decorative swatches */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+}
+.float-y {
+  animation: float-y 5s ease-in-out infinite;
+}
+
+/* WhatsApp ring */
+@keyframes ring-ping {
+  0% { transform: scale(1); opacity: 0.55; }
+  80%, 100% { transform: scale(1.7); opacity: 0; }
+}
+.ring-ping {
+  animation: ring-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Painted underline for headings */
+.paint-underline {
+  background-image: linear-gradient(90deg, rgba(216, 192, 157, 0.75), rgba(201, 120, 96, 0.45));
+  background-repeat: no-repeat;
+  background-size: 100% 0.32em;
+  background-position: 0 88%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
