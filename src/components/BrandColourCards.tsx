@@ -4,7 +4,9 @@ import React, { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { Search, MessageCircle, ShoppingBag, Check, Blend, X, Minus, Plus, Palette } from "lucide-react";
-import { DULUX_COLOURS, DULUX_FAMILIES, DULUX_RANGES, type DuluxColour, type DuluxRange } from "@/data/dulux-colours";
+import { DULUX_COLOURS, DULUX_RANGES } from "@/data/dulux-colours";
+import { MULTILAC_COLOURS, MULTILAC_RANGES } from "@/data/multilac-colours";
+import { COLOUR_FAMILIES, type CardColour } from "@/data/colour-card-types";
 import { STORE_CONFIG, buildWhatsAppUrl } from "@/lib/config";
 import { useCart } from "@/lib/cart-context";
 import { Reveal } from "./motion/Reveal";
@@ -13,21 +15,56 @@ const PAGE = 48;
 const SIZES = ["1L", "4L", "10L", "20L"] as const;
 export const STUDIO_ADD_EVENT = "paintzone:studio-add";
 
+const CARDS = [
+  {
+    brand: "Dulux",
+    title: "Dulux Warna colour card",
+    colours: DULUX_COLOURS as CardColour[],
+    ranges: DULUX_RANGES as { id: string; note: string }[],
+    start: "Cool Blue",
+  },
+  {
+    brand: "Multilac",
+    title: "Multilac Trending Colours card",
+    colours: MULTILAC_COLOURS,
+    ranges: MULTILAC_RANGES,
+    start: "Neelam",
+  },
+] as const;
+
+type Brand = (typeof CARDS)[number]["brand"];
+const TOTAL = CARDS.reduce((a, c) => a + c.colours.length, 0);
+
 function isDark(hex: string) {
   const n = parseInt(hex.slice(1), 16);
   const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   return 0.2126 * r + 0.7152 * g + 0.0722 * b < 140;
 }
 
-export function DuluxColourCard() {
+export function BrandColourCards() {
   const { addItem, openDrawer } = useCart();
-  const [range, setRange] = useState<DuluxRange | "All">("All");
+  const [brand, setBrand] = useState<Brand>("Dulux");
+  const card = CARDS.find((c) => c.brand === brand) ?? CARDS[0];
+  const [range, setRange] = useState<string>("All");
   const [family, setFamily] = useState<string>("All");
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(PAGE);
-  const [selected, setSelected] = useState<DuluxColour>(
+  const [selected, setSelected] = useState<CardColour>(
     DULUX_COLOURS.find((c) => c.name === "Cool Blue") ?? DULUX_COLOURS[0]
   );
+  const [selectedBrand, setSelectedBrand] = useState<Brand>("Dulux");
+
+  const switchBrand = (b: Brand) => {
+    if (b === brand) return;
+    const next = CARDS.find((c) => c.brand === b) ?? CARDS[0];
+    setBrand(b);
+    setRange("All");
+    setFamily("All");
+    setQuery("");
+    setLimit(PAGE);
+    setSelected(next.colours.find((c) => c.name === next.start) ?? next.colours[0]);
+    setSelectedBrand(b);
+  };
   const [size, setSize] = useState<(typeof SIZES)[number]>("4L");
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
@@ -35,24 +72,26 @@ export function DuluxColourCard() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return DULUX_COLOURS.filter(
+    return card.colours.filter(
       (c) =>
         (range === "All" || c.range === range) &&
         (family === "All" || c.family === family) &&
         (!q || c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q) || c.hex.toLowerCase().includes(q))
     );
-  }, [range, family, query]);
+  }, [card, range, family, query]);
 
   const familiesInView = useMemo(() => {
-    const inRange = DULUX_COLOURS.filter((c) => range === "All" || c.range === range);
-    return DULUX_FAMILIES.filter((f) => inRange.some((c) => c.family === f));
-  }, [range]);
+    const inRange = card.colours.filter((c) => range === "All" || c.range === range);
+    return COLOUR_FAMILIES.filter((f) => inRange.some((c) => c.family === f));
+  }, [card, range]);
 
   const shown = filtered.slice(0, limit);
-  const rangeNote = DULUX_RANGES.find((r) => r.id === selected.range)?.note ?? selected.range;
+  const selectedCard = CARDS.find((c) => c.brand === selectedBrand) ?? CARDS[0];
+  const rangeNote = selectedCard.ranges.find((r) => r.id === selected.range)?.note ?? selected.range;
 
-  const pick = (c: DuluxColour) => {
+  const pick = (c: CardColour) => {
     setSelected(c);
+    setSelectedBrand(brand);
     if (window.matchMedia("(max-width: 1023px)").matches) {
       previewRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -60,10 +99,10 @@ export function DuluxColourCard() {
 
   const message = [
     `Hello ${STORE_CONFIG.name} (Delgoda),`,
-    "I would like to ORDER this Dulux colour:",
+    `I would like to ORDER this ${selectedBrand} colour:`,
     "",
     `🎨 ${selected.name}${selected.code ? ` (${selected.code})` : ""}`,
-    `• Range: Dulux ${selected.range}`,
+    `• Range: ${selectedBrand} ${selected.range}`,
     `• Screen reference: ${selected.hex}`,
     `• Size: ${size}  |  Quantity: ${qty}`,
     "",
@@ -72,10 +111,10 @@ export function DuluxColourCard() {
 
   const addToCart = () => {
     addItem({
-      productId: `dulux-${selected.id}`,
+      productId: `${selectedBrand.toLowerCase()}-${selected.id}`,
       slug: "custom-colour",
-      name: `Dulux ${selected.range} — ${selected.name}`,
-      brand: "Dulux",
+      name: `${selectedBrand} ${selected.range} — ${selected.name}`,
+      brand: selectedBrand,
       image: "/images/colour-explorer-room.webp",
       size,
       colorName: `${selected.name}${selected.code ? ` ${selected.code}` : ""} · ${selected.hex}`,
@@ -90,7 +129,13 @@ export function DuluxColourCard() {
   const sendToStudio = () => {
     window.dispatchEvent(
       new CustomEvent(STUDIO_ADD_EVENT, {
-        detail: { id: `dulux-${selected.id}`, name: selected.name, family: "Dulux", hex: selected.hex, code: selected.code || "DULUX" },
+        detail: {
+          id: `${selectedBrand.toLowerCase()}-${selected.id}`,
+          name: `${selected.name} (${selectedBrand})`,
+          family: selectedBrand,
+          hex: selected.hex,
+          code: selected.code || selectedBrand.toUpperCase(),
+        },
       })
     );
     document.getElementById("colour-studio")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -102,18 +147,40 @@ export function DuluxColourCard() {
     }`;
 
   return (
-    <section id="dulux-colour-card" className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8 scroll-mt-24">
+    <section id="colour-cards" className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8 scroll-mt-24">
       <Reveal className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <span className="eyebrow">
-            <Palette className="h-3.5 w-3.5" /> Dulux Warna colour card
+            <Palette className="h-3.5 w-3.5" /> Official colour cards
           </span>
           <h2 className="section-title mt-2">
-            <span className="paint-underline">{DULUX_COLOURS.length} Dulux shades</span>, ready to order
+            <span className="paint-underline">{TOTAL}+ brand shades</span>, ready to order
           </h2>
           <p className="font-sinhala mt-2 max-w-2xl text-sm sm:text-base text-[#202529]/70">
-            Dulux වර්ණ පත්‍රයේ සියලුම වර්ණ මෙතනින් බලලා, ඔබේ බිත්තියට කොහොමද පේන්නේ කියලා බලලා, WhatsApp හරහා ඇණවුම් කරන්න.
+            Dulux සහ Multilac වර්ණ පත්‍රවල සියලුම වර්ණ මෙතනින් බලලා, ඔබේ බිත්තියට කොහොමද පේන්නේ කියලා බලලා, WhatsApp හරහා ඇණවුම් කරන්න.
           </p>
+        </div>
+        <div className="inline-flex self-start rounded-full bg-white p-1.5 shadow-md ring-1 ring-[#15343D]/10 sm:self-auto" role="tablist" aria-label="Colour card brand">
+          {CARDS.map((c) => {
+            const on = brand === c.brand;
+            return (
+              <button
+                key={c.brand}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                onClick={() => switchBrand(c.brand)}
+                className={`relative min-h-[44px] rounded-full px-5 text-sm font-bold transition-colors ${on ? "text-white" : "text-[#15343D] hover:bg-[#FAF8F4]"}`}
+              >
+                {on && (
+                  <motion.span layoutId="brand-card-pill" className="absolute inset-0 rounded-full bg-[#15343D]" transition={{ type: "spring", stiffness: 400, damping: 32 }} />
+                )}
+                <span className="relative">
+                  {c.brand} <span className={`text-xs font-semibold ${on ? "text-[#D8C09D]" : "text-[#202529]/50"}`}>{c.colours.length}</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
       </Reveal>
 
@@ -124,7 +191,7 @@ export function DuluxColourCard() {
             <div className="relative aspect-[16/11] bg-[#FAF8F4]">
               <Image
                 src="/images/colour-explorer-room.webp"
-                alt={`Room preview painted in Dulux ${selected.name}`}
+                alt={`Room preview painted in ${selectedBrand} ${selected.name}`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
@@ -157,7 +224,9 @@ export function DuluxColourCard() {
                   style={{ backgroundColor: selected.hex }}
                 />
                 <div className="min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#A85A43]">Dulux · {selected.range}</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#A85A43]">
+                    {selectedBrand} · {selected.range}
+                  </p>
                   <h3 className="font-display truncate text-2xl font-semibold text-[#202529]">{selected.name}</h3>
                   <p className="font-mono text-xs text-[#202529]/60">
                     {selected.code ? `${selected.code} · ` : ""}
@@ -224,7 +293,7 @@ export function DuluxColourCard() {
                 </button>
               </div>
               <p className="text-[11px] leading-relaxed text-[#202529]/55">
-                Colours shown are screen approximations of the printed Dulux card. Final shade is confirmed at our tinting machine.
+                Colours shown are screen approximations of the printed {selectedBrand} card. Final shade is confirmed at our tinting machine.
               </p>
             </div>
           </div>
@@ -241,8 +310,8 @@ export function DuluxColourCard() {
                 setQuery(e.target.value);
                 setLimit(PAGE);
               }}
-              placeholder="Search by colour name or code, e.g. Magnolia, 30YY…"
-              aria-label="Search Dulux colours"
+              placeholder={brand === "Dulux" ? "Search name or code, e.g. Magnolia, 30YY…" : "Search name or code, e.g. Neelam, MWGC-346…"}
+              aria-label={`Search ${brand} colours`}
               className="w-full rounded-full border border-[#15343D]/15 bg-white py-3 pl-11 pr-11 text-sm outline-none transition-shadow focus:border-[#15343D] focus:ring-2 focus:ring-[#D8C09D]"
             />
             {query && (
@@ -257,8 +326,8 @@ export function DuluxColourCard() {
             )}
           </div>
 
-          <div className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Dulux range">
-            {(["All", ...DULUX_RANGES.map((r) => r.id)] as const).map((r) => {
+          <div className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label={`${brand} range`}>
+            {["All", ...card.ranges.map((r) => r.id)].map((r) => {
               const on = range === r;
               return (
                 <button
