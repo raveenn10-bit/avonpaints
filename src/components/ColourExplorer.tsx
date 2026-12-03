@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { MessageCircle, Palette } from "lucide-react";
+import Link from "next/link";
+import { MessageCircle, Palette, Sparkles } from "lucide-react";
 import { COLOUR_EXPLORER_SWATCHES, type ColorSwatch } from "@/data/catalog";
 import { buildWhatsAppUrl } from "@/lib/config";
 
@@ -31,7 +32,7 @@ export function ColourExplorer() {
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#A85A43]">
               <Palette className="h-4 w-4" /> Interactive Colour Explorer
             </span>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-bold text-[#202529]">
+            <h2 className="font-display mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-[#202529]">
               Preview Wall Shades in Real Time
             </h2>
             <p className="mt-1 text-sm text-[#202529]/70">
@@ -136,6 +137,13 @@ export function ColourExplorer() {
             </div>
 
             <div className="space-y-3 pt-2">
+              <Link
+                href="/colours#colour-studio"
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border-2 border-[#15343D] bg-white py-3 text-sm font-semibold text-[#15343D] transition-colors hover:bg-[#D8C09D]/25"
+              >
+                <Sparkles className="h-4 w-4 text-[#A85A43]" />
+                <span>Create Your Own Colour</span>
+              </Link>
               <a
                 href={buildWhatsAppUrl(
                   `Hello Avon Paint & Hardware, I would like to inquire about mixing/ordering the colour "${selectedSwatch.name}" (${selectedSwatch.code} / ${selectedSwatch.hex}).`

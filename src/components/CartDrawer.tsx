@@ -47,12 +47,15 @@ export function CartDrawer() {
                 className="flex gap-3 rounded-2xl bg-white p-3 border border-[#15343D]/10 shadow-sm"
               >
                 <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-[#FAF8F4]">
-                  <Image src={item.image} alt={item.name} fill className="object-cover" />
+                  <Image src={item.image} alt={item.name} fill sizes="80px" className="object-cover" />
+                  {item.slug === "custom-colour" && (
+                    <span className="absolute inset-0" style={{ backgroundColor: item.colorHex }} aria-hidden="true" />
+                  )}
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-[11px] font-bold uppercase text-[#15343D]">{item.brand}</p>
                   <p className="text-sm font-bold text-[#202529] truncate">{item.name}</p>
-                  <p className="text-xs text-[#202529]/65 mt-0.5">
+                  <p className="line-clamp-2 text-xs text-[#202529]/65 mt-0.5">
                     {item.size} · {item.colorName}
                   </p>
                   <div className="mt-2 flex items-center justify-between">

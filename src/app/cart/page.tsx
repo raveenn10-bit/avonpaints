@@ -42,12 +42,15 @@ export default function CartPage() {
               className="flex items-center gap-4 rounded-[20px] bg-white p-4 border border-[#15343D]/10"
             >
               <div className="relative h-20 w-20 rounded-xl overflow-hidden bg-[#FAF8F4] shrink-0">
-                <Image src={item.image} alt={item.name} fill className="object-cover" />
+                <Image src={item.image} alt={item.name} fill sizes="80px" className="object-cover" />
+                  {item.slug === "custom-colour" && (
+                    <span className="absolute inset-0" style={{ backgroundColor: item.colorHex }} aria-hidden="true" />
+                  )}
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-bold uppercase text-[#15343D]">{item.brand}</p>
                 <p className="font-bold text-[#202529] truncate">{item.name}</p>
-                <p className="text-xs text-[#202529]/65">
+                <p className="line-clamp-2 text-xs text-[#202529]/65">
                   Size: {item.size} · Colour: {item.colorName}
                 </p>
               </div>
