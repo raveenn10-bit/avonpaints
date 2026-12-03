@@ -9,7 +9,7 @@ export function ScrollProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-[#C97860] via-[#D8C09D] to-[#A9B9AD]"
+      className="rainbow-bar fixed inset-x-0 top-0 z-[60] h-[3px] origin-left"
     />
   );
 }

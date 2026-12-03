@@ -4,16 +4,17 @@
 
 :root {
   --font-jakarta: "Plus Jakarta Sans Variable";
-  --font-fraunces: "Fraunces Variable";
+  --font-fraunces: "Outfit Variable";
   --font-sinhala: "Noto Sans Sinhala Variable";
-  --color-teal: #15343d;
-  --color-teal-dark: #0e252c;
-  --color-gold: #d8c09d;
-  --color-gold-muted: #c4a77d;
-  --color-ivory: #faf8f4;
-  --color-charcoal: #202529;
-  --color-terracotta: #c97860;
-  --color-terracotta-text: #a85a43; /* AA contrast on ivory/white */
+  --color-teal: #0A2463;
+  --color-teal-dark: #061846;
+  --color-gold: #FFC20E;
+  --color-gold-muted: #F5B400;
+  --color-ivory: #F4F7FC;
+  --color-charcoal: #0F172A;
+  --rainbow: linear-gradient(90deg, #e1251b 0%, #ff8a00 20%, #ffc20e 40%, #22a447 60%, #0a7cff 80%, #8e2de2 100%);
+  --color-terracotta: #E1251B;
+  --color-terracotta-text: #C4160F; /* AA contrast on ivory/white */
 }
 
 html {
@@ -47,24 +48,35 @@ a,
 
 @layer components {
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#A85A43];
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#C4160F];
   }
   .eyebrow::before {
     content: "";
-    @apply inline-block h-[3px] w-7 rounded-full bg-gradient-to-r from-[#C97860] to-[#D8C09D];
+    @apply inline-block h-[4px] w-8 rounded-full;
+    background: var(--rainbow);
   }
   .eyebrow-light {
-    @apply eyebrow text-[#D8C09D];
+    @apply eyebrow text-[#FFC20E];
   }
   .section-title {
-    @apply font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#202529];
+    @apply font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0A2463];
   }
   .btn-primary {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#15343D] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0E252C] hover:shadow-lg active:translate-y-0;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#0A2463] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#061846] hover:shadow-lg active:translate-y-0;
   }
   .btn-gold {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#D8C09D] px-6 py-3 text-sm font-bold text-[#15343D] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C4A77D] hover:shadow-xl active:translate-y-0;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#FFC20E] px-6 py-3 text-sm font-bold text-[#0A2463] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F5B400] hover:shadow-xl active:translate-y-0;
   }
+}
+
+.rainbow-bar {
+  background: var(--rainbow);
+}
+.text-rainbow {
+  background: var(--rainbow);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Infinite brand marquee */
@@ -121,7 +133,7 @@ a,
 
 /* Painted underline for headings */
 .paint-underline {
-  background-image: linear-gradient(90deg, rgba(216, 192, 157, 0.75), rgba(201, 120, 96, 0.45));
+  background-image: linear-gradient(90deg, rgba(255, 194, 14, 0.55), rgba(225, 37, 27, 0.35));
   background-repeat: no-repeat;
   background-size: 100% 0.32em;
   background-position: 0 88%;

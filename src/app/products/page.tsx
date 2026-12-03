@@ -41,25 +41,25 @@ function ProductsContent() {
           <span className="eyebrow">
             Product Catalogue
           </span>
-          <h1 className="font-display mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-[#202529]">All Products</h1>
+          <h1 className="font-display mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A]">All Products</h1>
         </div>
         <div className="flex items-center gap-2">
           <div className="relative flex-1 sm:w-72">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#202529]/45" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#0F172A]/45" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search paints, tools..."
-              className="w-full rounded-full border border-[#15343D]/15 bg-white pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#15343D]"
+              className="w-full rounded-full border border-[#0A2463]/15 bg-white pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2463]"
             />
           </div>
           <button
             type="button"
             onClick={() => setMobileFiltersOpen(true)}
-            className="lg:hidden inline-flex items-center gap-1.5 rounded-full bg-[#15343D] px-4 py-2.5 text-xs font-semibold text-white"
+            className="lg:hidden inline-flex items-center gap-1.5 rounded-full bg-[#0A2463] px-4 py-2.5 text-xs font-semibold text-white"
           >
-            <SlidersHorizontal className="h-4 w-4 text-[#D8C09D]" />
+            <SlidersHorizontal className="h-4 w-4 text-[#FFC20E]" />
             <span>Filter</span>
           </button>
         </div>
@@ -67,8 +67,8 @@ function ProductsContent() {
 
       <div className="grid gap-8 lg:grid-cols-12">
         <aside className="hidden lg:block lg:col-span-3 space-y-6">
-          <div className="rounded-[20px] bg-white p-5 border border-[#15343D]/10">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-[#15343D] mb-3">
+          <div className="rounded-[20px] bg-white p-5 border border-[#0A2463]/10">
+            <h2 className="text-xs font-bold uppercase tracking-widest text-[#0A2463] mb-3">
               Categories
             </h2>
             <div className="space-y-1.5">
@@ -76,7 +76,7 @@ function ProductsContent() {
                 type="button"
                 onClick={() => setCategory("all")}
                 className={`block w-full text-left rounded-xl px-3 py-2 text-sm font-medium ${
-                  category === "all" ? "bg-[#15343D] text-white" : "hover:bg-[#FAF8F4]"
+                  category === "all" ? "bg-[#0A2463] text-white" : "hover:bg-[#F4F7FC]"
                 }`}
               >
                 All Categories
@@ -87,7 +87,7 @@ function ProductsContent() {
                   type="button"
                   onClick={() => setCategory(c.slug)}
                   className={`block w-full text-left rounded-xl px-3 py-2 text-sm font-medium ${
-                    category === c.slug ? "bg-[#15343D] text-white" : "hover:bg-[#FAF8F4]"
+                    category === c.slug ? "bg-[#0A2463] text-white" : "hover:bg-[#F4F7FC]"
                   }`}
                 >
                   {c.name}
@@ -96,8 +96,8 @@ function ProductsContent() {
             </div>
           </div>
 
-          <div className="rounded-[20px] bg-white p-5 border border-[#15343D]/10">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-[#15343D] mb-3">
+          <div className="rounded-[20px] bg-white p-5 border border-[#0A2463]/10">
+            <h2 className="text-xs font-bold uppercase tracking-widest text-[#0A2463] mb-3">
               Brands
             </h2>
             <div className="space-y-1.5">
@@ -105,7 +105,7 @@ function ProductsContent() {
                 type="button"
                 onClick={() => setBrand("all")}
                 className={`block w-full text-left rounded-xl px-3 py-2 text-sm font-medium ${
-                  brand === "all" ? "bg-[#15343D] text-white" : "hover:bg-[#FAF8F4]"
+                  brand === "all" ? "bg-[#0A2463] text-white" : "hover:bg-[#F4F7FC]"
                 }`}
               >
                 All Brands
@@ -117,8 +117,8 @@ function ProductsContent() {
                   onClick={() => setBrand(b.name)}
                   className={`block w-full text-left rounded-xl px-3 py-2 text-sm font-medium ${
                     brand.toLowerCase() === b.name.toLowerCase()
-                      ? "bg-[#15343D] text-white"
-                      : "hover:bg-[#FAF8F4]"
+                      ? "bg-[#0A2463] text-white"
+                      : "hover:bg-[#F4F7FC]"
                   }`}
                 >
                   {b.name}
@@ -130,8 +130,8 @@ function ProductsContent() {
 
         <div className="lg:col-span-9">
           {filtered.length === 0 ? (
-            <div className="rounded-[24px] bg-white p-12 text-center border border-[#15343D]/10">
-              <p className="text-lg font-bold text-[#202529]">No matching products found</p>
+            <div className="rounded-[24px] bg-white p-12 text-center border border-[#0A2463]/10">
+              <p className="text-lg font-bold text-[#0F172A]">No matching products found</p>
               <button
                 type="button"
                 onClick={() => {
@@ -139,7 +139,7 @@ function ProductsContent() {
                   setCategory("all");
                   setBrand("all");
                 }}
-                className="mt-4 rounded-full bg-[#15343D] px-5 py-2 text-xs font-semibold text-white"
+                className="mt-4 rounded-full bg-[#0A2463] px-5 py-2 text-xs font-semibold text-white"
               >
                 Reset Filters
               </button>
@@ -164,13 +164,13 @@ function ProductsContent() {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <p className="text-xs font-bold uppercase text-[#15343D] mb-2">Category</p>
+            <p className="text-xs font-bold uppercase text-[#0A2463] mb-2">Category</p>
             <div className="flex flex-wrap gap-2 mb-6">
               <button
                 type="button"
                 onClick={() => setCategory("all")}
                 className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
-                  category === "all" ? "bg-[#15343D] text-white" : "bg-[#FAF8F4]"
+                  category === "all" ? "bg-[#0A2463] text-white" : "bg-[#F4F7FC]"
                 }`}
               >
                 All
@@ -181,20 +181,20 @@ function ProductsContent() {
                   type="button"
                   onClick={() => setCategory(c.slug)}
                   className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
-                    category === c.slug ? "bg-[#15343D] text-white" : "bg-[#FAF8F4]"
+                    category === c.slug ? "bg-[#0A2463] text-white" : "bg-[#F4F7FC]"
                   }`}
                 >
                   {c.name}
                 </button>
               ))}
             </div>
-            <p className="text-xs font-bold uppercase text-[#15343D] mb-2">Brand</p>
+            <p className="text-xs font-bold uppercase text-[#0A2463] mb-2">Brand</p>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => setBrand("all")}
                 className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
-                  brand === "all" ? "bg-[#15343D] text-white" : "bg-[#FAF8F4]"
+                  brand === "all" ? "bg-[#0A2463] text-white" : "bg-[#F4F7FC]"
                 }`}
               >
                 All
@@ -206,8 +206,8 @@ function ProductsContent() {
                   onClick={() => setBrand(b.name)}
                   className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
                     brand.toLowerCase() === b.name.toLowerCase()
-                      ? "bg-[#15343D] text-white"
-                      : "bg-[#FAF8F4]"
+                      ? "bg-[#0A2463] text-white"
+                      : "bg-[#F4F7FC]"
                   }`}
                 >
                   {b.name}

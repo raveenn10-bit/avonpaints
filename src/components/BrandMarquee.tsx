@@ -11,7 +11,7 @@ export function BrandMarquee() {
           <div
             key={`${b.id}-${i}`}
             aria-hidden={i >= BRANDS.length}
-            className="flex items-center gap-3 rounded-full border border-[#15343D]/10 bg-white px-5 py-2.5 shadow-sm"
+            className="flex items-center gap-3 rounded-full border border-[#0A2463]/10 bg-white px-5 py-2.5 shadow-sm"
           >
             <span className="relative flex h-8 w-14 items-center justify-center">
               {b.logo ? (
@@ -25,7 +25,7 @@ export function BrandMarquee() {
                 </span>
               )}
             </span>
-            <span className="whitespace-nowrap text-sm font-semibold text-[#202529]">{b.name}</span>
+            <span className="whitespace-nowrap text-sm font-semibold text-[#0F172A]">{b.name}</span>
           </div>
         ))}
       </div>

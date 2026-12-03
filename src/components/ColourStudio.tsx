@@ -122,7 +122,7 @@ export function ColourStudio() {
   const [added, setAdded] = useState(false);
   const [copied, setCopied] = useState(false);
   const [saved, setSaved] = useState<SavedColour[]>([]);
-  const [pickerHex, setPickerHex] = useState("#C97860");
+  const [pickerHex, setPickerHex] = useState("#E1251B");
 
   useEffect(() => {
     try {
@@ -256,21 +256,21 @@ export function ColourStudio() {
 
   const chip = (on: boolean) =>
     `min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${
-      on ? "bg-[#15343D] text-white shadow-md" : "bg-[#FAF8F4] text-[#202529] hover:bg-[#D8C09D]/30"
+      on ? "bg-[#0A2463] text-white shadow-md" : "bg-[#F4F7FC] text-[#0F172A] hover:bg-[#FFC20E]/30"
     }`;
 
   return (
     <section id="colour-studio" className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8 scroll-mt-24">
-      <div className="relative overflow-hidden rounded-[28px] border border-[#15343D]/10 bg-white shadow-sm">
+      <div className="relative overflow-hidden rounded-[28px] border border-[#0A2463]/10 bg-white shadow-sm">
         {/* Header */}
-        <div className="relative overflow-hidden bg-[#15343D] px-5 py-8 sm:px-10 text-white">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#D8C09D]/15 blur-3xl" />
+        <div className="relative overflow-hidden bg-[#0A2463] px-5 py-8 sm:px-10 text-white">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#FFC20E]/15 blur-3xl" />
           <div className="relative flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <span className="eyebrow-light">
                 <Sparkles className="h-3.5 w-3.5" /> Paintzone Colour Studio
               </span>
-              <h2 className="font-display mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">
+              <h2 className="font-display mt-3 text-3xl sm:text-4xl font-bold tracking-tight">
                 Create your own colour
               </h2>
               <p className="font-sinhala mt-2 max-w-2xl text-sm sm:text-base text-white/75">
@@ -290,7 +290,7 @@ export function ColourStudio() {
         <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:p-10">
           {/* ---------- LEFT: live result ---------- */}
           <div className="min-w-0 lg:col-span-6 lg:sticky lg:top-24 self-start space-y-5">
-            <div className="relative overflow-hidden rounded-[22px] bg-[#FAF8F4] aspect-[16/10] shadow-md">
+            <div className="relative overflow-hidden rounded-[22px] bg-[#F4F7FC] aspect-[16/10] shadow-md">
               <Image
                 src="/images/colour-explorer-room.webp"
                 alt="Room preview showing your custom mixed wall colour"
@@ -319,7 +319,7 @@ export function ColourStudio() {
             <motion.div
               layout
               className="relative overflow-hidden rounded-[22px] p-5 sm:p-6 shadow-lg transition-colors duration-500"
-              style={{ backgroundColor: finalHex, color: onDark ? "#FFFFFF" : "#202529" }}
+              style={{ backgroundColor: finalHex, color: onDark ? "#FFFFFF" : "#0F172A" }}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
@@ -331,8 +331,8 @@ export function ColourStudio() {
                     value={colourName}
                     onChange={(e) => setColourName(e.target.value.slice(0, 40))}
                     placeholder="My Custom Shade"
-                    className={`font-display mt-1 w-full min-w-0 bg-transparent text-2xl sm:text-3xl font-semibold outline-none ${
-                      onDark ? "placeholder:text-white/60" : "placeholder:text-[#202529]/50"
+                    className={`font-display mt-1 w-full min-w-0 bg-transparent text-2xl sm:text-3xl font-bold outline-none ${
+                      onDark ? "placeholder:text-white/60" : "placeholder:text-[#0F172A]/50"
                     }`}
                   />
                 </div>
@@ -366,12 +366,12 @@ export function ColourStudio() {
 
             {saved.length > 0 && (
               <div>
-                <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#202529]/60">My saved colours</p>
+                <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#0F172A]/60">My saved colours</p>
                 <div className="flex flex-wrap gap-2">
                   {saved.map((s) => (
                     <span
                       key={s.hex}
-                      className="inline-flex items-center gap-2 rounded-full border border-[#15343D]/10 bg-[#FAF8F4] py-1 pl-1 pr-1.5 text-xs font-semibold text-[#202529]"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#0A2463]/10 bg-[#F4F7FC] py-1 pl-1 pr-1.5 text-xs font-semibold text-[#0F172A]"
                     >
                       <span className="h-6 w-6 rounded-full border border-black/10" style={{ backgroundColor: s.hex }} />
                       {s.name}
@@ -419,13 +419,13 @@ export function ColourStudio() {
                         title={`${s.name} ${s.hex}`}
                         aria-label={`Add ${s.name} to mix`}
                         className={`group relative aspect-square rounded-2xl border shadow-sm transition-shadow hover:shadow-lg ${
-                          inMix ? "border-[#15343D] ring-2 ring-[#15343D] ring-offset-2" : "border-black/10"
+                          inMix ? "border-[#0A2463] ring-2 ring-[#0A2463] ring-offset-2" : "border-black/10"
                         }`}
                         style={{ backgroundColor: s.hex }}
                       >
                         <span
                           className={`absolute inset-0 flex items-center justify-center rounded-2xl opacity-0 transition-opacity group-hover:opacity-100 ${
-                            luminance(s.hex) < 0.36 ? "text-white" : "text-[#202529]"
+                            luminance(s.hex) < 0.36 ? "text-white" : "text-[#0F172A]"
                           }`}
                         >
                           <Plus className="h-5 w-5" />
@@ -436,9 +436,9 @@ export function ColourStudio() {
                 </AnimatePresence>
               </motion.div>
 
-              <div className="mt-3 flex items-center gap-3 rounded-2xl border border-dashed border-[#15343D]/20 p-3">
-                <Pipette className="h-4 w-4 shrink-0 text-[#15343D]" aria-hidden="true" />
-                <label htmlFor="free-pick" className="text-xs font-semibold text-[#202529]/80">
+              <div className="mt-3 flex items-center gap-3 rounded-2xl border border-dashed border-[#0A2463]/20 p-3">
+                <Pipette className="h-4 w-4 shrink-0 text-[#0A2463]" aria-hidden="true" />
+                <label htmlFor="free-pick" className="text-xs font-semibold text-[#0F172A]/80">
                   Or pick any colour
                 </label>
                 <input
@@ -448,12 +448,12 @@ export function ColourStudio() {
                   onChange={(e) => setPickerHex(e.target.value)}
                   className="h-10 w-12 cursor-pointer rounded-lg border border-black/10 bg-transparent"
                 />
-                <button type="button" onClick={addPicked} className="ml-auto inline-flex min-h-[40px] items-center gap-1 rounded-full bg-[#15343D] px-4 text-xs font-semibold text-white hover:bg-[#0E252C]">
+                <button type="button" onClick={addPicked} className="ml-auto inline-flex min-h-[40px] items-center gap-1 rounded-full bg-[#0A2463] px-4 text-xs font-semibold text-white hover:bg-[#061846]">
                   <Plus className="h-3.5 w-3.5" /> Add
                 </button>
               </div>
               {mix.length >= MAX_INGREDIENTS && (
-                <p className="mt-2 text-xs text-[#A85A43]">Up to {MAX_INGREDIENTS} colours per mix — remove one to add another.</p>
+                <p className="mt-2 text-xs text-[#C4160F]">Up to {MAX_INGREDIENTS} colours per mix — remove one to add another.</p>
               )}
             </div>
 
@@ -469,12 +469,12 @@ export function ColourStudio() {
                       initial={{ opacity: 0, x: 20 }}
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: -20 }}
-                      className="flex items-center gap-3 rounded-2xl border border-[#15343D]/10 bg-[#FAF8F4] p-2.5"
+                      className="flex items-center gap-3 rounded-2xl border border-[#0A2463]/10 bg-[#F4F7FC] p-2.5"
                     >
                       <span className="h-10 w-10 shrink-0 rounded-xl border border-black/10" style={{ backgroundColor: m.swatch.hex }} />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-bold text-[#202529]">{m.swatch.name}</p>
-                        <p className="text-[11px] text-[#202529]/60">
+                        <p className="truncate text-sm font-bold text-[#0F172A]">{m.swatch.name}</p>
+                        <p className="text-[11px] text-[#0F172A]/60">
                           {Math.round((m.parts / totalParts) * 100)}% of mix
                         </p>
                       </div>
@@ -483,18 +483,18 @@ export function ColourStudio() {
                           type="button"
                           aria-label={`Less ${m.swatch.name}`}
                           onClick={() => setParts(m.swatch.hex, m.parts - 1)}
-                          className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#15343D] shadow-sm hover:bg-[#D8C09D]/40"
+                          className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0A2463] shadow-sm hover:bg-[#FFC20E]/40"
                         >
                           <Minus className="h-4 w-4" />
                         </button>
-                        <span className="w-12 text-center text-sm font-bold tabular-nums text-[#202529]">
+                        <span className="w-12 text-center text-sm font-bold tabular-nums text-[#0F172A]">
                           {m.parts} pt
                         </span>
                         <button
                           type="button"
                           aria-label={`More ${m.swatch.name}`}
                           onClick={() => setParts(m.swatch.hex, m.parts + 1)}
-                          className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#15343D] shadow-sm hover:bg-[#D8C09D]/40"
+                          className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0A2463] shadow-sm hover:bg-[#FFC20E]/40"
                         >
                           <Plus className="h-4 w-4" />
                         </button>
@@ -503,7 +503,7 @@ export function ColourStudio() {
                           aria-label={`Remove ${m.swatch.name}`}
                           disabled={mix.length === 1}
                           onClick={() => removeIngredient(m.swatch.hex)}
-                          className="ml-1 flex h-9 w-9 items-center justify-center rounded-full text-[#202529]/50 hover:bg-black/5 hover:text-[#A85A43] disabled:opacity-30"
+                          className="ml-1 flex h-9 w-9 items-center justify-center rounded-full text-[#0F172A]/50 hover:bg-black/5 hover:text-[#C4160F] disabled:opacity-30"
                         >
                           <X className="h-4 w-4" />
                         </button>
@@ -513,11 +513,11 @@ export function ColourStudio() {
                 </AnimatePresence>
               </ul>
 
-              <div className="mt-4 rounded-2xl border border-[#15343D]/10 p-4">
-                <div className="flex items-center justify-between text-xs font-semibold text-[#202529]/75">
+              <div className="mt-4 rounded-2xl border border-[#0A2463]/10 p-4">
+                <div className="flex items-center justify-between text-xs font-semibold text-[#0F172A]/75">
                   <span className="inline-flex items-center gap-1.5"><Moon className="h-3.5 w-3.5" /> Darker</span>
-                  <label htmlFor="shade" className="text-[#202529]">
-                    Light / Dark {shade !== 0 && <span className="text-[#A85A43]">({shade > 0 ? "+" : ""}{shade}%)</span>}
+                  <label htmlFor="shade" className="text-[#0F172A]">
+                    Light / Dark {shade !== 0 && <span className="text-[#C4160F]">({shade > 0 ? "+" : ""}{shade}%)</span>}
                   </label>
                   <span className="inline-flex items-center gap-1.5">Lighter <Sun className="h-3.5 w-3.5" /></span>
                 </div>
@@ -529,7 +529,7 @@ export function ColourStudio() {
                   step={5}
                   value={shade}
                   onChange={(e) => setShade(Number(e.target.value))}
-                  className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-full accent-[#15343D]"
+                  className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-full accent-[#0A2463]"
                   style={{ background: `linear-gradient(90deg, ${applyShade(baseHex, -60)}, ${baseHex}, ${applyShade(baseHex, 60)})` }}
                 />
               </div>
@@ -543,13 +543,13 @@ export function ColourStudio() {
                 <OptionGroup label="Finish" options={FINISHES} value={finish} onChange={setFinish} chip={chip} />
                 <OptionGroup label="Tin size" options={SIZES} value={size} onChange={setSize} chip={chip} />
                 <div>
-                  <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#202529]/60">Quantity</p>
-                  <div className="inline-flex items-center gap-1 rounded-full bg-[#FAF8F4] p-1">
-                    <button type="button" aria-label="Decrease quantity" onClick={() => setQty((q) => Math.max(1, q - 1))} className="flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm hover:bg-[#D8C09D]/40">
+                  <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#0F172A]/60">Quantity</p>
+                  <div className="inline-flex items-center gap-1 rounded-full bg-[#F4F7FC] p-1">
+                    <button type="button" aria-label="Decrease quantity" onClick={() => setQty((q) => Math.max(1, q - 1))} className="flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm hover:bg-[#FFC20E]/40">
                       <Minus className="h-4 w-4" />
                     </button>
                     <span className="w-10 text-center text-sm font-bold tabular-nums">{qty}</span>
-                    <button type="button" aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(99, q + 1))} className="flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm hover:bg-[#D8C09D]/40">
+                    <button type="button" aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(99, q + 1))} className="flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm hover:bg-[#FFC20E]/40">
                       <Plus className="h-4 w-4" />
                     </button>
                   </div>
@@ -558,20 +558,20 @@ export function ColourStudio() {
 
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="cust-name" className="mb-1.5 block text-xs font-semibold text-[#202529]/75">
-                    Your name <span className="font-normal text-[#202529]/50">(optional)</span>
+                  <label htmlFor="cust-name" className="mb-1.5 block text-xs font-semibold text-[#0F172A]/75">
+                    Your name <span className="font-normal text-[#0F172A]/50">(optional)</span>
                   </label>
                   <input
                     id="cust-name"
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value.slice(0, 60))}
                     autoComplete="name"
-                    className="w-full rounded-xl border border-[#15343D]/15 bg-white px-4 py-2.5 text-sm outline-none transition-shadow focus:border-[#15343D] focus:ring-2 focus:ring-[#D8C09D]"
+                    className="w-full rounded-xl border border-[#0A2463]/15 bg-white px-4 py-2.5 text-sm outline-none transition-shadow focus:border-[#0A2463] focus:ring-2 focus:ring-[#FFC20E]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="cust-phone" className="mb-1.5 block text-xs font-semibold text-[#202529]/75">
-                    Phone <span className="font-normal text-[#202529]/50">(optional)</span>
+                  <label htmlFor="cust-phone" className="mb-1.5 block text-xs font-semibold text-[#0F172A]/75">
+                    Phone <span className="font-normal text-[#0F172A]/50">(optional)</span>
                   </label>
                   <input
                     id="cust-phone"
@@ -580,7 +580,7 @@ export function ColourStudio() {
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value.slice(0, 20))}
                     autoComplete="tel"
-                    className="w-full rounded-xl border border-[#15343D]/15 bg-white px-4 py-2.5 text-sm outline-none transition-shadow focus:border-[#15343D] focus:ring-2 focus:ring-[#D8C09D]"
+                    className="w-full rounded-xl border border-[#0A2463]/15 bg-white px-4 py-2.5 text-sm outline-none transition-shadow focus:border-[#0A2463] focus:ring-2 focus:ring-[#FFC20E]"
                   />
                 </div>
               </div>
@@ -600,14 +600,14 @@ export function ColourStudio() {
                   type="button"
                   onClick={handleAddToCart}
                   className={`inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 ${
-                    added ? "bg-[#2F6B4F]" : "bg-[#15343D] hover:bg-[#0E252C]"
+                    added ? "bg-[#2F6B4F]" : "bg-[#0A2463] hover:bg-[#061846]"
                   }`}
                 >
-                  {added ? <Check className="h-5 w-5" /> : <ShoppingBag className="h-5 w-5 text-[#D8C09D]" />}
+                  {added ? <Check className="h-5 w-5" /> : <ShoppingBag className="h-5 w-5 text-[#FFC20E]" />}
                   {added ? "Added to cart" : "Add to cart"}
                 </button>
               </div>
-              <p className="mt-3 text-[11px] leading-relaxed text-[#202529]/60">
+              <p className="mt-3 text-[11px] leading-relaxed text-[#0F172A]/60">
                 Our tinting team will match your mix to the closest machine-tinted shade and confirm before mixing. Screen colours may differ slightly from real paint.
               </p>
             </div>
@@ -621,12 +621,12 @@ export function ColourStudio() {
 function StepTitle({ n, title, si }: { n: number; title: string; si: string }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#D8C09D] text-sm font-bold text-[#15343D]">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FFC20E] text-sm font-bold text-[#0A2463]">
         {n}
       </span>
       <div>
-        <h3 className="text-base font-bold text-[#202529]">{title}</h3>
-        <p className="font-sinhala text-xs text-[#A85A43]">{si}</p>
+        <h3 className="text-base font-bold text-[#0F172A]">{title}</h3>
+        <p className="font-sinhala text-xs text-[#C4160F]">{si}</p>
       </div>
     </div>
   );
@@ -647,7 +647,7 @@ function OptionGroup<T extends string>({
 }) {
   return (
     <div>
-      <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#202529]/60">{label}</p>
+      <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#0F172A]/60">{label}</p>
       <div className="flex flex-wrap gap-2">
         {options.map((o) => (
           <button key={o} type="button" onClick={() => onChange(o)} aria-pressed={value === o} className={chip(value === o)}>

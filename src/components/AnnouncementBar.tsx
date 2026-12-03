@@ -4,24 +4,24 @@ import { STORE_CONFIG, buildWhatsAppUrl } from "@/lib/config";
 
 export function AnnouncementBar() {
   return (
-    <div className="bg-[#0E252C] text-[#FAF8F4] text-xs border-b border-white/10">
+    <div className="bg-[#061846] text-[#F4F7FC] text-xs border-b border-white/10">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
-        <p className="font-sinhala tracking-wide text-[#D8C09D] truncate">
+        <p className="font-sinhala tracking-wide text-[#FFC20E] truncate">
           {STORE_CONFIG.taglineSinhala}
         </p>
         <div className="flex items-center gap-4 shrink-0">
           <a
             href={`tel:${STORE_CONFIG.primaryPhoneTel}`}
-            className="inline-flex items-center gap-1.5 text-white/90 hover:text-[#D8C09D] transition-colors"
+            className="inline-flex items-center gap-1.5 text-white/90 hover:text-[#FFC20E] transition-colors"
           >
-            <Phone className="h-3.5 w-3.5 text-[#D8C09D]" />
+            <Phone className="h-3.5 w-3.5 text-[#FFC20E]" />
             <span>{STORE_CONFIG.primaryPhone}</span>
           </a>
           <a
             href={buildWhatsAppUrl("Hello Paintzone.lk, I have an inquiry.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-medium text-[#D8C09D] hover:underline"
+            className="inline-flex items-center gap-1.5 font-medium text-[#FFC20E] hover:underline"
           >
             <MessageCircle className="h-3.5 w-3.5" />
             <span>WhatsApp</span>

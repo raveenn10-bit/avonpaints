@@ -8,15 +8,15 @@ export default function AboutPage() {
       <span className="eyebrow">
         About Us
       </span>
-      <h1 className="font-sinhala mt-2 text-3xl sm:text-4xl font-bold text-[#202529]">
+      <h1 className="font-sinhala mt-2 text-3xl sm:text-4xl font-bold text-[#0F172A]">
         ඔබේ නිවසේ වර්ණවත් වෙනසට අපිත් එක්ක එක්වන්න.
       </h1>
-      <p className="mt-4 text-base text-[#202529]/75 max-w-3xl leading-relaxed">
+      <p className="mt-4 text-base text-[#0F172A]/75 max-w-3xl leading-relaxed">
         Paintzone.lk at {STORE_CONFIG.address} serves homeowners, painters, and contractors with quality architectural coatings, woodcare finishes, waterproofing, painting accessories, and hardware essentials.
       </p>
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2">
-        <div className="overflow-hidden rounded-[24px] bg-white border border-[#15343D]/10 shadow-sm">
+        <div className="overflow-hidden rounded-[24px] bg-white border border-[#0A2463]/10 shadow-sm">
           <div className="relative aspect-[4/3]">
             <Image
               src="/images/storefront-enhanced.webp"
@@ -25,11 +25,11 @@ export default function AboutPage() {
               className="object-cover"
             />
           </div>
-          <div className="p-4 text-xs text-[#202529]/70">
+          <div className="p-4 text-xs text-[#0F172A]/70">
             Enhanced Storefront Visual Concept — 338/C, New Kandy Road, Delgoda.
           </div>
         </div>
-        <div className="overflow-hidden rounded-[24px] bg-white border border-[#15343D]/10 shadow-sm">
+        <div className="overflow-hidden rounded-[24px] bg-white border border-[#0A2463]/10 shadow-sm">
           <div className="relative aspect-[4/3]">
             <Image
               src="/images/showroom-interior.webp"
@@ -38,7 +38,7 @@ export default function AboutPage() {
               className="object-cover"
             />
           </div>
-          <div className="p-4 text-xs text-[#202529]/70">
+          <div className="p-4 text-xs text-[#0F172A]/70">
             Interior Showroom Visual Concept — organized paint &amp; wall filler shelves.
           </div>
         </div>
@@ -49,7 +49,7 @@ export default function AboutPage() {
           href={buildWhatsAppUrl("Hello Paintzone.lk!")}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center rounded-full bg-[#15343D] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0E252C]"
+          className="inline-flex items-center rounded-full bg-[#0A2463] px-6 py-3 text-sm font-semibold text-white hover:bg-[#061846]"
         >
           Message Us on WhatsApp
         </a>

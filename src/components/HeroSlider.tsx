@@ -64,9 +64,9 @@ const SLIDES: HeroSlide[] = [
 const SLIDE_MS = 6500;
 const EASE = [0.22, 1, 0.36, 1] as const;
 const SWATCHES = [
-  { hex: "#D8C09D", r: "-8deg", cls: "right-[14%] top-[16%] h-20 w-14" },
-  { hex: "#A9B9AD", r: "6deg", cls: "right-[6%] top-[34%] h-24 w-16" },
-  { hex: "#C97860", r: "-4deg", cls: "right-[18%] top-[48%] h-16 w-12" },
+  { hex: "#FFC20E", r: "-8deg", cls: "right-[14%] top-[16%] h-20 w-14" },
+  { hex: "#0A7CFF", r: "6deg", cls: "right-[6%] top-[34%] h-24 w-16" },
+  { hex: "#E1251B", r: "-4deg", cls: "right-[18%] top-[48%] h-16 w-12" },
 ];
 
 export function HeroSlider() {
@@ -95,7 +95,7 @@ export function HeroSlider() {
   return (
     <section className="relative w-full" aria-label="Featured promotions" aria-roledescription="carousel">
       <div
-        className={`relative w-full overflow-hidden bg-[#0E252C] h-[calc(100svh-7.5rem)] min-h-[540px] sm:h-[calc(100svh-6.25rem)] sm:min-h-[560px] max-h-[1100px] ${isPaused ? "paused" : ""}`}
+        className={`relative w-full overflow-hidden bg-[#061846] h-[calc(100svh-7.5rem)] min-h-[540px] sm:h-[calc(100svh-6.25rem)] sm:min-h-[560px] max-h-[1100px] ${isPaused ? "paused" : ""}`}
         style={{ ["--slide-duration" as string]: `${SLIDE_MS}ms` }}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
@@ -140,9 +140,9 @@ export function HeroSlider() {
                 className="block sm:hidden object-cover"
               />
             </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0E252C]/95 via-[#0E252C]/45 to-[#0E252C]/10 sm:bg-gradient-to-r sm:from-[#0E252C]/90 sm:via-[#0E252C]/45 sm:to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#061846]/95 via-[#061846]/45 to-[#061846]/10 sm:bg-gradient-to-r sm:from-[#061846]/90 sm:via-[#061846]/45 sm:to-transparent" />
             <div className="absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_55%,rgba(14,37,44,0.55)_100%)]" />
-            <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0E252C]/60 to-transparent" />
+            <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#061846]/60 to-transparent" />
           </div>
         ))}
 
@@ -173,9 +173,9 @@ export function HeroSlider() {
             >
               <motion.span
                 variants={{ hidden: { opacity: 0, y: reduce ? 0 : 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}
-                className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#D8C09D]/50 bg-[#D8C09D]/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D8C09D] backdrop-blur-sm"
+                className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#FFC20E]/50 bg-[#FFC20E]/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FFC20E] backdrop-blur-sm"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D8C09D]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FFC20E]" />
                 <span className="sm:hidden">Paintzone.lk · Delgoda</span>
                 <span className="hidden sm:inline">Paintzone.lk · Delgoda</span>
               </motion.span>
@@ -188,7 +188,7 @@ export function HeroSlider() {
               {slide.subtextSi && (
                 <motion.p
                   variants={{ hidden: { opacity: 0, y: reduce ? 0 : 18 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }}
-                  className="font-sinhala mt-4 max-w-xl text-sm sm:text-lg text-[#FAF8F4]/90 leading-relaxed"
+                  className="font-sinhala mt-4 max-w-xl text-sm sm:text-lg text-[#F4F7FC]/90 leading-relaxed"
                 >
                   {slide.subtextSi}
                 </motion.p>
@@ -224,7 +224,7 @@ export function HeroSlider() {
           <span className="text-[10px] font-semibold uppercase tracking-[0.3em]">Scroll</span>
           <span className="relative h-10 w-[2px] overflow-hidden rounded-full bg-white/20">
             <motion.span
-              className="absolute left-0 top-0 h-4 w-full rounded-full bg-[#D8C09D]"
+              className="absolute left-0 top-0 h-4 w-full rounded-full bg-[#FFC20E]"
               animate={reduce ? undefined : { y: [-16, 40] }}
               transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
             />
@@ -281,7 +281,7 @@ export function HeroSlider() {
                 }`}
               >
                 {idx === active && (
-                  <span key={`p-${active}`} className="progress-fill absolute inset-0 rounded-full bg-[#D8C09D]" />
+                  <span key={`p-${active}`} className="progress-fill absolute inset-0 rounded-full bg-[#FFC20E]" />
                 )}
               </span>
             </button>

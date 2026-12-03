@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/plus-jakarta-sans";
-import "@fontsource-variable/fraunces";
+import "@fontsource-variable/outfit";
 import "@fontsource-variable/noto-sans-sinhala";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart-context";
@@ -13,7 +13,7 @@ import { STORE_CONFIG } from "@/lib/config";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 
 export const viewport: Viewport = {
-  themeColor: "#15343D",
+  themeColor: "#FFFFFF",
 };
 
 export const metadata: Metadata = {
@@ -22,9 +22,9 @@ export const metadata: Metadata = {
   description:
     "Paintzone.lk at 338/C, New Kandy Road, Delgoda, Sri Lanka. Explore interior and exterior paints, wood coatings, waterproofing, brushes, rollers, and hardware essentials.",
   icons: {
-    icon: "/images/paintzone-mark.svg",
-    shortcut: "/images/paintzone-mark.svg",
-    apple: "/images/paintzone-mark.svg",
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/apple-icon.png",
   },
   openGraph: {
     title: `${STORE_CONFIG.name} — Delgoda, Sri Lanka`,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     locale: "en_LK",
     images: [
       {
-        url: "/images/paintzone-official-logo.jpeg",
+        url: "/images/paintzone-logo-og.png",
         width: 2048,
         height: 2048,
         alt: "Paintzone.lk — The Art of Luxury Spaces",
@@ -60,14 +60,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html lang="en">
-      <body className="font-sans antialiased bg-[#FAF8F4] text-[#202529] min-h-screen flex flex-col">
+      <body className="font-sans antialiased bg-[#F4F7FC] text-[#0F172A] min-h-screen flex flex-col">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-[#D8C09D] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#15343D]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-[#FFC20E] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#0A2463]"
         >
           Skip to content
         </a>

@@ -35,25 +35,25 @@ export function QuickViewModal({
           type="button"
           onClick={onClose}
           aria-label="Close quick view"
-          className="absolute right-4 top-4 z-10 rounded-full bg-white/90 p-2 text-[#202529] shadow hover:bg-[#15343D] hover:text-white"
+          className="absolute right-4 top-4 z-10 rounded-full bg-white/90 p-2 text-[#0F172A] shadow hover:bg-[#0A2463] hover:text-white"
         >
           <X className="h-4 w-4" />
         </button>
 
-        <div className="relative aspect-square bg-[#FAF8F4]">
+        <div className="relative aspect-square bg-[#F4F7FC]">
           <Image src={product.image} alt={product.name} fill className="object-cover" />
         </div>
 
         <div className="flex flex-col justify-between p-6">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#15343D]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0A2463]">
               {product.brand} · {product.category}
             </span>
-            <h3 className="mt-1 text-xl font-bold text-[#202529]">{product.name}</h3>
-            <p className="mt-2 text-sm text-[#202529]/75 leading-relaxed">{product.shortDesc}</p>
+            <h3 className="mt-1 text-xl font-bold text-[#0F172A]">{product.name}</h3>
+            <p className="mt-2 text-sm text-[#0F172A]/75 leading-relaxed">{product.shortDesc}</p>
 
             <div className="mt-4">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#202529]/60">
+              <label className="text-xs font-semibold uppercase tracking-wider text-[#0F172A]/60">
                 Select Size
               </label>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -64,8 +64,8 @@ export function QuickViewModal({
                     onClick={() => setSize(s)}
                     className={`rounded-xl px-3 py-1.5 text-xs font-semibold border ${
                       activeSize === s
-                        ? "bg-[#15343D] text-white border-[#15343D]"
-                        : "bg-[#FAF8F4] border-[#15343D]/15"
+                        ? "bg-[#0A2463] text-white border-[#0A2463]"
+                        : "bg-[#F4F7FC] border-[#0A2463]/15"
                     }`}
                   >
                     {s}
@@ -75,7 +75,7 @@ export function QuickViewModal({
             </div>
 
             <div className="mt-4">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#202529]/60">
+              <label className="text-xs font-semibold uppercase tracking-wider text-[#0F172A]/60">
                 Colour: {activeColor.name}
               </label>
               <div className="mt-2 flex gap-2">
@@ -85,7 +85,7 @@ export function QuickViewModal({
                     type="button"
                     onClick={() => setColor(c)}
                     className={`h-7 w-7 rounded-full border ${
-                      activeColor.name === c.name ? "ring-2 ring-[#15343D] ring-offset-2" : ""
+                      activeColor.name === c.name ? "ring-2 ring-[#0A2463] ring-offset-2" : ""
                     }`}
                     style={{ backgroundColor: c.hex }}
                   />
@@ -96,7 +96,7 @@ export function QuickViewModal({
 
           <div className="mt-6 space-y-2.5">
             <div className="flex items-center gap-3">
-              <div className="flex items-center rounded-xl border border-[#15343D]/20">
+              <div className="flex items-center rounded-xl border border-[#0A2463]/20">
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
@@ -129,9 +129,9 @@ export function QuickViewModal({
                   });
                   onClose();
                 }}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#15343D] py-2.5 text-sm font-semibold text-white hover:bg-[#0E252C]"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#0A2463] py-2.5 text-sm font-semibold text-white hover:bg-[#061846]"
               >
-                <ShoppingBag className="h-4 w-4 text-[#D8C09D]" />
+                <ShoppingBag className="h-4 w-4 text-[#FFC20E]" />
                 <span>Add to Cart</span>
               </button>
             </div>
@@ -142,7 +142,7 @@ export function QuickViewModal({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#FAF8F4] border border-[#15343D]/20 py-2 text-xs font-semibold text-[#15343D]"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#F4F7FC] border border-[#0A2463]/20 py-2 text-xs font-semibold text-[#0A2463]"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>WhatsApp Inquiry</span>
@@ -150,7 +150,7 @@ export function QuickViewModal({
               <Link
                 href={`/products/${product.slug}`}
                 onClick={onClose}
-                className="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs font-semibold text-[#15343D] hover:underline"
+                className="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs font-semibold text-[#0A2463] hover:underline"
               >
                 Full Details
               </Link>

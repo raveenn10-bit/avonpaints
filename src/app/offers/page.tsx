@@ -11,8 +11,8 @@ export default function OffersPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="rounded-[24px] bg-[#15343D] p-8 sm:p-10 text-white mb-10">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#D8C09D]">
+      <div className="rounded-[24px] bg-[#0A2463] p-8 sm:p-10 text-white mb-10">
+        <span className="text-xs font-bold uppercase tracking-widest text-[#FFC20E]">
           In-Store &amp; WhatsApp Inquiries
         </span>
         <h1 className="font-sinhala mt-2 text-2xl sm:text-4xl font-bold">

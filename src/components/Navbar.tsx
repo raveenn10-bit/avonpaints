@@ -69,13 +69,13 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 text-white border-b border-white/10 transition-all duration-300 ${
-        scrolled ? "bg-[#0E252C]/85 shadow-lg shadow-black/10 backdrop-blur-xl" : "bg-[#15343D] shadow-md"
+      className={`sticky top-0 z-40 text-[#0A2463] transition-all duration-300 ${
+        scrolled ? "bg-white/90 shadow-lg shadow-[#0A2463]/10 backdrop-blur-xl" : "bg-white shadow-sm"
       }`}
     >
-      <div className={`mx-auto flex max-w-7xl transition-[height] duration-300 ${scrolled ? "h-14" : "h-16"} items-center justify-between gap-4 px-4 sm:px-6 lg:px-8`}>
+      <div className={`mx-auto flex max-w-7xl transition-[height] duration-300 ${scrolled ? "h-16" : "h-[72px]"} items-center justify-between gap-4 px-4 sm:px-6 lg:px-8`}>
         <Link href="/" className="shrink-0" aria-label="Paintzone.lk Home">
-          <BrandLogo />
+          <BrandLogo priority size={scrolled ? "sm" : "md"} />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1 text-sm font-medium" aria-label="Main">
@@ -87,13 +87,13 @@ export function Navbar() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={`relative rounded-full px-3 py-2 whitespace-nowrap transition-colors ${
-                  active ? "text-[#D8C09D]" : "text-white/85 hover:text-white"
+                  active ? "text-[#0A2463] font-semibold" : "text-[#0F172A]/70 hover:text-[#0A2463]"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 -z-10 rounded-full bg-white/10"
+                    className="absolute inset-0 -z-10 rounded-full bg-[#FFC20E]/30"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -109,25 +109,25 @@ export function Navbar() {
             onClick={() => setSearchOpen((v) => !v)}
             aria-label="Search products"
             aria-expanded={searchOpen}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0A2463]/5 hover:bg-[#0A2463]/10 transition-colors"
           >
-            <Search className="h-4 w-4 text-[#D8C09D]" />
+            <Search className="h-[18px] w-[18px] text-[#0A2463]" />
           </button>
 
           <button
             type="button"
             onClick={openDrawer}
             aria-label="Open shopping cart"
-            className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+            className="relative flex h-11 w-11 items-center justify-center rounded-full bg-[#0A2463]/5 hover:bg-[#0A2463]/10 transition-colors"
           >
-            <ShoppingBag className="h-4 w-4 text-[#D8C09D]" />
+            <ShoppingBag className="h-[18px] w-[18px] text-[#0A2463]" />
             {totalCount > 0 && (
               <motion.span
                 key={totalCount}
                 initial={{ scale: 0.4 }}
                 animate={{ scale: 1 }}
                 transition={{ type: "spring", stiffness: 500, damping: 15 }}
-                className="absolute -right-1 -top-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#D8C09D] px-1 text-[11px] font-bold text-[#15343D]">
+                className="absolute -right-1 -top-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#E1251B] px-1 text-[11px] font-bold text-white ring-2 ring-white">
                 {totalCount}
               </motion.span>
             )}
@@ -137,7 +137,7 @@ export function Navbar() {
             href={buildWhatsAppUrl("Hello Paintzone.lk, I would like a product quote.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#D8C09D] px-4 py-2 text-xs font-semibold text-[#15343D] hover:bg-[#C4A77D] transition-colors"
+            className="hidden sm:inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#0A2463] px-5 py-2 text-xs font-bold text-white shadow-md shadow-[#0A2463]/20 hover:bg-[#061846] transition-colors"
           >
             <MessageCircle className="h-4 w-4" />
             <span>WhatsApp Inquiry</span>
@@ -147,7 +147,7 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"
-            className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20"
+            className="lg:hidden flex h-11 w-11 items-center justify-center rounded-full bg-[#0A2463] text-white hover:bg-[#061846]"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -161,7 +161,7 @@ export function Navbar() {
           animate={{ height: "auto", opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
           transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="overflow-hidden border-t border-white/10 bg-[#0E252C]"
+          className="overflow-hidden border-t border-[#0A2463]/10 bg-[#F4F7FC]"
         >
         <div className="px-4 py-3">
           <form onSubmit={handleSearch} className="mx-auto flex max-w-2xl gap-2">
@@ -171,12 +171,12 @@ export function Navbar() {
               onChange={(e) => setQuery(e.target.value)}
               aria-label="Search products"
               placeholder="Search Dulux, Multilac, wall filler, brushes, waterproofing..."
-              className="w-full rounded-xl bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-[#D8C09D]"
+              className="w-full rounded-xl border border-[#0A2463]/15 bg-white px-4 py-2.5 text-sm text-[#0F172A] placeholder:text-[#0F172A]/45 focus:outline-none focus:ring-2 focus:ring-[#FFC20E]"
               autoFocus
             />
             <button
               type="submit"
-              className="rounded-xl bg-[#D8C09D] px-5 py-2.5 text-sm font-semibold text-[#15343D] hover:bg-[#C4A77D]"
+              className="rounded-xl bg-[#FFC20E] px-5 py-2.5 text-sm font-semibold text-[#0A2463] hover:bg-[#F5B400]"
             >
               Search
             </button>
@@ -199,19 +199,20 @@ export function Navbar() {
             exit={{ opacity: 0 }}
           />
           <motion.div
-            className="relative z-10 flex w-80 max-w-[85vw] flex-col bg-[#15343D] p-6 text-white shadow-2xl"
+            className="relative z-10 flex w-80 max-w-[85vw] flex-col overflow-y-auto bg-white p-6 text-[#0A2463] shadow-2xl"
             initial={{ x: "-100%" }}
             animate={{ x: 0 }}
             exit={{ x: "-100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 34 }}
           >
-            <div className="flex items-center justify-between pb-6 border-b border-white/10">
-              <BrandLogo />
+            <span aria-hidden="true" className="rainbow-bar absolute inset-x-0 top-0 h-1" />
+            <div className="flex items-center justify-between pb-5 border-b border-[#0A2463]/10">
+              <BrandLogo size="sm" />
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close menu"
-                className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/10"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0A2463]/5 hover:bg-[#0A2463]/10"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -228,8 +229,8 @@ export function Navbar() {
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
                     aria-current={isActive(link.href) ? "page" : undefined}
-                    className={`block rounded-xl px-3 py-2.5 text-base font-medium hover:bg-white/10 hover:text-[#D8C09D] ${
-                      isActive(link.href) ? "bg-white/10 text-[#D8C09D]" : ""
+                    className={`block rounded-xl px-3 py-2.5 text-base font-semibold hover:bg-[#FFC20E]/20 ${
+                      isActive(link.href) ? "bg-[#FFC20E]/30 text-[#0A2463]" : "text-[#0F172A]/80"
                     }`}
                   >
                     {link.label}
@@ -239,24 +240,24 @@ export function Navbar() {
               <Link
                 href="/categories"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-base font-medium hover:bg-white/10 hover:text-[#D8C09D]"
+                className="rounded-xl px-3 py-2.5 text-base font-semibold text-[#0F172A]/80 hover:bg-[#FFC20E]/20"
               >
                 Categories
               </Link>
               <Link
                 href="/cart"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-base font-medium hover:bg-white/10 hover:text-[#D8C09D]"
+                className="rounded-xl px-3 py-2.5 text-base font-semibold text-[#0F172A]/80 hover:bg-[#FFC20E]/20"
               >
                 Shopping Cart ({totalCount})
               </Link>
             </nav>
-            <div className="mt-auto pt-6 border-t border-white/10">
+            <div className="mt-auto pt-6 border-t border-[#0A2463]/10">
               <a
                 href={buildWhatsAppUrl("Hello Paintzone.lk, I need assistance.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#D8C09D] py-3 text-sm font-semibold text-[#15343D]"
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 text-sm font-bold text-white"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>WhatsApp Inquiry</span>
@@ -268,6 +269,7 @@ export function Navbar() {
       </AnimatePresence>,
           document.body
         )}
+      <span aria-hidden="true" className="rainbow-bar absolute inset-x-0 bottom-0 h-[3px]" />
     </header>
   );
 }
