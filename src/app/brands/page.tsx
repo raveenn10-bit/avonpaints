@@ -17,8 +17,17 @@ export default function BrandsPage() {
             href={`/products?brand=${encodeURIComponent(b.name)}`}
             className="rounded-[22px] bg-white border border-[#15343D]/10 p-6 shadow-sm hover:shadow-md transition-all"
           >
-            <div className="relative h-20 w-36 overflow-hidden rounded-xl bg-white">
-              <Image src={b.logo} alt={b.name} fill sizes="144px" className="object-contain object-left" />
+            <div className="relative flex h-20 w-36 items-center overflow-hidden rounded-xl bg-white">
+              {b.logo ? (
+                <Image src={b.logo} alt={b.name} fill sizes="144px" className="object-contain object-left" />
+              ) : (
+                <span
+                  className="flex h-14 min-w-14 items-center justify-center rounded-2xl px-3 text-xl font-black text-white shadow-sm"
+                  style={{ backgroundColor: b.accent }}
+                >
+                  {b.name.split(/\s+/).map((word) => word[0]).join("").slice(0, 3)}
+                </span>
+              )}
             </div>
             <h2 className="mt-4 text-xl font-bold text-[#202529]">{b.name}</h2>
             <p className="mt-1 text-sm text-[#202529]/70">{b.tagline}</p>

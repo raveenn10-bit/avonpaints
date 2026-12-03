@@ -17,7 +17,7 @@ export function Footer() {
             </p>
             <div className="mt-5 flex items-center gap-3">
               <a
-                href={buildWhatsAppUrl("Hello Avon Paint & Hardware!")}
+                href={buildWhatsAppUrl("Hello Paintzone.lk!")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-[#D8C09D] hover:bg-white/20"
@@ -40,7 +40,7 @@ export function Footer() {
               Categories
             </h3>
             <ul className="space-y-2.5 text-sm text-white/80">
-              {CATEGORIES.map((c) => (
+              {CATEGORIES.slice(0, 8).map((c) => (
                 <li key={c.slug}>
                   <Link href={`/products?category=${c.slug}`} className="hover:text-[#D8C09D]">
                     {c.name}
@@ -94,7 +94,7 @@ export function Footer() {
               <li className="flex items-center gap-2.5">
                 <MessageCircle className="h-4 w-4 text-[#D8C09D] shrink-0" />
                 <a
-                  href={buildWhatsAppUrl("Hello Avon Paint & Hardware!")}
+                  href={buildWhatsAppUrl("Hello Paintzone.lk!")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#D8C09D] hover:underline"
@@ -107,7 +107,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
-          <p>© {new Date().getFullYear()} {STORE_CONFIG.name}. Demo website — product listings &amp; pricing subject to in-store confirmation.</p>
+          <p>© {new Date().getFullYear()} {STORE_CONFIG.name}. Product availability and pricing are confirmed directly by our store.</p>
           <p>
             Designed &amp; Developed by{" "}
             <a

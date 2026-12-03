@@ -48,7 +48,7 @@ export function HowItWorks() {
 
         <Reveal className="mt-10 flex justify-center" delay={0.1}>
           <a
-            href={buildWhatsAppUrl("Hello Avon Paint & Hardware, I would like a quote.")}
+            href={buildWhatsAppUrl("Hello Paintzone.lk, I would like a quote.")}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-gold"

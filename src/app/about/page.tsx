@@ -12,7 +12,7 @@ export default function AboutPage() {
         ඔබේ නිවසේ වර්ණවත් වෙනසට අපිත් එක්ක එක්වන්න.
       </h1>
       <p className="mt-4 text-base text-[#202529]/75 max-w-3xl leading-relaxed">
-        Avon Paint &amp; Hardware at {STORE_CONFIG.address} serves homeowners, painters, and contractors with quality architectural coatings, woodcare finishes, waterproofing, painting accessories, and hardware essentials.
+        Paintzone.lk at {STORE_CONFIG.address} serves homeowners, painters, and contractors with quality architectural coatings, woodcare finishes, waterproofing, painting accessories, and hardware essentials.
       </p>
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2">
@@ -20,7 +20,7 @@ export default function AboutPage() {
           <div className="relative aspect-[4/3]">
             <Image
               src="/images/storefront-enhanced.webp"
-              alt="Avon Paint & Hardware enhanced storefront concept"
+              alt="Paintzone.lk enhanced storefront concept"
               fill
               className="object-cover"
             />
@@ -33,7 +33,7 @@ export default function AboutPage() {
           <div className="relative aspect-[4/3]">
             <Image
               src="/images/showroom-interior.webp"
-              alt="Avon Paint & Hardware interior showroom concept"
+              alt="Paintzone.lk interior showroom concept"
               fill
               className="object-cover"
             />
@@ -46,7 +46,7 @@ export default function AboutPage() {
 
       <div className="mt-8">
         <a
-          href={buildWhatsAppUrl("Hello Avon Paint & Hardware!")}
+          href={buildWhatsAppUrl("Hello Paintzone.lk!")}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center rounded-full bg-[#15343D] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0E252C]"

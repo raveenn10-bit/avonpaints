@@ -18,7 +18,7 @@ export function AnnouncementBar() {
             <span>{STORE_CONFIG.primaryPhone}</span>
           </a>
           <a
-            href={buildWhatsAppUrl("Hello Avon Paint & Hardware, I have an inquiry.")}
+            href={buildWhatsAppUrl("Hello Paintzone.lk, I have an inquiry.")}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 font-medium text-[#D8C09D] hover:underline"

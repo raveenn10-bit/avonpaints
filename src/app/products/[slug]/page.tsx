@@ -128,7 +128,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
 
             <a
               href={buildWhatsAppUrl(
-                `Hello Avon Paint & Hardware, I want to inquire about ${qty}x ${product.brand} ${product.name} (${size}, ${color.name}).`
+                `Hello Paintzone.lk, I want to inquire about ${qty}x ${product.brand} ${product.name} (${size}, ${color.name}).`
               )}
               target="_blank"
               rel="noopener noreferrer"

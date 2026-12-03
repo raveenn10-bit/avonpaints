@@ -4,9 +4,9 @@ import { ColourExplorer } from "@/components/ColourExplorer";
 import { ColourStudio } from "@/components/ColourStudio";
 
 export const metadata: Metadata = {
-  title: "Colour Explorer & Custom Colour Studio | Avon Paint & Hardware",
+  title: "Colour Explorer & Custom Colour Studio | Paintzone.lk",
   description:
-    "Preview wall shades and mix your own custom paint colour from our palettes, then order it on WhatsApp from Avon Paint & Hardware, Delgoda.",
+    "Preview wall shades and mix your own custom paint colour from our palettes, then order it on WhatsApp from Paintzone.lk, Delgoda.",
 };
 
 export default function ColoursPage() {

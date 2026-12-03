@@ -146,7 +146,7 @@ export function ColourExplorer() {
               </Link>
               <a
                 href={buildWhatsAppUrl(
-                  `Hello Avon Paint & Hardware, I would like to inquire about mixing/ordering the colour "${selectedSwatch.name}" (${selectedSwatch.code} / ${selectedSwatch.hex}).`
+                  `Hello Paintzone.lk, I would like to inquire about mixing/ordering the colour "${selectedSwatch.name}" (${selectedSwatch.code} / ${selectedSwatch.hex}).`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

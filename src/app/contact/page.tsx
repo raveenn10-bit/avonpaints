@@ -44,7 +44,7 @@ export default function ContactPage() {
           </div>
           <div className="pt-3 flex flex-wrap gap-3">
             <a
-              href={buildWhatsAppUrl("Hello Avon Paint & Hardware, I have a question.")}
+              href={buildWhatsAppUrl("Hello Paintzone.lk, I have a question.")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-[#15343D] px-5 py-2.5 text-sm font-semibold text-white"
@@ -66,7 +66,7 @@ export default function ContactPage() {
 
         <div className="lg:col-span-7 overflow-hidden rounded-[24px] border border-[#15343D]/10 min-h-[380px]">
           <iframe
-            title="Avon Paint & Hardware Map"
+            title="Paintzone.lk Map"
             src={STORE_CONFIG.googleMapsEmbedUrl}
             className="h-full w-full min-h-[380px] border-0"
             loading="lazy"

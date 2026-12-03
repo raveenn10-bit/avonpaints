@@ -74,7 +74,7 @@ export function Navbar() {
       }`}
     >
       <div className={`mx-auto flex max-w-7xl transition-[height] duration-300 ${scrolled ? "h-14" : "h-16"} items-center justify-between gap-4 px-4 sm:px-6 lg:px-8`}>
-        <Link href="/" className="shrink-0" aria-label="Avon Paint & Hardware Home">
+        <Link href="/" className="shrink-0" aria-label="Paintzone.lk Home">
           <BrandLogo />
         </Link>
 
@@ -134,7 +134,7 @@ export function Navbar() {
           </button>
 
           <a
-            href={buildWhatsAppUrl("Hello Avon Paint & Hardware, I would like a product quote.")}
+            href={buildWhatsAppUrl("Hello Paintzone.lk, I would like a product quote.")}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#D8C09D] px-4 py-2 text-xs font-semibold text-[#15343D] hover:bg-[#C4A77D] transition-colors"
@@ -253,7 +253,7 @@ export function Navbar() {
             </nav>
             <div className="mt-auto pt-6 border-t border-white/10">
               <a
-                href={buildWhatsAppUrl("Hello Avon Paint & Hardware, I need assistance.")}
+                href={buildWhatsAppUrl("Hello Paintzone.lk, I need assistance.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-[#D8C09D] py-3 text-sm font-semibold text-[#15343D]"

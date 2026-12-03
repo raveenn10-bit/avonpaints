@@ -37,7 +37,7 @@ const SLIDES: HeroSlide[] = [
     alt: "Premium architectural paint cans and buckets on studio platforms",
     headlineSi: "හොඳම වර්ණ. විශ්වාසනීය ගුණාත්මකභාවය.",
     ctaLabelSi: "අදම විමසන්න",
-    ctaHref: buildWhatsAppUrl("හෙලෝ Avon Paint & Hardware, මට තීන්ත මිල ගණන් දැනගැනීමට අවශ්‍යයි."),
+    ctaHref: buildWhatsAppUrl("හෙලෝ Paintzone.lk, මට තීන්ත මිල ගණන් දැනගැනීමට අවශ්‍යයි."),
     external: true,
   },
   {
@@ -176,8 +176,8 @@ export function HeroSlider() {
                 className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#D8C09D]/50 bg-[#D8C09D]/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D8C09D] backdrop-blur-sm"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-[#D8C09D]" />
-                <span className="sm:hidden">Avon · Delgoda</span>
-                <span className="hidden sm:inline">Avon Paint &amp; Hardware · Delgoda</span>
+                <span className="sm:hidden">Paintzone.lk · Delgoda</span>
+                <span className="hidden sm:inline">Paintzone.lk · Delgoda</span>
               </motion.span>
               <motion.h1
                 variants={{ hidden: { opacity: 0, y: reduce ? 0 : 28 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } } }}

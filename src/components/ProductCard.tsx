@@ -43,7 +43,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
   };
 
   const waUrl = buildWhatsAppUrl(
-    `Hello Avon Paint & Hardware, I would like to inquire about:
+    `Hello Paintzone.lk, I would like to inquire about:
 • ${product.brand} ${product.name}
 • Size: ${selectedSize}
 • Colour: ${selectedColor.name}`

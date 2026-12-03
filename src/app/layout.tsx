@@ -17,14 +17,28 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://paintzone.lk"),
   title: `${STORE_CONFIG.name} | Architectural Paints, Coatings & Hardware in Delgoda`,
   description:
-    "Avon Paint & Hardware at 338/C, New Kandy Road, Delgoda, Sri Lanka. Explore interior & exterior paints, wood coatings, waterproofing, brushes, rollers, and hardware essentials.",
+    "Paintzone.lk at 338/C, New Kandy Road, Delgoda, Sri Lanka. Explore interior and exterior paints, wood coatings, waterproofing, brushes, rollers, and hardware essentials.",
+  icons: {
+    icon: "/images/paintzone-mark.svg",
+    shortcut: "/images/paintzone-mark.svg",
+    apple: "/images/paintzone-mark.svg",
+  },
   openGraph: {
     title: `${STORE_CONFIG.name} — Delgoda, Sri Lanka`,
     description: STORE_CONFIG.taglineSinhala,
     type: "website",
     locale: "en_LK",
+    images: [
+      {
+        url: "/images/paintzone-official-logo.jpeg",
+        width: 2048,
+        height: 2048,
+        alt: "Paintzone.lk — The Art of Luxury Spaces",
+      },
+    ],
   },
 };
 

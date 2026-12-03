@@ -1,5 +1,5 @@
 export const STORE_CONFIG = {
-  name: "Avon Paint & Hardware",
+  name: "Paintzone.lk",
   taglineSinhala: "ඔබේ සියලුම තීන්ත සහ හාඩ්වෙයාර් අවශ්‍යතා සඳහා විශ්වාසනීය තේරීම.",
   address: "338/C, New Kandy Road, Delgoda, Sri Lanka",
   shortAddress: "338/C, New Kandy Road, Delgoda",
@@ -11,7 +11,7 @@ export const STORE_CONFIG = {
   email: "srimalranasinghe87@gmail.com",
   googleMapsUrl: "https://maps.app.goo.gl/QcNkJTBaL3GcftyR6?g_st=ic",
   googleMapsEmbedUrl:
-    "https://www.google.com/maps?q=Avon+Paint+%26+Hardware,+338/C+New+Kandy+Rd,+Delgoda,+Sri+Lanka&output=embed",
+    "https://www.google.com/maps?q=338/C+New+Kandy+Rd,+Delgoda,+Sri+Lanka&output=embed",
   verifiedHoursNote: "Open daily until 7:30 PM (verified via Google Maps listing; please call to confirm public holiday hours).",
   facebookUrl: "https://www.facebook.com/",
   developer: {

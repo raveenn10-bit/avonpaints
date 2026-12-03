@@ -30,7 +30,8 @@ interface CartContextValue {
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
-const STORAGE_KEY = "avon_paint_hardware_cart_v1";
+const STORAGE_KEY = "paintzone_cart_v1";
+const LEGACY_STORAGE_KEYS = ["painzone_cart_v1", "avon_paint_hardware_cart_v1"];
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
@@ -39,8 +40,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) setItems(JSON.parse(saved));
+      const saved =
+        localStorage.getItem(STORAGE_KEY) ??
+        LEGACY_STORAGE_KEYS.map((key) => localStorage.getItem(key)).find(Boolean);
+      if (saved) {
+        setItems(JSON.parse(saved));
+        localStorage.setItem(STORAGE_KEY, saved);
+      }
     } catch {
       // ignore storage errors
     }
@@ -84,14 +90,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const getWhatsAppOrderUrl = () => {
     if (items.length === 0) {
-      return buildWhatsAppUrl("Hello Avon Paint & Hardware, I would like to inquire about your paint and hardware products.");
+      return buildWhatsAppUrl("Hello Paintzone.lk, I would like to inquire about your paint and hardware products.");
     }
     const lines = items.map(
       (item, idx) =>
         `${idx + 1}. ${item.brand} ${item.name}
    Size: ${item.size} | Colour: ${item.colorName} | Qty: ${item.quantity}`
     );
-    const msg = `Hello Avon Paint & Hardware (Delgoda),
+    const msg = `Hello Paintzone.lk (Delgoda),
 I would like to request availability and pricing for the following items:
 
 ${lines.join("\n\n")}

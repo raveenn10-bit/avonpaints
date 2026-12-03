@@ -4,7 +4,7 @@ import { buildWhatsAppUrl } from "@/lib/config";
 export function WhatsAppFloat() {
   return (
     <a
-      href={buildWhatsAppUrl("Hello Avon Paint & Hardware, I would like to inquire about paints and hardware.")}
+      href={buildWhatsAppUrl("Hello Paintzone.lk, I would like to inquire about paints and hardware.")}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"

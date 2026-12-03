@@ -138,7 +138,7 @@ export function QuickViewModal({
             <div className="flex gap-2">
               <a
                 href={buildWhatsAppUrl(
-                  `Hello Avon Paint & Hardware, please quote ${qty}x ${product.brand} ${product.name} (${activeSize}, ${activeColor.name}).`
+                  `Hello Paintzone.lk, please quote ${qty}x ${product.brand} ${product.name} (${activeSize}, ${activeColor.name}).`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

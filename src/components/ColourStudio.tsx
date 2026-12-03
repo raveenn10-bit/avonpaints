@@ -79,8 +79,8 @@ function luminance(hex: string) {
 
 const ALL_SWATCHES: ColorSwatch[] = [
   ...COLOUR_EXPLORER_SWATCHES,
-  { id: "base-white", name: "Brilliant White", family: "Modern Greys", hex: "#FFFFFF", code: "AP-000" },
-  { id: "base-black", name: "Deep Black", family: "Modern Greys", hex: "#1B1B1B", code: "AP-999" },
+  { id: "base-white", name: "Brilliant White", family: "Modern Greys", hex: "#FFFFFF", code: "PZ-000" },
+  { id: "base-black", name: "Deep Black", family: "Modern Greys", hex: "#1B1B1B", code: "PZ-999" },
 ];
 
 const FAMILIES = Array.from(new Set(ALL_SWATCHES.map((s) => s.family)));
@@ -88,7 +88,8 @@ const FINISHES = ["Matt", "Silk / Sheen", "Semi-Gloss", "Gloss"] as const;
 const SURFACES = ["Interior", "Exterior"] as const;
 const SIZES = ["1L", "4L", "10L", "20L"] as const;
 const MAX_INGREDIENTS = 5;
-const SAVED_KEY = "avon_custom_colours_v1";
+const SAVED_KEY = "paintzone_custom_colours_v1";
+const LEGACY_SAVED_KEYS = ["painzone_custom_colours_v1", "avon_custom_colours_v1"];
 
 interface Ingredient {
   swatch: ColorSwatch;
@@ -125,7 +126,9 @@ export function ColourStudio() {
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(SAVED_KEY);
+      const raw =
+        localStorage.getItem(SAVED_KEY) ??
+        LEGACY_SAVED_KEYS.map((key) => localStorage.getItem(key)).find(Boolean);
       if (raw) setSaved(JSON.parse(raw));
     } catch {
       /* storage unavailable */
@@ -202,7 +205,7 @@ export function ColourStudio() {
   };
 
   const orderMessage = [
-    "Hello Avon Paint & Hardware (Delgoda),",
+    "Hello Paintzone.lk (Delgoda),",
     "I would like to ORDER a custom mixed paint colour:",
     "",
     `🎨 Colour name: ${displayName}`,
@@ -225,7 +228,7 @@ export function ColourStudio() {
       productId: `custom-${finalHex}-${finish}-${surface}`,
       slug: "custom-colour",
       name: `Custom Mixed Colour — ${displayName} (${surface}, ${finish})`,
-      brand: "Avon Colour Studio",
+      brand: "Paintzone Colour Studio",
       image: "/images/colour-explorer-room.webp",
       size,
       colorName: `${displayName} ${finalHex} · ${recipeText}${shadeText}`,
@@ -251,7 +254,7 @@ export function ColourStudio() {
           <div className="relative flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <span className="eyebrow-light">
-                <Sparkles className="h-3.5 w-3.5" /> Avon Colour Studio
+                <Sparkles className="h-3.5 w-3.5" /> Paintzone Colour Studio
               </span>
               <h2 className="font-display mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">
                 Create your own colour

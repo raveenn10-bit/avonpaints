@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { PRODUCTS } from "@/data/catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://avonpainthardware.lk";
+  const baseUrl = "https://paintzone.lk";
   const staticRoutes = ["", "/products", "/categories", "/brands", "/colours", "/offers", "/about", "/contact", "/cart"];
   return [
     ...staticRoutes.map((route) => ({

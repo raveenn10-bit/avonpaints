@@ -39,7 +39,7 @@ function ProductsContent() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
           <span className="eyebrow">
-            Catalogue (Demo Data)
+            Product Catalogue
           </span>
           <h1 className="font-display mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-[#202529]">All Products</h1>
         </div>

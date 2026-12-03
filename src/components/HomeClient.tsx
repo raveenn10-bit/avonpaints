@@ -90,7 +90,7 @@ export function HomeClient() {
           </Reveal>
 
           <Stagger className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {CATEGORIES.map((cat) => (
+            {CATEGORIES.slice(0, 8).map((cat) => (
               <StaggerItem key={cat.slug}>
               <Link
                 href={`/products?category=${cat.slug}`}
@@ -143,8 +143,17 @@ export function HomeClient() {
               href={`/products?brand=${encodeURIComponent(brand.name)}`}
               className="group flex h-full flex-col items-center justify-center rounded-[20px] bg-white border border-[#15343D]/10 p-5 text-center shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[#D8C09D] transition-all duration-300"
             >
-              <div className="relative mb-3 h-16 w-28 overflow-hidden rounded-xl bg-white">
-                <Image src={brand.logo} alt={brand.name} fill sizes="112px" className="object-contain transition-transform duration-300 group-hover:scale-110" />
+              <div className="relative mb-3 flex h-16 w-28 items-center justify-center overflow-hidden rounded-xl bg-white">
+                {brand.logo ? (
+                  <Image src={brand.logo} alt={brand.name} fill sizes="112px" className="object-contain transition-transform duration-300 group-hover:scale-110" />
+                ) : (
+                  <span
+                    className="flex h-14 min-w-14 items-center justify-center rounded-2xl px-3 text-lg font-black text-white transition-transform duration-300 group-hover:scale-105"
+                    style={{ backgroundColor: brand.accent }}
+                  >
+                    {brand.name.split(/\s+/).map((word) => word[0]).join("").slice(0, 3)}
+                  </span>
+                )}
               </div>
               <span className="text-sm font-bold text-[#202529] group-hover:text-[#15343D]">
                 {brand.name}
@@ -274,14 +283,14 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* Section 10: About Avon Paint & Hardware */}
+      {/* Section 10: About Paintzone.lk */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12 items-center">
           <Reveal className="lg:col-span-6 grid grid-cols-2 gap-4">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] shadow-md">
               <Image
                 src="/images/storefront-enhanced.webp"
-                alt="Avon Paint & Hardware Delgoda storefront visual concept"
+                alt="Paintzone.lk Delgoda storefront visual concept"
                 fill
                 sizes="(max-width: 1024px) 50vw, 25vw"
                 className="object-cover"
@@ -293,7 +302,7 @@ export function HomeClient() {
             <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] shadow-md mt-6">
               <Image
                 src="/images/showroom-interior.webp"
-                alt="Avon Paint & Hardware interior showroom visual concept"
+                alt="Paintzone.lk interior showroom visual concept"
                 fill
                 sizes="(max-width: 1024px) 50vw, 25vw"
                 className="object-cover"
@@ -306,13 +315,13 @@ export function HomeClient() {
 
           <Reveal className="lg:col-span-6" delay={0.1}>
             <span className="eyebrow">
-              About Avon Paint &amp; Hardware
+              About Paintzone.lk
             </span>
             <h2 className="font-sinhala mt-3 text-2xl sm:text-3xl font-bold text-[#202529] leading-snug">
               ඔබේ නිවසේ වර්ණවත් වෙනසට අපිත් එක්ක එක්වන්න.
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#202529]/75 leading-relaxed">
-              Located on New Kandy Road in Delgoda, Avon Paint &amp; Hardware brings together trusted architectural paint brands, surface preparation materials, and everyday hardware essentials in one accessible neighbourhood store.
+              Located on New Kandy Road in Delgoda, Paintzone.lk brings together trusted architectural paint brands, surface preparation materials, and everyday hardware essentials in one accessible neighbourhood store.
             </p>
             <ul className="mt-5 grid sm:grid-cols-2 gap-3 text-sm text-[#202529]">
               {[
@@ -336,7 +345,7 @@ export function HomeClient() {
                 Learn More About Us
               </Link>
               <a
-                href={buildWhatsAppUrl("Hello Avon Paint & Hardware, I need help choosing paint.")}
+                href={buildWhatsAppUrl("Hello Paintzone.lk, I need help choosing paint.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-[#15343D]/25 bg-white px-6 py-3 text-sm font-semibold text-[#15343D] hover:bg-[#FAF8F4]"
@@ -406,7 +415,7 @@ export function HomeClient() {
 
             <Reveal delay={0.1} className="lg:col-span-7 overflow-hidden rounded-[24px] border border-[#15343D]/10 min-h-[320px] shadow-sm">
               <iframe
-                title="Avon Paint & Hardware Delgoda Google Map"
+                title="Paintzone.lk Delgoda Google Map"
                 src={STORE_CONFIG.googleMapsEmbedUrl}
                 className="h-full w-full min-h-[320px] border-0"
                 loading="lazy"
