@@ -155,6 +155,20 @@ export function ColourStudio() {
 
   const visibleSwatches = family === "All" ? ALL_SWATCHES : ALL_SWATCHES.filter((s) => s.family === family);
 
+  useEffect(() => {
+    const onAdd = (e: Event) => {
+      const swatch = (e as CustomEvent<ColorSwatch>).detail;
+      if (!swatch?.hex) return;
+      setMix((prev) => {
+        if (prev.some((m) => m.swatch.hex === swatch.hex)) return prev;
+        const next = [...prev, { swatch, parts: 2 }];
+        return next.length > MAX_INGREDIENTS ? next.slice(next.length - MAX_INGREDIENTS) : next;
+      });
+    };
+    window.addEventListener("paintzone:studio-add", onAdd);
+    return () => window.removeEventListener("paintzone:studio-add", onAdd);
+  }, []);
+
   const addIngredient = (swatch: ColorSwatch) => {
     setMix((prev) => {
       const found = prev.find((m) => m.swatch.hex === swatch.hex);

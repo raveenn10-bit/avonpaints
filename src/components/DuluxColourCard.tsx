@@ -1,0 +1,370 @@
+"use client";
+
+import React, { useMemo, useRef, useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion } from "motion/react";
+import { Search, MessageCircle, ShoppingBag, Check, Blend, X, Minus, Plus, Palette } from "lucide-react";
+import { DULUX_COLOURS, DULUX_FAMILIES, DULUX_RANGES, type DuluxColour, type DuluxRange } from "@/data/dulux-colours";
+import { STORE_CONFIG, buildWhatsAppUrl } from "@/lib/config";
+import { useCart } from "@/lib/cart-context";
+import { Reveal } from "./motion/Reveal";
+
+const PAGE = 48;
+const SIZES = ["1L", "4L", "10L", "20L"] as const;
+export const STUDIO_ADD_EVENT = "paintzone:studio-add";
+
+function isDark(hex: string) {
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 140;
+}
+
+export function DuluxColourCard() {
+  const { addItem, openDrawer } = useCart();
+  const [range, setRange] = useState<DuluxRange | "All">("All");
+  const [family, setFamily] = useState<string>("All");
+  const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(PAGE);
+  const [selected, setSelected] = useState<DuluxColour>(
+    DULUX_COLOURS.find((c) => c.name === "Cool Blue") ?? DULUX_COLOURS[0]
+  );
+  const [size, setSize] = useState<(typeof SIZES)[number]>("4L");
+  const [qty, setQty] = useState(1);
+  const [added, setAdded] = useState(false);
+  const previewRef = useRef<HTMLDivElement>(null);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return DULUX_COLOURS.filter(
+      (c) =>
+        (range === "All" || c.range === range) &&
+        (family === "All" || c.family === family) &&
+        (!q || c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q) || c.hex.toLowerCase().includes(q))
+    );
+  }, [range, family, query]);
+
+  const familiesInView = useMemo(() => {
+    const inRange = DULUX_COLOURS.filter((c) => range === "All" || c.range === range);
+    return DULUX_FAMILIES.filter((f) => inRange.some((c) => c.family === f));
+  }, [range]);
+
+  const shown = filtered.slice(0, limit);
+  const rangeNote = DULUX_RANGES.find((r) => r.id === selected.range)?.note ?? selected.range;
+
+  const pick = (c: DuluxColour) => {
+    setSelected(c);
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      previewRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const message = [
+    `Hello ${STORE_CONFIG.name} (Delgoda),`,
+    "I would like to ORDER this Dulux colour:",
+    "",
+    `🎨 ${selected.name}${selected.code ? ` (${selected.code})` : ""}`,
+    `• Range: Dulux ${selected.range}`,
+    `• Screen reference: ${selected.hex}`,
+    `• Size: ${size}  |  Quantity: ${qty}`,
+    "",
+    "Please confirm price and availability. Thank you!",
+  ].join("\n");
+
+  const addToCart = () => {
+    addItem({
+      productId: `dulux-${selected.id}`,
+      slug: "custom-colour",
+      name: `Dulux ${selected.range} — ${selected.name}`,
+      brand: "Dulux",
+      image: "/images/colour-explorer-room.webp",
+      size,
+      colorName: `${selected.name}${selected.code ? ` ${selected.code}` : ""} · ${selected.hex}`,
+      colorHex: selected.hex,
+      quantity: qty,
+    });
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1500);
+    openDrawer();
+  };
+
+  const sendToStudio = () => {
+    window.dispatchEvent(
+      new CustomEvent(STUDIO_ADD_EVENT, {
+        detail: { id: `dulux-${selected.id}`, name: selected.name, family: "Dulux", hex: selected.hex, code: selected.code || "DULUX" },
+      })
+    );
+    document.getElementById("colour-studio")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const chip = (on: boolean) =>
+    `relative min-h-[40px] shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+      on ? "text-white" : "bg-[#FAF8F4] text-[#202529] hover:bg-[#D8C09D]/30"
+    }`;
+
+  return (
+    <section id="dulux-colour-card" className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8 scroll-mt-24">
+      <Reveal className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span className="eyebrow">
+            <Palette className="h-3.5 w-3.5" /> Dulux Warna colour card
+          </span>
+          <h2 className="section-title mt-2">
+            <span className="paint-underline">{DULUX_COLOURS.length} Dulux shades</span>, ready to order
+          </h2>
+          <p className="font-sinhala mt-2 max-w-2xl text-sm sm:text-base text-[#202529]/70">
+            Dulux වර්ණ පත්‍රයේ සියලුම වර්ණ මෙතනින් බලලා, ඔබේ බිත්තියට කොහොමද පේන්නේ කියලා බලලා, WhatsApp හරහා ඇණවුම් කරන්න.
+          </p>
+        </div>
+      </Reveal>
+
+      <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+        {/* ---------- Preview panel ---------- */}
+        <div ref={previewRef} className="min-w-0 scroll-mt-24 lg:col-span-5 lg:sticky lg:top-24 self-start">
+          <div className="overflow-hidden rounded-[24px] border border-[#15343D]/10 bg-white shadow-sm">
+            <div className="relative aspect-[16/11] bg-[#FAF8F4]">
+              <Image
+                src="/images/colour-explorer-room.webp"
+                alt={`Room preview painted in Dulux ${selected.name}`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+              <div
+                className="pointer-events-none absolute transition-colors duration-500"
+                style={{
+                  left: "14.8%",
+                  top: "10.3%",
+                  width: "44.8%",
+                  height: "70.3%",
+                  backgroundColor: selected.hex,
+                  mixBlendMode: "multiply",
+                  opacity: 0.9,
+                }}
+              />
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={selected.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25 }}
+                className="flex items-center gap-4 p-5"
+              >
+                <span
+                  className="h-16 w-16 shrink-0 rounded-2xl border border-black/10 shadow-inner"
+                  style={{ backgroundColor: selected.hex }}
+                />
+                <div className="min-w-0">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#A85A43]">Dulux · {selected.range}</p>
+                  <h3 className="font-display truncate text-2xl font-semibold text-[#202529]">{selected.name}</h3>
+                  <p className="font-mono text-xs text-[#202529]/60">
+                    {selected.code ? `${selected.code} · ` : ""}
+                    {selected.hex}
+                  </p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+            <p className="-mt-2 px-5 text-xs text-[#202529]/60">{rangeNote}</p>
+
+            <div className="space-y-4 p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Tin size">
+                  {SIZES.map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      aria-pressed={size === s}
+                      onClick={() => setSize(s)}
+                      className={`min-h-[40px] min-w-[48px] rounded-full px-3 text-xs font-semibold transition-colors ${
+                        size === s ? "bg-[#15343D] text-white" : "bg-[#FAF8F4] text-[#202529] hover:bg-[#D8C09D]/30"
+                      }`}
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </div>
+                <div className="inline-flex items-center gap-1 rounded-full bg-[#FAF8F4] p-1">
+                  <button type="button" aria-label="Decrease quantity" onClick={() => setQty((q) => Math.max(1, q - 1))} className="flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm hover:bg-[#D8C09D]/40">
+                    <Minus className="h-4 w-4" />
+                  </button>
+                  <span className="w-8 text-center text-sm font-bold tabular-nums">{qty}</span>
+                  <button type="button" aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(99, q + 1))} className="flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm hover:bg-[#D8C09D]/40">
+                    <Plus className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              <a
+                href={buildWhatsAppUrl(message)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 text-sm font-bold text-white shadow-lg shadow-[#25D366]/25 transition-all hover:-translate-y-0.5 hover:bg-[#1EBE5A]"
+              >
+                <MessageCircle className="h-5 w-5" /> Order {selected.name} on WhatsApp
+              </a>
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={addToCart}
+                  className={`flex min-h-[46px] items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-white transition-colors ${
+                    added ? "bg-[#2F6B4F]" : "bg-[#15343D] hover:bg-[#0E252C]"
+                  }`}
+                >
+                  {added ? <Check className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4 text-[#D8C09D]" />}
+                  {added ? "Added" : "Add to cart"}
+                </button>
+                <button
+                  type="button"
+                  onClick={sendToStudio}
+                  className="flex min-h-[46px] items-center justify-center gap-2 rounded-full border-2 border-[#15343D] px-4 text-sm font-semibold text-[#15343D] transition-colors hover:bg-[#D8C09D]/25"
+                >
+                  <Blend className="h-4 w-4" /> Mix in Studio
+                </button>
+              </div>
+              <p className="text-[11px] leading-relaxed text-[#202529]/55">
+                Colours shown are screen approximations of the printed Dulux card. Final shade is confirmed at our tinting machine.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* ---------- Browser ---------- */}
+        <div className="min-w-0 lg:col-span-7">
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#202529]/45" aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setLimit(PAGE);
+              }}
+              placeholder="Search by colour name or code, e.g. Magnolia, 30YY…"
+              aria-label="Search Dulux colours"
+              className="w-full rounded-full border border-[#15343D]/15 bg-white py-3 pl-11 pr-11 text-sm outline-none transition-shadow focus:border-[#15343D] focus:ring-2 focus:ring-[#D8C09D]"
+            />
+            {query && (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => setQuery("")}
+                className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full hover:bg-black/5"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+
+          <div className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Dulux range">
+            {(["All", ...DULUX_RANGES.map((r) => r.id)] as const).map((r) => {
+              const on = range === r;
+              return (
+                <button
+                  key={r}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => {
+                    setRange(r);
+                    setFamily("All");
+                    setLimit(PAGE);
+                  }}
+                  className={chip(on)}
+                >
+                  {on && (
+                    <motion.span layoutId="dulux-range-pill" className="absolute inset-0 rounded-full bg-[#15343D]" transition={{ type: "spring", stiffness: 400, damping: 32 }} />
+                  )}
+                  <span className="relative whitespace-nowrap">{r}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Colour family">
+            {["All", ...familiesInView].map((f) => (
+              <button
+                key={f}
+                type="button"
+                aria-pressed={family === f}
+                onClick={() => {
+                  setFamily(f);
+                  setLimit(PAGE);
+                }}
+                className={`min-h-[36px] shrink-0 whitespace-nowrap rounded-full border px-3.5 text-[11px] font-semibold transition-colors ${
+                  family === f
+                    ? "border-[#A85A43] bg-[#A85A43]/10 text-[#A85A43]"
+                    : "border-[#15343D]/10 bg-white text-[#202529]/75 hover:border-[#D8C09D]"
+                }`}
+              >
+                {f === "All" ? "All families" : f}
+              </button>
+            ))}
+          </div>
+
+          <p className="mt-4 text-xs font-medium text-[#202529]/60" aria-live="polite">
+            {filtered.length} colour{filtered.length === 1 ? "" : "s"}
+          </p>
+
+          <motion.ul layout className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-4 xl:grid-cols-5">
+            <AnimatePresence mode="popLayout">
+              {shown.map((c) => {
+                const on = c.id === selected.id;
+                return (
+                  <motion.li
+                    key={c.id}
+                    layout
+                    initial={{ opacity: 0, scale: 0.92 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.92 }}
+                    transition={{ duration: 0.22 }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => pick(c)}
+                      aria-pressed={on}
+                      aria-label={`${c.name}${c.code ? ` ${c.code}` : ""}`}
+                      className={`group block w-full overflow-hidden rounded-2xl border bg-white text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${
+                        on ? "border-[#15343D] ring-2 ring-[#15343D] ring-offset-2" : "border-[#15343D]/10"
+                      }`}
+                    >
+                      <span className="relative block aspect-[4/3]" style={{ backgroundColor: c.hex }}>
+                        {on && (
+                          <span className={`absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full ${isDark(c.hex) ? "bg-white/90 text-[#15343D]" : "bg-[#15343D] text-white"}`}>
+                            <Check className="h-3.5 w-3.5" />
+                          </span>
+                        )}
+                      </span>
+                      <span className="block px-2.5 py-2">
+                        <span className="block truncate text-xs font-bold text-[#202529]">{c.name}</span>
+                        <span className="block truncate font-mono text-[10px] text-[#202529]/55">{c.code || c.range}</span>
+                      </span>
+                    </button>
+                  </motion.li>
+                );
+              })}
+            </AnimatePresence>
+          </motion.ul>
+
+          {filtered.length === 0 && (
+            <div className="rounded-2xl border border-dashed border-[#15343D]/20 p-8 text-center text-sm text-[#202529]/60">
+              No colours match. Try another name, or{" "}
+              <button type="button" className="font-semibold text-[#15343D] underline" onClick={() => { setQuery(""); setRange("All"); setFamily("All"); }}>
+                reset filters
+              </button>
+              .
+            </div>
+          )}
+
+          {filtered.length > limit && (
+            <div className="mt-6 flex justify-center">
+              <button type="button" onClick={() => setLimit((l) => l + PAGE)} className="btn-primary">
+                Show more colours ({filtered.length - limit} left)
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

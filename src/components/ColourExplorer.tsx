@@ -144,6 +144,13 @@ export function ColourExplorer() {
                 <Sparkles className="h-4 w-4 text-[#A85A43]" />
                 <span>Create Your Own Colour</span>
               </Link>
+              <Link
+                href="/colours#dulux-colour-card"
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#FAF8F4] py-3 text-sm font-semibold text-[#15343D] ring-1 ring-[#15343D]/15 transition-colors hover:bg-[#D8C09D]/25"
+              >
+                <Palette className="h-4 w-4 text-[#A85A43]" />
+                <span>Browse 200+ Dulux Colours</span>
+              </Link>
               <a
                 href={buildWhatsAppUrl(
                   `Hello Paintzone.lk, I would like to inquire about mixing/ordering the colour "${selectedSwatch.name}" (${selectedSwatch.code} / ${selectedSwatch.hex}).`
