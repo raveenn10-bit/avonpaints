@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const DUR = 5000;
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -39,11 +39,10 @@ const SLIDES = [
 
 export function HeroShowcase() {
   const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [hover, setHover] = useState(false);
   const reduce = useReducedMotion();
   const s = SLIDES[i];
-  const stopped = paused || hover || !!reduce;
+  const stopped = hover || !!reduce;
 
   const go = useCallback((n: number) => setI((n + SLIDES.length) % SLIDES.length), []);
 
@@ -87,19 +86,19 @@ export function HeroShowcase() {
           animate={{ opacity: 0.13, x: 0 }}
           exit={{ opacity: 0, x: reduce ? 0 : -160 }}
           transition={{ duration: 0.9, ease: EASE }}
-          className="pointer-events-none absolute inset-x-0 top-[14%] select-none overflow-hidden whitespace-nowrap text-center font-display text-[26vw] font-extrabold leading-none tracking-tight lg:top-[18%] lg:text-[15vw]"
+          className="pointer-events-none absolute inset-x-0 top-[12%] select-none overflow-hidden whitespace-nowrap text-center font-display text-[26vw] font-extrabold leading-none tracking-tight lg:top-[18%] lg:text-[15vw]"
         >
           {s.word}
         </motion.span>
       </AnimatePresence>
 
-      <div className="relative mx-auto grid h-full max-w-7xl grid-rows-[auto_1fr_auto] px-5 pb-10 pt-6 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:grid-rows-1 lg:items-center lg:gap-6 lg:px-8 lg:pb-0 lg:pt-0">
+      <div className="relative mx-auto grid h-full max-w-7xl grid-rows-[auto_1fr_auto] px-5 pb-12 pt-4 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:grid-rows-1 lg:items-center lg:gap-6 lg:px-8 lg:pb-0 lg:pt-0">
         {/* copy */}
-        <div className="relative z-20 order-2 lg:order-1">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] backdrop-blur-sm">
+        <div className="relative z-20 order-3 mt-5 text-center lg:order-1 lg:mt-0 lg:text-left">
+          <span className="hidden items-center gap-2 rounded-full border border-white/30 lg:inline-flex bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] backdrop-blur-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-[#FFC20E]" /> Paintzone.lk · Delgoda
           </span>
-          <h1 className="font-sinhala mt-4 text-[1.9rem] font-bold leading-[1.45] sm:text-5xl sm:leading-[1.4]">ඔබේ නිවසට අලුත් වර්ණයක්</h1>
+          <h1 className="font-sinhala text-[1.6rem] font-bold leading-[1.45] sm:text-4xl lg:mt-4 lg:text-5xl lg:leading-[1.4]">ඔබේ නිවසට අලුත් වර්ණයක්</h1>
           <AnimatePresence mode="wait">
             <motion.div
               key={s.src}
@@ -110,15 +109,15 @@ export function HeroShowcase() {
               className="mt-4"
             >
               <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/70">{s.tag}</p>
-              <p className="mt-1 font-display text-2xl font-bold sm:text-3xl">{s.name}</p>
-              <p className="mt-2 max-w-md text-sm text-white/80 sm:text-base">{s.text}</p>
+              <p className="mt-1 font-display text-xl font-bold sm:text-3xl">{s.name}</p>
+              <p className="mx-auto mt-2 max-w-md text-sm text-white/80 sm:text-base lg:mx-0">{s.text}</p>
             </motion.div>
           </AnimatePresence>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={s.href} className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-6 text-sm font-bold text-[#0A2463] shadow-xl transition-transform hover:-translate-y-0.5">
+          <div className="mt-6 flex justify-center gap-2.5 sm:gap-3 lg:justify-start">
+            <Link href={s.href} className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-5 text-sm sm:px-6 font-bold text-[#0A2463] shadow-xl transition-transform hover:-translate-y-0.5">
               <span className="font-sinhala">නිෂ්පාදන බලන්න</span> <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link href="/colours" className="inline-flex min-h-[48px] items-center rounded-full border border-white/40 bg-white/10 px-6 text-sm font-semibold backdrop-blur-sm transition-colors hover:bg-white/20">
+            <Link href="/colours" className="inline-flex min-h-[48px] items-center rounded-full border border-white/40 bg-white/10 px-5 text-sm sm:px-6 font-semibold backdrop-blur-sm transition-colors hover:bg-white/20">
               Colour Explorer
             </Link>
           </div>
@@ -126,7 +125,7 @@ export function HeroShowcase() {
 
         {/* big product rising from the bottom */}
         <div
-          className="relative z-10 order-1 h-[300px] sm:h-[380px] lg:order-2 lg:h-[72%]"
+          className="relative z-10 order-1 mt-6 h-[320px] sm:h-[400px] lg:mt-0 lg:order-2 lg:-mt-20 lg:h-[66%]"
           onMouseEnter={() => setHover(true)}
           onMouseLeave={() => setHover(false)}
         >
@@ -162,8 +161,8 @@ export function HeroShowcase() {
         </div>
 
         {/* thumbnails + controls */}
-        <div className="relative z-20 order-3 mt-6 flex flex-wrap items-center gap-3 lg:absolute lg:bottom-10 lg:right-8 lg:mt-0">
-          <div className="flex gap-2" role="tablist" aria-label="Choose product">
+        <div className="relative z-20 order-2 mt-4 flex justify-center lg:absolute lg:bottom-10 lg:right-8 lg:mt-0">
+          <div className="flex gap-3 sm:gap-4" role="tablist" aria-label="Choose product">
             {SLIDES.map((sl, k) => (
               <button
                 key={sl.src}
@@ -172,33 +171,17 @@ export function HeroShowcase() {
                 aria-selected={k === i}
                 aria-label={sl.name}
                 onClick={() => go(k)}
-                className={`relative h-14 w-12 overflow-hidden rounded-xl border-2 p-1 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 sm:h-[76px] sm:w-16 ${
-                  k === i ? "border-white bg-white/30 -translate-y-1" : "border-white/25 bg-white/10"
+                className={`relative h-16 w-14 transition-all duration-500 sm:h-20 sm:w-16 ${
+                  k === i ? "-translate-y-1.5 scale-110 opacity-100" : "opacity-55 hover:-translate-y-1 hover:opacity-90"
                 }`}
               >
                 <span className="relative block h-full w-full">
-                  <Image src={`/images/floating/${sl.src}.webp`} alt="" fill sizes="64px" className="object-contain" />
+                  <Image src={`/images/floating/${sl.src}.webp`} alt="" fill sizes="64px" className="object-contain drop-shadow-[0_8px_10px_rgba(0,0,0,0.35)]" />
                 </span>
-                {k === i && !stopped && (
-                  <motion.span
-                    key={`bar-${i}`}
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: DUR / 1000, ease: "linear" }}
-                    className="absolute inset-x-0 bottom-0 h-1 origin-left bg-[#FFC20E]"
-                  />
-                )}
               </button>
             ))}
           </div>
-          <button
-            type="button"
-            onClick={() => setPaused((p) => !p)}
-            aria-label={paused ? "Play" : "Pause"}
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 backdrop-blur-md hover:bg-white/25"
-          >
-            {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
-          </button>
+
         </div>
       </div>
     </section>
