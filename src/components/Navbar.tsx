@@ -5,7 +5,10 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Search, ShoppingBag, MessageCircle, Menu, X } from "lucide-react";
+import { Search, ShoppingBag, MessageCircle, Menu, X, ChevronDown } from "lucide-react";
+import { CATEGORIES, PRODUCTS } from "@/data/catalog";
+
+const CAT_COUNTS = Object.fromEntries(CATEGORIES.map((c) => [c.slug, PRODUCTS.filter((p) => p.categorySlug === c.slug).length]));
 import { BrandLogo } from "./BrandLogo";
 import { useCart } from "@/lib/cart-context";
 import { buildWhatsAppUrl } from "@/lib/config";
@@ -29,6 +32,8 @@ export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [catOpen, setCatOpen] = useState(false);
+  const [mobileCatOpen, setMobileCatOpen] = useState(false);
 
   useEffect(() => setMounted(true), []);
 
@@ -81,6 +86,72 @@ export function Navbar() {
         <nav className="hidden lg:flex items-center gap-1 text-sm font-medium" aria-label="Main">
           {NAV_LINKS.map((link) => {
             const active = isActive(link.href);
+            if (link.href === "/products") {
+              return (
+                <div
+                  key={link.href}
+                  className="relative"
+                  onMouseEnter={() => setCatOpen(true)}
+                  onMouseLeave={() => setCatOpen(false)}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={catOpen}
+                    aria-haspopup="true"
+                    onClick={() => setCatOpen((v) => !v)}
+                    className={`relative inline-flex items-center gap-1 rounded-full px-3 py-2 whitespace-nowrap transition-colors ${
+                      active ? "text-[#0A2463] font-semibold" : "text-[#0F172A]/70 hover:text-[#0A2463]"
+                    }`}
+                  >
+                    {active && (
+                      <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-[#FFC20E]/30" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+                    )}
+                    {link.label}
+                    <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${catOpen ? "rotate-180" : ""}`} />
+                  </button>
+                  <AnimatePresence>
+                    {catOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 8 }}
+                        transition={{ duration: 0.18 }}
+                        className="absolute left-1/2 top-full z-50 w-[560px] -translate-x-1/2 pt-3"
+                      >
+                        <div className="overflow-hidden rounded-2xl border border-[#0A2463]/10 bg-white shadow-2xl shadow-[#0A2463]/15">
+                          <span aria-hidden="true" className="rainbow-bar block h-1" />
+                          <div className="grid grid-cols-2 gap-1 p-3">
+                            {CATEGORIES.map((c) => (
+                              <Link
+                                key={c.slug}
+                                href={`/products?category=${c.slug}`}
+                                onClick={() => setCatOpen(false)}
+                                className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm text-[#0F172A]/80 transition-colors hover:bg-[#FFC20E]/20 hover:text-[#0A2463]"
+                              >
+                                <span>
+                                  <span className="block font-semibold">{c.name}</span>
+                                  <span className="font-sinhala block text-[11px] text-[#0F172A]/50">{c.nameSi}</span>
+                                </span>
+                                {CAT_COUNTS[c.slug] > 0 && (
+                                  <span className="rounded-full bg-[#0A2463]/5 px-2 py-0.5 text-[11px] font-bold text-[#0A2463]">{CAT_COUNTS[c.slug]}</span>
+                                )}
+                              </Link>
+                            ))}
+                          </div>
+                          <Link
+                            href="/products"
+                            onClick={() => setCatOpen(false)}
+                            className="block border-t border-[#0A2463]/10 bg-[#F4F7FC] px-5 py-3 text-sm font-bold text-[#0A2463] hover:bg-[#FFC20E]/20"
+                          >
+                            View all products →
+                          </Link>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            }
             return (
               <Link
                 key={link.href}
@@ -225,6 +296,48 @@ export function Navbar() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.06 + i * 0.04, duration: 0.3 }}
                 >
+                  {link.href === "/products" ? (
+                    <div>
+                      <button
+                        type="button"
+                        aria-expanded={mobileCatOpen}
+                        onClick={() => setMobileCatOpen((v) => !v)}
+                        className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-base font-semibold hover:bg-[#FFC20E]/20 ${
+                          isActive(link.href) ? "bg-[#FFC20E]/30 text-[#0A2463]" : "text-[#0F172A]/80"
+                        }`}
+                      >
+                        {link.label}
+                        <ChevronDown className={`h-5 w-5 transition-transform ${mobileCatOpen ? "rotate-180" : ""}`} />
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {mobileCatOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            className="overflow-hidden"
+                          >
+                            <div className="ml-3 mt-1 flex flex-col border-l-2 border-[#FFC20E] pl-2">
+                              <Link href="/products" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-bold text-[#0A2463] hover:bg-[#FFC20E]/20">
+                                All products
+                              </Link>
+                              {CATEGORIES.map((c) => (
+                                <Link
+                                  key={c.slug}
+                                  href={`/products?category=${c.slug}`}
+                                  onClick={() => setMobileOpen(false)}
+                                  className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-[#0F172A]/75 hover:bg-[#FFC20E]/20"
+                                >
+                                  {c.name}
+                                  {CAT_COUNTS[c.slug] > 0 && <span className="text-[11px] font-bold text-[#0A2463]/60">{CAT_COUNTS[c.slug]}</span>}
+                                </Link>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  ) : (
                   <Link
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
@@ -235,6 +348,7 @@ export function Navbar() {
                   >
                     {link.label}
                   </Link>
+                  )}
                 </motion.div>
               ))}
               <Link

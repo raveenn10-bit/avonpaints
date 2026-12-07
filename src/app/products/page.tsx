@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useMemo, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { BRANDS, CATEGORIES, PRODUCTS, type Product } from "@/data/catalog";
@@ -17,6 +17,13 @@ function ProductsContent() {
   const [category, setCategory] = useState(initialCat);
   const [brand, setBrand] = useState(initialBrand);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
+  // Keep filters in sync when the URL changes (e.g. from the navbar dropdown).
+  useEffect(() => {
+    setCategory(initialCat);
+    setBrand(initialBrand);
+    setQuery(initialQ);
+  }, [initialCat, initialBrand, initialQ]);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
   const filtered = useMemo(() => {
