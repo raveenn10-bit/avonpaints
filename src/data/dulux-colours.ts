@@ -8,7 +8,10 @@ export type DuluxRange =
   | "Enamels"
   | "AquaTech"
   | "Roof Paint"
-  | "Floor Paint";
+  | "Floor Paint"
+  | "WoodGuard Wood Stain"
+  | "WoodGuard Deck & Furniture Protector"
+  | "WoodGuard N/C Woodstain";
 
 export interface DuluxColour {
   id: string;
@@ -27,6 +30,9 @@ export const DULUX_RANGES: { id: DuluxRange; note: string }[] = [
   { id: "AquaTech", note: "Water-based AquaTech range" },
   { id: "Roof Paint", note: "Dulux roof colours" },
   { id: "Floor Paint", note: "Dulux floor colours" },
+  { id: "WoodGuard Wood Stain", note: "Dulux WoodGuard water-based exterior & interior wood stain" },
+  { id: "WoodGuard Deck & Furniture Protector", note: "Dulux WoodGuard water-based exterior deck & furniture protector" },
+  { id: "WoodGuard N/C Woodstain", note: "Dulux N/C woodstain" },
 ];
 
 export const DULUX_FAMILIES = [
@@ -242,4 +248,31 @@ export const DULUX_COLOURS: DuluxColour[] = [
   {"id": "black-floor-paint", "name": "Black", "code": "47BB 05/007", "hex": "#1F2021", "range": "Floor Paint", "family": "Greys & Darks"},
   {"id": "grey-floor-paint", "name": "Grey", "code": "86GY 12/012", "hex": "#555654", "range": "Floor Paint", "family": "Greys & Darks"},
   {"id": "lily-white-enamels", "name": "Lily White", "code": "", "hex": "#E5C195", "range": "Enamels", "family": "Oranges & Peaches"},
+  {"id": "teak-121-woodguard-wood-stain", "name": "Teak 121", "code": "", "hex": "#8F4929", "range": "WoodGuard Wood Stain", "family": "Browns & Earths"},
+  {"id": "teak-221-woodguard-wood-stain", "name": "Teak 221", "code": "", "hex": "#C17A2A", "range": "WoodGuard Wood Stain", "family": "Browns & Earths"},
+  {"id": "teak-321-woodguard-wood-stain", "name": "Teak 321", "code": "", "hex": "#874924", "range": "WoodGuard Wood Stain", "family": "Browns & Earths"},
+  {"id": "mahogany-woodguard-wood-stain", "name": "Mahogany", "code": "", "hex": "#602F20", "range": "WoodGuard Wood Stain", "family": "Browns & Earths"},
+  {"id": "jack-woodguard-wood-stain", "name": "Jack", "code": "", "hex": "#A95924", "range": "WoodGuard Wood Stain", "family": "Browns & Earths"},
+  {"id": "nadun-woodguard-wood-stain", "name": "Nadun", "code": "", "hex": "#3A2919", "range": "WoodGuard Wood Stain", "family": "Browns & Earths"},
+  {"id": "burma-teak-woodguard-wood-stain", "name": "Burma Teak", "code": "", "hex": "#8A5E31", "range": "WoodGuard Wood Stain", "family": "Browns & Earths"},
+  {"id": "white-wash-woodguard-wood-stain", "name": "White Wash", "code": "Made to order", "hex": "#C6AF87", "range": "WoodGuard Wood Stain", "family": "Oranges & Peaches"},
+  {"id": "forest-oak-woodguard-wood-stain", "name": "Forest Oak", "code": "Made to order", "hex": "#45291E", "range": "WoodGuard Wood Stain", "family": "Browns & Earths"},
+  {"id": "ebony-woodguard-wood-stain", "name": "Ebony", "code": "Made to order", "hex": "#21201C", "range": "WoodGuard Wood Stain", "family": "Greys & Darks"},
+  {"id": "kubuk-woodguard-wood-stain", "name": "Kubuk", "code": "Made to order", "hex": "#44281A", "range": "WoodGuard Wood Stain", "family": "Browns & Earths"},
+  {"id": "sunflower-woodguard-deck-furniture-protector", "name": "Sunflower", "code": "", "hex": "#C88332", "range": "WoodGuard Deck & Furniture Protector", "family": "Browns & Earths"},
+  {"id": "antique-pine-woodguard-deck-furniture-protector", "name": "Antique Pine", "code": "", "hex": "#7B4926", "range": "WoodGuard Deck & Furniture Protector", "family": "Browns & Earths"},
+  {"id": "mahogany-woodguard-deck-furniture-protector", "name": "Mahogany", "code": "", "hex": "#814225", "range": "WoodGuard Deck & Furniture Protector", "family": "Browns & Earths"},
+  {"id": "black-ash-woodguard-deck-furniture-protector", "name": "Black Ash", "code": "", "hex": "#1A1A18", "range": "WoodGuard Deck & Furniture Protector", "family": "Greys & Darks"},
+  {"id": "burma-teak-woodguard-deck-furniture-protector", "name": "Burma Teak", "code": "", "hex": "#522D1D", "range": "WoodGuard Deck & Furniture Protector", "family": "Browns & Earths"},
+  {"id": "dark-palisander-woodguard-deck-furniture-protector", "name": "Dark Palisander", "code": "", "hex": "#35201C", "range": "WoodGuard Deck & Furniture Protector", "family": "Reds & Pinks"},
+  {"id": "teak-woodguard-deck-furniture-protector", "name": "Teak", "code": "", "hex": "#513126", "range": "WoodGuard Deck & Furniture Protector", "family": "Browns & Earths"},
+  {"id": "jack-woodguard-deck-furniture-protector", "name": "Jack", "code": "", "hex": "#C55F2E", "range": "WoodGuard Deck & Furniture Protector", "family": "Browns & Earths"},
+  {"id": "african-walnut-woodguard-deck-furniture-protector", "name": "African Walnut", "code": "", "hex": "#36291F", "range": "WoodGuard Deck & Furniture Protector", "family": "Browns & Earths"},
+  {"id": "forest-green-woodguard-deck-furniture-protector", "name": "Forest Green", "code": "Made to order", "hex": "#204241", "range": "WoodGuard Deck & Furniture Protector", "family": "Blues"},
+  {"id": "rich-berry-woodguard-deck-furniture-protector", "name": "Rich Berry", "code": "Made to order", "hex": "#7E3322", "range": "WoodGuard Deck & Furniture Protector", "family": "Reds & Pinks"},
+  {"id": "forget-me-not-woodguard-deck-furniture-protector", "name": "Forget Me Not", "code": "Made to order", "hex": "#446F76", "range": "WoodGuard Deck & Furniture Protector", "family": "Blues"},
+  {"id": "teak-woodguard-n-c-woodstain", "name": "Teak", "code": "", "hex": "#7E5731", "range": "WoodGuard N/C Woodstain", "family": "Browns & Earths"},
+  {"id": "mahogany-woodguard-n-c-woodstain", "name": "Mahogany", "code": "", "hex": "#502F26", "range": "WoodGuard N/C Woodstain", "family": "Browns & Earths"},
+  {"id": "walnut-woodguard-n-c-woodstain", "name": "Walnut", "code": "", "hex": "#292723", "range": "WoodGuard N/C Woodstain", "family": "Greys & Darks"},
+  {"id": "jack-woodguard-n-c-woodstain", "name": "Jack", "code": "", "hex": "#C36328", "range": "WoodGuard N/C Woodstain", "family": "Browns & Earths"},
 ];

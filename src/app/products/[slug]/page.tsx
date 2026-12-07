@@ -2,6 +2,7 @@
 
 import React, { use, useState } from "react";
 import Image from "next/image";
+import { PriceTag } from "@/components/PriceTag";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ShoppingBag, MessageCircle } from "lucide-react";
@@ -31,7 +32,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
 
       <div className="grid gap-10 lg:grid-cols-12 rounded-[28px] bg-white p-6 sm:p-10 border border-[#0A2463]/10 shadow-sm">
         <div className="lg:col-span-6 relative aspect-square overflow-hidden rounded-[22px] bg-[#F4F7FC]">
-          <Image src={product.image} alt={product.name} fill className="object-cover" priority />
+          <Image src={product.image} alt={product.name} fill className="object-contain" priority sizes="(max-width: 1024px) 100vw, 50vw" />
         </div>
 
         <div className="lg:col-span-6 flex flex-col justify-between">
@@ -40,7 +41,12 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
               {product.brand} · {product.category}
             </span>
             <h1 className="mt-3 text-2xl sm:text-3xl font-bold text-[#0F172A]">{product.name}</h1>
-            <p className="mt-2 text-sm font-semibold text-[#C4160F]">{product.priceLabel}</p>
+            <div className="mt-3">
+              <PriceTag product={product} size={size} colourName={color?.name} large />
+              {product.prices && (
+                <p className="mt-1 text-xs text-[#0F172A]/55">Price for {size} · {/white/i.test(color?.name ?? "") || !product.prices[size]?.colours ? "Brilliant White" : "Colours"}. Prices in LKR, subject to change.</p>
+              )}
+            </div>
             <p className="mt-4 text-base text-[#0F172A]/75 leading-relaxed">{product.shortDesc}</p>
 
             <div className="mt-6">
@@ -137,6 +143,26 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
               <MessageCircle className="h-4 w-4" />
               <span>Inquire Directly on WhatsApp</span>
             </a>
+            {product.specs && (
+              <dl className="grid gap-3 rounded-2xl bg-[#F4F7FC] p-4 text-sm sm:grid-cols-2">
+                {([
+                  ["Recommended surfaces", product.specs.surfaces],
+                  ["Coverage", product.specs.coverage],
+                  ["Ratio of dilution", product.specs.dilution],
+                  ["Recoat drying time", product.specs.recoat],
+                  ["Number of coats", product.specs.coats],
+                  ["Available colours", product.specs.colours],
+                ] as const)
+                  .filter(([, v]) => v)
+                  .map(([k, v]) => (
+                    <div key={k}>
+                      <dt className="text-[11px] font-bold uppercase tracking-wider text-[#0F172A]/55">{k}</dt>
+                      <dd className="mt-0.5 text-[#0F172A]">{v}</dd>
+                    </div>
+                  ))}
+                <p className="text-[11px] text-[#0F172A]/50 sm:col-span-2">Source: manufacturer catalogue. Pack sizes: {product.sizes.join(" / ")}.</p>
+              </dl>
+            )}
             <p className="text-xs text-[#0F172A]/55">{product.demoNote}</p>
           </div>
         </div>

@@ -1,0 +1,251 @@
+// Real products from Avon Paint & Hardware (Paintzone.lk) — prices from the shop's own
+// handwritten price list (MRP, LKR) and specs from the original Dulux "Products at a glance"
+// catalogue. Packshots are the shop's own photos of Sri Lankan packs (background removed).
+// Prices/specs marked `verify` need a manual check against the source.
+import type { Product } from "./catalog";
+
+export interface SizePrice {
+  white?: number; // Brilliant White MRP
+  colours?: number; // Colours MRP
+}
+
+export interface ProductSpecs {
+  surfaces?: string;
+  dilution?: string;
+  recoat?: string;
+  coverage?: string;
+  coats?: string;
+  colours?: string;
+  note?: string;
+}
+
+const P = "/images/packshots/";
+const PENDING = `${P}pending.webp`;
+const CONTACT = "Contact Paintzone.lk to confirm stock, tinting and current pricing.";
+const WHITE_AND_COLOURS = [
+  { name: "Brilliant White", hex: "#FFFFFF" },
+  { name: "Cool Blue", hex: "#9CC9CB" },
+  { name: "Buttermilk", hex: "#F3DFA6" },
+];
+
+type Real = Product & { prices?: Record<string, SizePrice>; discountPct?: number; specs?: ProductSpecs };
+
+const base = {
+  isFeatured: false,
+  isNewArrival: false,
+  isOffer: false,
+  demoNote: CONTACT,
+  colors: WHITE_AND_COLOURS,
+  priceLabel: "Contact for Price",
+};
+
+const INTERIOR = "Interior walls (brick, cement, ceilings, plaster, asbestos, wallboard)";
+const EXTERIOR = "Exterior walls (sand faced, brick, cement, plaster, asbestos)";
+
+export const REAL_PRODUCTS: Real[] = [
+  // ---------------- Interior emulsion ----------------
+  {
+    ...base, id: "dulux-pentalite", slug: "dulux-pentalite", name: "Dulux Pentalite", brand: "Dulux",
+    category: "Emulsion Paints", categorySlug: "emulsion-paints", subCategory: "Interior Emulsion",
+    image: `${P}dulux-pentalite.webp`, sizes: ["1L", "4L", "10L", "20L"], isFeatured: true, isOffer: true,
+    shortDesc: "Dulux interior emulsion with a smooth finish for everyday living spaces.",
+    prices: { "20L": { white: 47580 }, "10L": { white: 24900, colours: 24500 }, "4L": { white: 10180, colours: 9990 }, "1L": { white: 2845, colours: 2785 } },
+    discountPct: 30,
+    specs: { surfaces: INTERIOR, dilution: "Up to 60%", recoat: "1 to 2 hrs", coverage: "Up to 225 sq. ft. per litre", coats: "2 coat application" },
+  },
+  {
+    ...base, id: "dulux-superkote-interior", slug: "dulux-superkote-interior", name: "Dulux SuperKote Interior", brand: "Dulux",
+    category: "Emulsion Paints", categorySlug: "emulsion-paints", subCategory: "Interior Emulsion",
+    image: `${P}dulux-superkote-interior.webp`, sizes: ["1L", "4L", "10L", "20L"], isFeatured: true,
+    shortDesc: "Dulux SuperKote interior emulsion for walls and ceilings.",
+    prices: { "20L": { white: 31460 }, "10L": { white: 16500, colours: 16500 }, "4L": { white: 6880, colours: 6880 }, "1L": { white: 1920, colours: 1920 } },
+    discountPct: 30,
+    specs: { surfaces: INTERIOR, dilution: "Up to 20%", recoat: "1 to 4 hrs", coverage: "Up to 225 sq. ft. per litre", coats: "2 coat application" },
+  },
+  {
+    ...base, id: "dulux-superkote-smartchoice-interior", slug: "dulux-superkote-smartchoice-interior", name: "Dulux SuperKote SmartChoice Interior", brand: "Dulux",
+    category: "Emulsion Paints", categorySlug: "emulsion-paints", subCategory: "Interior Emulsion",
+    image: `${P}dulux-superkote-smartchoice-interior.webp`, sizes: ["1L", "4L", "10L", "20L"], isNewArrival: true,
+    shortDesc: "Value interior emulsion from the Dulux SuperKote range.",
+    prices: { "20L": { white: 26175 }, "10L": { white: 13190, colours: 13190 }, "4L": { white: 5500, colours: 5500 }, "1L": { white: 1510, colours: 1510 } },
+    discountPct: 30,
+  },
+  {
+    ...base, id: "dulux-light-and-space", slug: "dulux-light-and-space", name: "Dulux Light & Space", brand: "Dulux",
+    category: "Emulsion Paints", categorySlug: "emulsion-paints", subCategory: "Interior Emulsion",
+    image: `${P}dulux-light-and-space.webp`, sizes: ["1L", "5L"], isFeatured: true, isOffer: true,
+    shortDesc: "Light-reflecting interior emulsion that helps rooms feel brighter.",
+    colors: [{ name: "Brilliant White", hex: "#FFFFFF" }, { name: "Blue Light", hex: "#D9F0EE" }, { name: "Early Dawn", hex: "#FBEADB" }],
+    prices: { "5L": { colours: 19450 }, "1L": { colours: 4325 } },
+    discountPct: 40,
+    specs: { surfaces: INTERIOR, dilution: "Up to 20%", recoat: "1 to 2 hrs", coverage: "Up to 170 sq. ft. per litre", coats: "2 coat application" },
+  },
+  {
+    ...base, id: "dulux-easycare", slug: "dulux-easycare", name: "Dulux EasyCare", brand: "Dulux",
+    category: "Emulsion Paints", categorySlug: "emulsion-paints", subCategory: "Interior Emulsion",
+    image: `${P}dulux-easycare.webp`, sizes: ["1L", "4L", "10L", "20L"], isFeatured: true,
+    shortDesc: "Washable Dulux interior emulsion for busy family homes.",
+    prices: { "20L": { white: 54635 }, "10L": { white: 28585, colours: 27850 }, "4L": { white: 11700, colours: 11600 }, "1L": { white: 3265, colours: 3200 } },
+    discountPct: 20,
+    specs: { surfaces: INTERIOR, dilution: "Up to 40%", recoat: "4 hrs", coverage: "Up to 225 sq. ft. per litre", coats: "2 coat application" },
+  },
+  {
+    ...base, id: "dulux-ambiance", slug: "dulux-ambiance", name: "Dulux Ambiance", brand: "Dulux",
+    category: "Emulsion Paints", categorySlug: "emulsion-paints", subCategory: "Interior Emulsion",
+    image: PENDING, sizes: ["1L", "5L"],
+    shortDesc: "Premium Dulux interior emulsion.",
+    specs: { surfaces: INTERIOR, dilution: "Up to 40%", recoat: "4 hrs", coverage: "Up to 225 sq. ft. per litre", coats: "2 coat application" },
+  },
+  {
+    ...base, id: "multilac-premium-sheen-emulsion", slug: "multilac-premium-sheen-emulsion", name: "Multilac Premium Sheen Emulsion", brand: "Multilac",
+    category: "Emulsion Paints", categorySlug: "emulsion-paints", subCategory: "Interior Emulsion",
+    image: `${P}multilac-premium-sheen-emulsion.webp`, sizes: ["1L", "4L", "10L", "20L"], isFeatured: true, isOffer: true,
+    shortDesc: "Multilac interior emulsion with a soft sheen finish.",
+    prices: { "20L": { white: 38990 }, "10L": { white: 20590, colours: 20950 }, "4L": { white: 8590, colours: 8590 }, "1L": { white: 2490, colours: 2490 } },
+    discountPct: 40,
+  },
+  {
+    ...base, id: "nippon-emulsion", slug: "nippon-emulsion", name: "Nippon Paint Nippolac Emulsion", brand: "Nippon Paint",
+    category: "Emulsion Paints", categorySlug: "emulsion-paints", subCategory: "Interior Emulsion",
+    image: `${P}nippon-nippolac-emulsion.webp`, sizes: ["1L", "4L", "10L", "20L"],
+    colors: [{ name: "Brilliant White", hex: "#FFFFFF" }],
+    shortDesc: "Nippon Paint emulsion paint for interior use.",
+    prices: { "20L": { white: 34830 }, "10L": { white: 18260 }, "4L": { white: 7710 }, "1L": { white: 2190 } },
+    discountPct: 25,
+  },
+  {
+    ...base, id: "asian-paints-classique-glo", slug: "asian-paints-causeway-classique-glo", name: "Asian Paints Causeway Classique GLO", brand: "Causeway Paint",
+    category: "Emulsion Paints", categorySlug: "emulsion-paints", subCategory: "Interior Emulsion",
+    image: `${P}asian-paints-causeway-classique-glo.webp`, sizes: ["1L", "4L", "10L", "20L"], isNewArrival: true,
+    colors: [{ name: "Brilliant White", hex: "#FFFFFF" }],
+    shortDesc: "Premium interior emulsion with an elegant sheen.",
+    prices: { "20L": { white: 38600 }, "10L": { white: 20400 }, "4L": { white: 8600 }, "1L": { white: 2350 } },
+    discountPct: 33,
+  },
+
+  // ---------------- Exterior / weather shield ----------------
+  {
+    ...base, id: "dulux-weathershield", slug: "dulux-weathershield", name: "Dulux Weathershield", brand: "Dulux",
+    category: "Weather Shield Paints", categorySlug: "weather-shield-paints", subCategory: "Exterior Emulsion",
+    image: `${P}dulux-weathershield.webp`, sizes: ["1L", "4L", "10L", "20L"], isFeatured: true,
+    shortDesc: "Dulux Weathershield all-weather protection for exterior walls.",
+    prices: { "20L": { white: 64550 }, "10L": { white: 33100, colours: 34100 }, "4L": { white: 13450, colours: 13990 }, "1L": { white: 3740, colours: 3840 } },
+    discountPct: 30,
+    specs: { surfaces: EXTERIOR, dilution: "Up to 20%", recoat: "4 hrs", coverage: "Up to 110 sq. ft. per litre", coats: "2 coat application", note: "Specs from the Weathershield Core catalogue entry." },
+  },
+  {
+    ...base, id: "dulux-weathershield-powerflexx", slug: "dulux-weathershield-powerflexx", name: "Dulux Weathershield Powerflexx", brand: "Dulux",
+    category: "Weather Shield Paints", categorySlug: "weather-shield-paints", subCategory: "Exterior Emulsion",
+    image: `${P}dulux-weathershield-powerflexx.webp`, sizes: ["1L", "4L", "10L", "20L"], isFeatured: true, isOffer: true,
+    shortDesc: "Top-of-range Dulux exterior paint for maximum weather protection.",
+    prices: { "20L": { white: 78035 }, "10L": { white: 39995, colours: 39995 }, "4L": { white: 16135, colours: 16135 }, "1L": { white: 4470, colours: 4470 } },
+    discountPct: 30,
+    specs: { surfaces: EXTERIOR, dilution: "Up to 20%", recoat: "4 to 6 hrs", coverage: "Up to 120 sq. ft. per litre", coats: "2 coat application" },
+  },
+  {
+    ...base, id: "dulux-superkote-exterior", slug: "dulux-superkote-exterior", name: "Dulux SuperKote Exterior", brand: "Dulux",
+    category: "Weather Shield Paints", categorySlug: "weather-shield-paints", subCategory: "Exterior Emulsion",
+    image: `${P}dulux-superkote-exterior.webp`, sizes: ["1L", "4L", "10L", "20L"],
+    shortDesc: "Dulux SuperKote exterior emulsion for outside walls.",
+    prices: { "20L": { white: 41960 }, "10L": { white: 21875, colours: 21675 }, "4L": { white: 8970, colours: 8870 }, "1L": { white: 2450, colours: 2450 } },
+    discountPct: 30,
+    specs: { surfaces: EXTERIOR, dilution: "Up to 20%", recoat: "4 hrs", coverage: "Up to 110 sq. ft. per litre", coats: "2 coat application" },
+  },
+  {
+    ...base, id: "dulux-superkote-smartchoice-exterior", slug: "dulux-superkote-smartchoice-exterior", name: "Dulux SuperKote SmartChoice Exterior", brand: "Dulux",
+    category: "Weather Shield Paints", categorySlug: "weather-shield-paints", subCategory: "Exterior Emulsion",
+    image: `${P}dulux-superkote-smartchoice-exterior.webp`, sizes: ["1L", "4L", "10L", "20L"], isNewArrival: true,
+    shortDesc: "Value exterior emulsion from the Dulux SuperKote range.",
+    prices: { "20L": { white: 29900 }, "10L": { white: 15425, colours: 15425 }, "4L": { white: 6255, colours: 6255 }, "1L": { white: 1715, colours: 1715 } },
+    discountPct: 30,
+  },
+  {
+    ...base, id: "multilac-weather-guard", slug: "multilac-weather-guard", name: "Multilac Weather Guard Ultra", brand: "Multilac",
+    category: "Weather Shield Paints", categorySlug: "weather-shield-paints", subCategory: "Exterior Emulsion",
+    image: `${P}multilac-weather-guard.webp`, sizes: ["1L", "4L", "10L", "20L"], isFeatured: true, isOffer: true,
+    shortDesc: "Multilac exterior emulsion with UV protection.",
+    prices: { "20L": { white: 52490 }, "10L": { white: 27290, colours: 27290 }, "4L": { white: 11390, colours: 11390 }, "1L": { white: 2990, colours: 2990 } },
+    discountPct: 40,
+  },
+
+  // ---------------- Other Dulux products (catalogue specs, price pending) ----------------
+  {
+    ...base, id: "dulux-weathershield-roof", slug: "dulux-weathershield-roof", name: "Dulux Weathershield Roof", brand: "Dulux",
+    category: "Roofing Paints", categorySlug: "roofing-paints", subCategory: "Roof Paint", image: PENDING, sizes: ["1L", "4L", "10L", "20L"],
+    colors: [{ name: "Harish Red", hex: "#C9473A" }, { name: "Tile Red", hex: "#A55427" }, { name: "Spruce", hex: "#1F4A34" }],
+    shortDesc: "Roof paint for old and new roofs.",
+    specs: { surfaces: "Old and new roofs (cement fibre sheet and unglazed roof tiles)", dilution: "Up to 25%", recoat: "1 to 4 hrs", coverage: "Up to 110 sq. ft. per litre", coats: "2 coat application" },
+  },
+  {
+    ...base, id: "dulux-interior-exterior-sealer", slug: "dulux-interior-exterior-sealer", name: "Dulux Interior Exterior Sealer", brand: "Dulux",
+    category: "Primers", categorySlug: "primers", subCategory: "Sealer", image: PENDING, sizes: ["1L", "4L", "20L"], colors: [{ name: "Standard", hex: "#E5E7EB" }],
+    shortDesc: "Wall sealer for interior and exterior walls.",
+    specs: { surfaces: "Interior and exterior walls", dilution: "Up to 10%", coverage: "Up to 110 sq. ft. per litre", coats: "No recoat required. Apply top coat after 3 hrs" },
+  },
+  {
+    ...base, id: "dulux-gloss-plus", slug: "dulux-gloss-plus", name: "Dulux Gloss Plus", brand: "Dulux",
+    category: "Enamel Paints", categorySlug: "enamel-paints", subCategory: "Enamel", image: PENDING, sizes: ["500ml", "1L", "4L"],
+    colors: [{ name: "Brilliant White", hex: "#FFFFFF" }, { name: "Post Office Red", hex: "#8E1420" }, { name: "Black", hex: "#111111" }],
+    shortDesc: "Gloss enamel for interior and exterior wood and steel.",
+    specs: { surfaces: "Interior and exterior wooden and steel surfaces", dilution: "Use 850-8 Dulux Thinner (10% - 20%)", recoat: "16 to 24 hrs", coverage: "Up to 160 sq. ft. per litre", coats: "2 coat application. Use a primer (Wood Aluminium Primer & Sealer)" },
+  },
+  {
+    ...base, id: "dulux-superkote-super-gloss-enamel", slug: "dulux-superkote-super-gloss-enamel", name: "Dulux SuperKote Super Gloss Enamel", brand: "Dulux",
+    category: "Enamel Paints", categorySlug: "enamel-paints", subCategory: "Enamel", image: PENDING, sizes: ["200ml", "500ml", "1L", "4L"],
+    colors: [{ name: "Brilliant White", hex: "#FFFFFF" }, { name: "Golden Yellow", hex: "#F6A21C" }, { name: "Navy Blue", hex: "#24427A" }],
+    shortDesc: "Super gloss enamel for all interior and exterior wood and metal.",
+    specs: { surfaces: "All types of interior and exterior wood and metal surfaces", dilution: "For normal use, thinning is usually not necessary; if required add up to 10% thinner", recoat: "4 hrs", coverage: "Up to 160 sq. ft. per litre", coats: "2 coat application" },
+  },
+  {
+    ...base, id: "dulux-aquatech-waterproofing", slug: "dulux-aquatech-waterproofing", name: "Dulux AquaTech Premium Waterproofing Paint", brand: "Dulux",
+    category: "Waterproofing Paints", categorySlug: "waterproofing-paints", subCategory: "Waterproofing", image: PENDING, sizes: ["1L", "4L", "10L", "20L"],
+    colors: [{ name: "Brilliant White", hex: "#FFFFFF" }, { name: "Cool Blue", hex: "#A6DCE3" }, { name: "Flint Grey", hex: "#5F6162" }],
+    shortDesc: "Premium waterproofing paint for vertical walls.",
+    specs: { surfaces: "Clean interior or exterior vertical walls", dilution: "Up to 10%", recoat: "4 to 6 hrs", coverage: "Up to 55 sq. ft. per litre", coats: "2 coat application" },
+  },
+  {
+    ...base, id: "dulux-aquatech-fungicidal-wash", slug: "dulux-aquatech-fungicidal-wash", name: "Dulux AquaTech Fungicidal Wash", brand: "Dulux",
+    category: "Waterproofing Paints", categorySlug: "waterproofing-paints", subCategory: "Surface Treatment", image: PENDING, sizes: ["5L"], colors: [{ name: "Standard", hex: "#E5E7EB" }],
+    shortDesc: "Surface wash that prevents regrowth of fungus before painting.",
+    specs: { surfaces: "Interior and exterior walls", recoat: "12 hrs", coverage: "210 sq. ft. per litre" },
+  },
+  {
+    ...base, id: "dulux-woodguard-stain", slug: "dulux-woodguard-water-based-stain", name: "Dulux WoodGuard Water-Based Exterior & Interior Stain", brand: "Dulux",
+    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Wood Stain", image: PENDING, sizes: ["500ml", "1L", "4L"],
+    colors: [{ name: "Teak 121", hex: "#8F4929" }, { name: "Mahogany", hex: "#602F20" }, { name: "Jack", hex: "#A95924" }],
+    shortDesc: "Ready-to-use water-based wood stain.",
+    specs: { surfaces: "Well prepared smooth wood", dilution: "Ready-to-use", recoat: "30 mins", coverage: "Up to 150 sq. ft. per litre", colours: "Teak 121, Teak 221, Teak 321, Mahogany, Jack, Nadun, Ebony" },
+  },
+  {
+    ...base, id: "dulux-woodguard-deck-protector", slug: "dulux-woodguard-deck-furniture-protector", name: "Dulux WoodGuard Water-Based Exterior Deck & Furniture Protector", brand: "Dulux",
+    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Wood Protection", image: PENDING, sizes: ["500ml", "1L", "4L"],
+    colors: [{ name: "Sunflower", hex: "#C88332" }, { name: "Burma Teak", hex: "#522D1D" }, { name: "Black Ash", hex: "#1A1A18" }],
+    shortDesc: "Water-based protector for exterior decks and furniture.",
+    specs: { surfaces: "Well prepared smooth wood", dilution: "4 parts product, 1 part water (20%) for 1st coat only. No dilution for the 2nd and 3rd coat", recoat: "30 mins", coverage: "Up to 240 sq. ft. per litre", colours: "Sunflower, Antique Pine, Mahogany, Burma Teak, Dark Palisander, Black Ash, Teak, Jack" },
+  },
+  {
+    ...base, id: "dulux-woodguard-topcoat", slug: "dulux-woodguard-water-based-topcoat", name: "Dulux WoodGuard Water-Based Exterior & Interior Topcoat", brand: "Dulux",
+    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Top Coat", image: PENDING, sizes: ["500ml", "1L", "4L"], colors: [{ name: "Standard", hex: "#E5E7EB" }],
+    shortDesc: "Water-based clear topcoat for wood in gloss, semi gloss and true matte.",
+    specs: { surfaces: "Well prepared smooth wood", dilution: "4 parts product, 1 part water (20%)", recoat: "30 mins", coverage: "Up to 150 sq. ft. per litre", colours: "Gloss (70%), Semi Gloss (30%) & True Matte (10%)" },
+  },
+  {
+    ...base, id: "dulux-woodguard-pu-floor", slug: "dulux-woodguard-pu-floor-coating", name: "Dulux WoodGuard Water-Based Interior PU Floor Coating", brand: "Dulux",
+    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Floor Coating", image: PENDING, sizes: ["1L", "5L"], colors: [{ name: "Standard", hex: "#E5E7EB" }],
+    shortDesc: "Water-based PU coating for interior wooden floors.",
+    specs: { surfaces: "Well sanded smooth interior wooden surfaces", dilution: "1st coat with 20% water, 2nd & 3rd coat as is (no thinning)", recoat: "1 to 4 hrs depending on weather", coverage: "Up to 150 sq. ft. per litre" },
+  },
+];
+
+export const lkr = (n: number) => `Rs. ${n.toLocaleString("en-LK")}`;
+
+export function priceRange(p: Real): string {
+  if (!p.prices) return "Contact for Price";
+  const all = Object.values(p.prices).flatMap((v) => [v.white, v.colours]).filter((x): x is number => !!x);
+  if (!all.length) return "Contact for Price";
+  const d = p.discountPct ?? 0;
+  const min = Math.min(...all) * (1 - d / 100);
+  return `From ${lkr(Math.round(min))}`;
+}
+
+for (const p of REAL_PRODUCTS) p.priceLabel = priceRange(p);

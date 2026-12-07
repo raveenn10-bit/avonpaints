@@ -20,6 +20,19 @@ export interface Product {
   isOffer: boolean;
   shortDesc: string;
   demoNote: string;
+  /** MRP per pack size (LKR). */
+  prices?: Record<string, { white?: number; colours?: number }>;
+  /** Shop discount off MRP, in percent. */
+  discountPct?: number;
+  specs?: {
+    surfaces?: string;
+    dilution?: string;
+    recoat?: string;
+    coverage?: string;
+    coats?: string;
+    colours?: string;
+    note?: string;
+  };
 }
 
 export interface CategoryItem {
@@ -115,7 +128,7 @@ export const COLOUR_EXPLORER_SWATCHES: ColorSwatch[] = [
   { id: "mg-4", name: "Charcoal Stone", family: "Modern Greys", hex: "#4F565A", code: "PZ-604" },
 ];
 
-export const PRODUCTS: Product[] = [
+const DEMO_PRODUCTS: Product[] = [
   {
     id: "prod-01",
     slug: "interior-matte-emulsion",
@@ -510,3 +523,10 @@ export const PRODUCTS: Product[] = [
     demoNote: "Contact Paintzone.lk for availability, pack sizes, colours, and current pricing.",
   },
 ];
+
+import { REAL_PRODUCTS } from "./real-products";
+
+// Demo entries replaced by real catalogue products.
+const REPLACED = new Set(["prod-01", "prod-02", "prod-03", "prod-10", "prod-12"]);
+
+export const PRODUCTS: Product[] = [...REAL_PRODUCTS, ...DEMO_PRODUCTS.filter((p) => !REPLACED.has(p.id))];

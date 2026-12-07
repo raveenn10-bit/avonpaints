@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Eye, ShoppingBag, MessageCircle, Check } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { PriceTag } from "./PriceTag";
 import type { Product } from "@/data/catalog";
 import { useCart } from "@/lib/cart-context";
 import { buildWhatsAppUrl } from "@/lib/config";
@@ -90,7 +91,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
 
           {/* Sizes */}
           <div className="mt-2.5 flex flex-wrap gap-1.5">
-            {product.sizes.slice(0, 3).map((sz) => (
+            {product.sizes.slice(0, 4).map((sz) => (
               <button
                 key={sz}
                 type="button"
@@ -134,8 +135,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
 
       <div className="mt-4 pt-3 border-t border-[#0A2463]/10">
         <div className="flex items-center justify-between mb-2.5">
-          <span className="text-xs font-semibold text-[#C4160F]">{product.priceLabel}</span>
-          <span className="text-[10px] text-[#0F172A]/50">Demo Item</span>
+          <PriceTag product={product} size={selectedSize} colourName={selectedColor?.name} />
         </div>
         <div className="flex gap-2">
           <button
