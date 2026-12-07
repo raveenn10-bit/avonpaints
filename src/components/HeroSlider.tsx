@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { FloatingCans } from "./FloatingCans";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight, ArrowRight, Pause, Play } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/config";
@@ -63,11 +64,6 @@ const SLIDES: HeroSlide[] = [
 
 const SLIDE_MS = 6500;
 const EASE = [0.22, 1, 0.36, 1] as const;
-const SWATCHES = [
-  { hex: "#FFC20E", r: "-8deg", cls: "right-[14%] top-[16%] h-20 w-14" },
-  { hex: "#0A7CFF", r: "6deg", cls: "right-[6%] top-[34%] h-24 w-16" },
-  { hex: "#E1251B", r: "-4deg", cls: "right-[18%] top-[48%] h-16 w-12" },
-];
 
 export function HeroSlider() {
   const [active, setActive] = useState(0);
@@ -146,16 +142,7 @@ export function HeroSlider() {
           </div>
         ))}
 
-        {/* Decorative floating paint swatches */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[15] hidden lg:block">
-          {SWATCHES.map((sw, i) => (
-            <span
-              key={sw.hex}
-              className={`float-y absolute rounded-xl border-4 border-white/90 shadow-2xl ${sw.cls}`}
-              style={{ backgroundColor: sw.hex, ["--r" as string]: sw.r, animationDelay: `${i * 0.8}s` }}
-            />
-          ))}
-        </div>
+        <FloatingCans />
 
         <div className="relative z-20 mx-auto flex h-full max-w-7xl items-end px-5 pb-24 sm:items-center sm:px-6 sm:pb-0 lg:px-8">
           <AnimatePresence mode="wait">

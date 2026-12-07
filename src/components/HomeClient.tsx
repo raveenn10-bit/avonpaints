@@ -13,7 +13,7 @@ import {
   Clock,
   Navigation,
 } from "lucide-react";
-import { HeroSlider } from "./HeroSlider";
+import { HeroShowcase } from "./HeroShowcase";
 import { ProductCard } from "./ProductCard";
 import { QuickViewModal } from "./QuickViewModal";
 import { ColourExplorer } from "./ColourExplorer";
@@ -39,7 +39,7 @@ export function HomeClient() {
   return (
     <>
       {/* Section 03: Cinematic Hero Slider */}
-      <HeroSlider />
+      <HeroShowcase />
       <TrustStats />
       <ProductSpotlight />
 

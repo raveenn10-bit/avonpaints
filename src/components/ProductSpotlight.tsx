@@ -18,13 +18,6 @@ const SLIDES = [
 
 const DUR = 5500;
 const EASE = [0.22, 1, 0.36, 1] as const;
-const CHIP_POS = [
-  { l: "8%", t: "18%", s: 46, r: -14 },
-  { l: "86%", t: "14%", s: 38, r: 18 },
-  { l: "78%", t: "72%", s: 54, r: -8 },
-  { l: "14%", t: "76%", s: 34, r: 22 },
-  { l: "55%", t: "8%", s: 28, r: 10 },
-];
 
 export function ProductSpotlight() {
   const [i, setI] = useState(0);
@@ -77,27 +70,6 @@ export function ProductSpotlight() {
           >
             {slide.word}
           </motion.span>
-        </AnimatePresence>
-
-        {/* floating paint chips */}
-        <AnimatePresence>
-          {CHIP_POS.map((c, k) => (
-            <motion.span
-              key={`${slide.id}-${k}`}
-              aria-hidden="true"
-              initial={{ opacity: 0, scale: 0.4, y: 30 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.4 }}
-              transition={{ duration: 0.7, delay: 0.1 + k * 0.06, ease: EASE }}
-              className="pointer-events-none absolute hidden sm:block"
-              style={{ left: c.l, top: c.t }}
-            >
-              <span
-                className="float-y block rounded-xl border-[3px] border-white/80 shadow-xl"
-                style={{ width: c.s, height: c.s * 1.25, backgroundColor: slide.chips[k % slide.chips.length], ["--r" as string]: `${c.r}deg`, animationDelay: `${k * 0.7}s` }}
-              />
-            </motion.span>
-          ))}
         </AnimatePresence>
 
         <div className="relative grid min-h-[560px] items-center gap-6 p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr_1fr] lg:p-12">
