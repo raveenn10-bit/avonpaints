@@ -11,27 +11,27 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 const SLIDES = [
   {
-    src: "dulux-pentalite", word: "PENTALITE", name: "Dulux Pentalite", tag: "Interior Emulsion",
+    src: "dulux-pentalite", photo: "/images/hero-bg/bg-dulux-pentalite-showroom.webp", word: "PENTALITE", name: "Dulux Pentalite", tag: "Interior Emulsion",
     bg: "linear-gradient(120deg,#7A4B2E 0%,#B9825A 55%,#E2B48C 100%)", glow: "#FFD9B5",
     text: "Soft, smooth walls for every room in your home.", href: "/products?category=emulsion-paints",
   },
   {
-    src: "multilac-platinum", word: "PLATINUM", name: "Multilac Platinum", tag: "Premium Emulsion",
+    src: "multilac-platinum", photo: "/images/hero-bg/bg-multilac-platinum-showroom.webp", word: "PLATINUM", name: "Multilac Platinum", tag: "Premium Emulsion",
     bg: "linear-gradient(120deg,#1B1F2A 0%,#3C4456 55%,#7D8799 100%)", glow: "#D8DEE9",
     text: "A premium finish that keeps interiors looking new for longer.", href: "/products?category=emulsion-paints",
   },
   {
-    src: "causeway-super-gloss-enamel", word: "ENAMEL", name: "Causeway Super Gloss Enamel", tag: "Wood · Metal · Masonry",
+    src: "causeway-super-gloss-enamel", photo: "/images/hero-bg/bg-causeway-super-gloss-showroom.webp", word: "ENAMEL", name: "Causeway Super Gloss Enamel", tag: "Wood · Metal · Masonry",
     bg: "linear-gradient(120deg,#071A5E 0%,#1236A8 55%,#2E66E8 100%)", glow: "#7FB2FF",
     text: "High-gloss protection for doors, windows, gates and grills.", href: "/products?category=enamel-paints",
   },
   {
-    src: "nippon-weatherbond", word: "WEATHER", name: "Nippon Weatherbond", tag: "Exterior Protection",
+    src: "nippon-weatherbond", photo: "/images/hero-bg/bg-nippon-weatherbond-showroom.webp", word: "WEATHER", name: "Nippon Weatherbond", tag: "Exterior Protection",
     bg: "linear-gradient(120deg,#7A0E12 0%,#C0181D 55%,#EF4A3C 100%)", glow: "#FFB3A8",
     text: "Tough exterior colour that stands up to sun, rain and algae.", href: "/products?category=weather-shield-paints",
   },
   {
-    src: "jat-woodcare-teak-stain", word: "WOODCARE", name: "JAT Woodcare Teak Stain", tag: "Wood Care",
+    src: "jat-woodcare-teak-stain", photo: "/images/hero-bg/bg-jat-woodcare-showroom.webp", word: "WOODCARE", name: "JAT Woodcare Teak Stain", tag: "Wood Care",
     bg: "linear-gradient(120deg,#3A1A08 0%,#7A3E14 55%,#B8692A 100%)", glow: "#FFC98A",
     text: "Bring out the natural grain of furniture, doors and panels.", href: "/products?category=water-based-wood-coatings",
   },
@@ -67,12 +67,24 @@ export function HeroShowcase() {
         <motion.div
           key={s.src}
           className="absolute inset-0"
-          style={{ background: s.bg }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.9, ease: EASE }}
-        />
+        >
+          <motion.div
+            className="absolute inset-0"
+            initial={{ scale: reduce ? 1 : 1.08 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 6, ease: "easeOut" }}
+          >
+            <Image src={s.photo} alt="" fill priority={i === 0} sizes="100vw" className="object-cover object-center" />
+          </motion.div>
+          {/* product colour tint over the showroom */}
+          <div className="absolute inset-0 mix-blend-multiply opacity-70" style={{ background: s.bg }} />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent lg:via-black/20" />
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 to-transparent" />
+        </motion.div>
       </AnimatePresence>
       <div aria-hidden="true" className="absolute inset-0 [background:radial-gradient(ellipse_at_70%_55%,transparent_35%,rgba(0,0,0,0.45)_100%)]" />
       <div aria-hidden="true" className="absolute inset-0 opacity-[0.07] mix-blend-overlay [background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22><filter id=%22n%22><feTurbulence baseFrequency=%220.9%22 numOctaves=%222%22/></filter><rect width=%22120%22 height=%22120%22 filter=%22url(%23n)%22/></svg>')]" />

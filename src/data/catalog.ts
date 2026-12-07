@@ -85,14 +85,14 @@ export const BRANDS: BrandItem[] = [
   { id: "jat", name: "JAT Paints", tagline: "Sayerlack Woodcare & Interior", accent: "#246B48", logo: "/images/brand-jat.webp" },
   { id: "nippon", name: "Nippon Paint", tagline: "Weatherbond, Vinilex & Aqua Proof", accent: "#D32F2F", logo: "/images/brand-nippon.webp" },
   { id: "causeway", name: "Causeway Paint", tagline: "Classique GLO, Enamel & Primers", accent: "#15343D", logo: "/images/brand-causeway.webp" },
-  { id: "wapp", name: "WAPP", tagline: "Construction Chemicals & Waterproofing", accent: "#235E9A" },
-  { id: "thames", name: "Thames", tagline: "Paints & Protective Coatings", accent: "#204A6B" },
-  { id: "jodo", name: "Jodo", tagline: "Paints & Finishing Products", accent: "#8A3D2F" },
-  { id: "dr-fixit", name: "Dr. Fixit", tagline: "Professional Waterproofing Solutions", accent: "#D32F2F" },
-  { id: "standard-paint", name: "Standard Paint", tagline: "Decorative & Industrial Coatings", accent: "#244D3C" },
-  { id: "sf", name: "SF", tagline: "Paint & Surface Solutions", accent: "#3F4B57" },
-  { id: "universal-paint", name: "Universal Paint", tagline: "General-Purpose Paints & Finishes", accent: "#694A35" },
-  { id: "paintzone-select", name: "Paintzone Select", tagline: "Brushes, Rollers & Hardware", accent: "#15343D", logo: "/images/paintzone-official-logo.jpeg" },
+  { id: "wapp", name: "WAPP", tagline: "Construction Chemicals & Waterproofing", accent: "#235E9A", logo: "/images/brand-wapp.webp" },
+  { id: "thames", name: "Thames", tagline: "Paints & Protective Coatings", accent: "#204A6B", logo: "/images/brand-thames.webp" },
+  { id: "jodo", name: "Jodo", tagline: "Paints & Finishing Products", accent: "#8A3D2F", logo: "/images/brand-jodo.webp" },
+  { id: "dr-fixit", name: "Dr. Fixit", tagline: "Professional Waterproofing Solutions", accent: "#D32F2F", logo: "/images/brand-dr-fixit.webp" },
+  { id: "standard-paint", name: "Standard Paint", tagline: "Decorative & Industrial Coatings", accent: "#244D3C", logo: "/images/brand-standard-paint.webp" },
+  { id: "sf", name: "SF", tagline: "Paint & Surface Solutions", accent: "#3F4B57", logo: "/images/brand-sf.webp" },
+  { id: "universal-paint", name: "Universal Paint", tagline: "General-Purpose Paints & Finishes", accent: "#694A35", logo: "/images/brand-universal-paint.webp" },
+  { id: "paintzone-select", name: "Paintzone Select", tagline: "Brushes, Rollers & Hardware", accent: "#15343D", logo: "/images/paintzone-logo-full.webp" },
 ];
 
 export const COLOUR_EXPLORER_SWATCHES: ColorSwatch[] = [
