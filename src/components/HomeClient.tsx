@@ -20,6 +20,7 @@ import { ColourExplorer } from "./ColourExplorer";
 import { TrustStats } from "./TrustStats";
 import { BrandMarquee } from "./BrandMarquee";
 import { HowItWorks } from "./HowItWorks";
+import { NutshellTiles, ServiceCards } from "./HomeNutshell";
 import { Reveal, Stagger, StaggerItem } from "./motion/Reveal";
 import { AnimatePresence, motion } from "motion/react";
 import { BRANDS, CATEGORIES, PRODUCTS, type Product } from "@/data/catalog";
@@ -71,6 +72,8 @@ export function HomeClient() {
           ))}
         </Stagger>
       </section>
+
+      <ServiceCards />
 
       {/* Section 05: Shop by Category */}
       <section className="bg-white py-14 border-y border-[#0A2463]/10">
@@ -169,6 +172,8 @@ export function HomeClient() {
 
       {/* Section 07: Interactive Colour Explorer */}
       <ColourExplorer />
+
+      <NutshellTiles />
 
       {/* Section 08: Promotional Banners */}
       <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">

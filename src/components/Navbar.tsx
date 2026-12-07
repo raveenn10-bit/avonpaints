@@ -8,6 +8,14 @@ import { AnimatePresence, motion } from "motion/react";
 import { Search, ShoppingBag, MessageCircle, Menu, X, ChevronDown } from "lucide-react";
 import { CATEGORIES, PRODUCTS } from "@/data/catalog";
 
+const MENU_GROUPS = [
+  { title: "Decorative Paints", slugs: ["emulsion-paints", "weather-shield-paints", "enamel-paints", "roofing-paints", "floor-paints", "gold-paints"] },
+  { title: "Wood Care", slugs: ["water-based-wood-coatings", "pu-varnish", "sanding-sealers"] },
+  { title: "Waterproofing", slugs: ["waterproofing-paints", "waterproofing-2k"] },
+  { title: "Primers & Wall Prep", slugs: ["primers", "wall-fillers"] },
+  { title: "Specialty & Tools", slugs: ["automotive-paints", "marine-paints", "paint-brushes", "others"] },
+];
+
 const CAT_COUNTS = Object.fromEntries(CATEGORIES.map((c) => [c.slug, PRODUCTS.filter((p) => p.categorySlug === c.slug).length]));
 import { BrandLogo } from "./BrandLogo";
 import { useCart } from "@/lib/cart-context";
@@ -116,35 +124,53 @@ export function Navbar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 8 }}
                         transition={{ duration: 0.18 }}
-                        className="absolute left-1/2 top-full z-50 w-[560px] -translate-x-1/2 pt-3"
+                        className={`fixed inset-x-0 z-50 px-4 pt-2 ${scrolled ? "top-16" : "top-[72px]"}`}
                       >
-                        <div className="overflow-hidden rounded-2xl border border-[#0A2463]/10 bg-white shadow-2xl shadow-[#0A2463]/15">
-                          <span aria-hidden="true" className="rainbow-bar block h-1" />
-                          <div className="grid grid-cols-2 gap-1 p-3">
-                            {CATEGORIES.map((c) => (
-                              <Link
-                                key={c.slug}
-                                href={`/products?category=${c.slug}`}
-                                onClick={() => setCatOpen(false)}
-                                className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm text-[#0F172A]/80 transition-colors hover:bg-[#FFC20E]/20 hover:text-[#0A2463]"
-                              >
-                                <span>
-                                  <span className="block font-semibold">{c.name}</span>
-                                  <span className="font-sinhala block text-[11px] text-[#0F172A]/50">{c.nameSi}</span>
-                                </span>
-                                {CAT_COUNTS[c.slug] > 0 && (
-                                  <span className="rounded-full bg-[#0A2463]/5 px-2 py-0.5 text-[11px] font-bold text-[#0A2463]">{CAT_COUNTS[c.slug]}</span>
-                                )}
-                              </Link>
+                        <div className="mx-auto grid max-w-6xl overflow-hidden rounded-3xl border border-[#0A2463]/10 bg-white shadow-2xl shadow-[#0A2463]/15 lg:grid-cols-[1fr_260px]">
+                          <div className="grid grid-cols-3 gap-x-6 gap-y-5 p-6 xl:grid-cols-5">
+                            {MENU_GROUPS.map((g) => (
+                              <div key={g.title}>
+                                <p className="mb-2 flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#C4160F]">
+                                  <span className="rainbow-bar inline-block h-[3px] w-4 rounded-full" />
+                                  {g.title}
+                                </p>
+                                <ul className="space-y-0.5">
+                                  {g.slugs.map((slug) => {
+                                    const c = CATEGORIES.find((x) => x.slug === slug);
+                                    if (!c) return null;
+                                    return (
+                                      <li key={slug}>
+                                        <Link
+                                          href={`/products?category=${slug}`}
+                                          onClick={() => setCatOpen(false)}
+                                          className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm text-[#0F172A]/75 transition-colors hover:bg-[#FFC20E]/20 hover:text-[#0A2463]"
+                                        >
+                                          <span>{c.name}</span>
+                                          {CAT_COUNTS[slug] > 0 && <span className="text-[11px] font-bold text-[#0A2463]/50">{CAT_COUNTS[slug]}</span>}
+                                        </Link>
+                                      </li>
+                                    );
+                                  })}
+                                </ul>
+                              </div>
                             ))}
                           </div>
-                          <Link
-                            href="/products"
-                            onClick={() => setCatOpen(false)}
-                            className="block border-t border-[#0A2463]/10 bg-[#F4F7FC] px-5 py-3 text-sm font-bold text-[#0A2463] hover:bg-[#FFC20E]/20"
-                          >
-                            View all products →
-                          </Link>
+                          <div className="relative flex flex-col justify-between overflow-hidden bg-[#0A2463] p-6 text-white">
+                            <span aria-hidden="true" className="rainbow-bar absolute inset-x-0 top-0 h-1" />
+                            <div>
+                              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#FFC20E]">Colours</p>
+                              <p className="mt-2 font-display text-xl font-bold leading-snug">Find your perfect shade</p>
+                              <p className="mt-1 text-xs text-white/70">400+ official card colours and a custom colour studio.</p>
+                            </div>
+                            <div className="mt-5 flex flex-col gap-2">
+                              <Link href="/colours" onClick={() => setCatOpen(false)} className="rounded-full bg-[#FFC20E] px-4 py-2.5 text-center text-sm font-bold text-[#0A2463] hover:bg-[#F5B400]">
+                                Explore colours
+                              </Link>
+                              <Link href="/products" onClick={() => setCatOpen(false)} className="rounded-full border border-white/25 px-4 py-2.5 text-center text-sm font-semibold hover:bg-white/10">
+                                Shop all products
+                              </Link>
+                            </div>
+                          </div>
                         </div>
                       </motion.div>
                     )}
