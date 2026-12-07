@@ -21,6 +21,7 @@ import { TrustStats } from "./TrustStats";
 import { BrandMarquee } from "./BrandMarquee";
 import { HowItWorks } from "./HowItWorks";
 import { NutshellTiles, ServiceCards } from "./HomeNutshell";
+import { ProductSpotlight } from "./ProductSpotlight";
 import { Reveal, Stagger, StaggerItem } from "./motion/Reveal";
 import { AnimatePresence, motion } from "motion/react";
 import { BRANDS, CATEGORIES, PRODUCTS, type Product } from "@/data/catalog";
@@ -40,6 +41,7 @@ export function HomeClient() {
       {/* Section 03: Cinematic Hero Slider */}
       <HeroSlider />
       <TrustStats />
+      <ProductSpotlight />
 
       {/* Section 04: Featured Products */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
