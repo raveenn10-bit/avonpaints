@@ -527,6 +527,6 @@ const DEMO_PRODUCTS: Product[] = [
 import { REAL_PRODUCTS } from "./real-products";
 
 // Demo entries replaced by real catalogue products.
-const REPLACED = new Set(["prod-01", "prod-02", "prod-03", "prod-10", "prod-12"]);
+const REPLACED = new Set(["prod-01", "prod-02", "prod-03", "prod-04", "prod-10", "prod-12"]);
 
 export const PRODUCTS: Product[] = [...REAL_PRODUCTS, ...DEMO_PRODUCTS.filter((p) => !REPLACED.has(p.id))];
