@@ -168,6 +168,27 @@ export const REAL_PRODUCTS: Real[] = [
     discountPct: 40,
   },
 
+  {
+    ...base, id: "nippon-weatherproof", slug: "nippon-nippolac-weatherproof", name: "Nippon Paint Nippolac Weatherproof", brand: "Nippon Paint",
+    category: "Weather Shield Paints", categorySlug: "weather-shield-paints", subCategory: "Exterior Emulsion",
+    image: `${P}nippon-weatherproof.webp`, sizes: ["1L", "4L", "10L", "20L"], isNewArrival: true,
+    colors: [{ name: "Brilliant White", hex: "#FFFFFF" }],
+    shortDesc: "Nippon exterior emulsion that resists harsh weather and algae, keeping homes looking better for longer.",
+    prices: { "20L": { white: 49500 }, "10L": { white: 26200 }, "4L": { white: 10850 }, "1L": { white: 2950 } },
+    discountPct: 30,
+    specs: { surfaces: "Plaster, cement and concrete. Apply one coat of Nippolac Alkali Resistant Wall Primer first", dilution: "Maximum 20 - 25% with clean water", recoat: "3 - 4 hours under normal conditions", coverage: "16 - 18 m² per litre (170 - 190 sq. ft.), depending on the substrate", coats: "2 coats (brush, roller or spray gun)", note: "Specs from the pack label." },
+  },
+  {
+    ...base, id: "asian-paints-apex-shield", slug: "asian-paints-causeway-apex-shield", name: "Asian Paints Causeway Apex Shield", brand: "Causeway Paint",
+    category: "Weather Shield Paints", categorySlug: "weather-shield-paints", subCategory: "Exterior Emulsion",
+    image: `${P}asian-paints-apex-shield.webp`, sizes: ["1L", "4L", "10L", "20L"], isNewArrival: true,
+    colors: [{ name: "Brilliant White", hex: "#FFFFFF" }],
+    shortDesc: "Weather resistant exterior emulsion with dirt and algae resistance and a 5-year performance warranty.",
+    prices: { "20L": { white: 49900 }, "10L": { white: 26300 }, "4L": { white: 10950 }, "1L": { white: 2950 } },
+    discountPct: 35,
+    specs: { surfaces: "Exterior walls. Fill cracks with Causeway Exterior Wall Putty and prime with one coat of Causeway Exterior Wall Filler", dilution: "25 - 30% with water", recoat: "4 - 6 hours between coats", coverage: "14 - 16 m² per litre (4L pack)", coats: "2 - 3 coats", note: "Specs from the pack label." },
+  },
+
   // ---------------- Other Dulux products (catalogue specs, price pending) ----------------
   {
     ...base, id: "dulux-weathershield-roof", slug: "dulux-weathershield-roof", name: "Dulux Weathershield Roof", brand: "Dulux",
