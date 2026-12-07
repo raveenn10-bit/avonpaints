@@ -12,7 +12,7 @@ import { useCart } from "@/lib/cart-context";
 import { Reveal } from "./motion/Reveal";
 
 const PAGE = 48;
-const SIZES = ["1L", "4L", "10L", "20L"] as const;
+const SIZES = ["1L", "4L", "10L"] as const;
 export const STUDIO_ADD_EVENT = "paintzone:studio-add";
 
 const CARDS = [

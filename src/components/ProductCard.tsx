@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Eye, ShoppingBag, MessageCircle, Check } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { PriceTag } from "./PriceTag";
+import { cardBrand, isWhite, sizesFor } from "@/lib/pack-sizes";
 import type { Product } from "@/data/catalog";
 import { useCart } from "@/lib/cart-context";
 import { buildWhatsAppUrl } from "@/lib/config";
@@ -17,8 +18,12 @@ interface ProductCardProps {
 
 export function ProductCard({ product, onQuickView }: ProductCardProps) {
   const { addItem } = useCart();
-  const [selectedSize, setSelectedSize] = useState(product.sizes[0]);
-  const [selectedColor, setSelectedColor] = useState(product.colors[0]);
+  const brandCard = cardBrand(product);
+  const swatches = brandCard ? product.colors.filter((c) => isWhite(c.name)) : product.colors;
+  const [selectedColor, setSelectedColor] = useState(swatches[0] ?? product.colors[0]);
+  const cardSizes = sizesFor(product, isWhite(selectedColor?.name) ? "white" : "colours");
+  const [sizeRaw, setSelectedSize] = useState(cardSizes[0]);
+  const selectedSize = cardSizes.includes(sizeRaw) ? sizeRaw : cardSizes[0];
 
   const [added, setAdded] = useState(false);
 
@@ -91,7 +96,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
 
           {/* Sizes */}
           <div className="mt-2.5 flex flex-wrap gap-1.5">
-            {product.sizes.slice(0, 4).map((sz) => (
+            {cardSizes.slice(0, 4).map((sz) => (
               <button
                 key={sz}
                 type="button"
@@ -110,7 +115,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
           {/* Colours */}
           {product.colors.length > 0 && (
             <div className="mt-2.5 flex items-center gap-1.5">
-              {product.colors.map((c) => (
+              {swatches.map((c) => (
                 <button
                   key={c.name}
                   type="button"
@@ -125,9 +130,17 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
                   style={{ backgroundColor: c.hex }}
                 />
               ))}
-              <span className="ml-1 text-[11px] text-[#0F172A]/60 truncate">
-                {selectedColor.name}
-              </span>
+              {brandCard ? (
+                <Link
+                  href={`/products/${product.slug}`}
+                  className="ml-1 inline-flex items-center gap-1 truncate rounded-full bg-[#F4F7FC] px-2 py-0.5 text-[11px] font-semibold text-[#0A2463] hover:bg-[#FFC20E]/30"
+                >
+                  <span className="h-3 w-3 rounded-full" style={{ background: "conic-gradient(#E1251B,#FF8A00,#FFC20E,#22A447,#0A7CFF,#8E2DE2,#E1251B)" }} />
+                  {brandCard} colours
+                </Link>
+              ) : (
+                <span className="ml-1 text-[11px] text-[#0F172A]/60 truncate">{selectedColor.name}</span>
+              )}
             </div>
           )}
         </div>

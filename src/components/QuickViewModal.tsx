@@ -1,5 +1,6 @@
 "use client";
 
+import { isWhite, sizesFor } from "@/lib/pack-sizes";
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,7 +23,8 @@ export function QuickViewModal({
 
   if (!product) return null;
 
-  const activeSize = product.sizes.includes(size) ? size : product.sizes[0];
+  const qvSizes = sizesFor(product, isWhite(color.name) ? "white" : "colours");
+  const activeSize = qvSizes.includes(size) ? size : qvSizes[0];
   const activeColor = product.colors.some((c) => c.name === color.name)
     ? color
     : product.colors[0];
@@ -57,7 +59,7 @@ export function QuickViewModal({
                 Select Size
               </label>
               <div className="mt-2 flex flex-wrap gap-2">
-                {product.sizes.map((s) => (
+                {qvSizes.map((s) => (
                   <button
                     key={s}
                     type="button"
