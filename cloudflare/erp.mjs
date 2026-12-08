@@ -473,6 +473,9 @@ export async function erpRoutes(c) {
     });
   }
 
+  if(p==='/admin/purchase-history' && m==='GET'){need('money');const cid=u.searchParams.get('customer')||'';return json({items:cid?await all('SELECT id,number,created_at,total,credit_amount FROM invoices WHERE customer_id=? ORDER BY created_at DESC LIMIT 500',cid):[]});}
+  if(p==='/admin/loyalty/summary' && m==='GET'){need('manage');return json({items:await all("SELECT c.id,c.name,c.phone,MAX(0,COALESCE(SUM(CASE WHEN l.expires_at IS NULL OR l.expires_at>=date('now') OR l.kind<>'earn' THEN l.points ELSE 0 END),0)) points FROM customers c LEFT JOIN loyalty_ledger l ON l.customer_id=c.id GROUP BY c.id ORDER BY points DESC LIMIT 500")});}
+  if(p==='/admin/sms/status' && m==='GET'){need('manage');const s=await first("SELECT value FROM settings WHERE key='sms_enabled'");return json({configured:!!e.TEXTLK_API_TOKEN,enabled:s?.value==='1'});}
   /* ======== Staff ======== */
   if (p === '/admin/users' && m === 'GET') { need('manage'); return json({ items: await all('SELECT id,username,role,active,must_change FROM users ORDER BY username') }); }
   if (p === '/admin/users' && m === 'POST') {

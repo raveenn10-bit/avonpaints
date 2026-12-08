@@ -25,6 +25,10 @@ const TABS = [
   { id: "invoices", label: "Invoices & Returns", icon: Receipt, roles: ["owner", "admin", "cashier", "accountant"] },
   { id: "expenses", label: "Expenses", icon: Wallet, roles: ["owner", "admin", "accountant"] },
   { id: "reports", label: "Reports", icon: BarChart3, roles: ["owner", "admin", "accountant"] },
+  { id: "closing", label: "Daily Closing", icon: Wallet, roles: ["owner", "admin", "accountant"] },
+  { id: "history", label: "Purchase History", icon: Receipt, roles: ["owner", "admin", "accountant"] },
+  { id: "loyalty", label: "Loyalty Points", icon: Users, roles: ["owner", "admin"] },
+  { id: "sms", label: "SMS Gateway", icon: SettingsIcon, roles: ["owner", "admin"] },
   { id: "staff", label: "Staff & Access", icon: UserCog, roles: ["owner", "admin"] },
   { id: "settings", label: "Settings & Backup", icon: SettingsIcon, roles: ["owner", "admin"] },
 ] as const;
@@ -71,6 +75,10 @@ export function AdminApp({ me, logout }: { me: Me; logout: () => void }) {
           {tab === "invoices" && <Invoices toast={toast} />}
           {tab === "expenses" && <Expenses toast={toast} />}
           {tab === "reports" && <Reports toast={toast} />}
+          {tab === "closing" && <ClosingTab toast={toast} />}
+          {tab === "history" && <HistoryTab toast={toast} />}
+          {tab === "loyalty" && <LoyaltyTab toast={toast} />}
+          {tab === "sms" && <SmsTab toast={toast} />}
           {tab === "staff" && <Staff toast={toast} me={me} />}
           {tab === "settings" && <SettingsTab toast={toast} me={me} />}
         </main>
@@ -691,20 +699,11 @@ function SettingsTab({ toast, me }: { toast: Toast; me: Me }) {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       {me.role === "owner" && <DemoDataCard toast={toast} />}
-      <Card title="Loyalty points">
-        <form className="space-y-3" onSubmit={async (e) => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>; try { await api("/admin/settings", "PATCH", { loyalty_enabled: f.en === "on" ? "1" : "0", loyalty_rate_bp: String(Math.round(Number(f.rate) * 100)) }); toast.ok("Saved"); reload(); } catch (er) { toast.err(er); } }}>
-          <label className="flex items-center gap-2 text-sm font-semibold"><input name="en" type="checkbox" className="h-5 w-5" defaultChecked={s.loyalty_enabled === "1"} key={s.loyalty_enabled} /> Give loyalty points (by phone number)</label>
-          <F l="Points earned (% of paid amount, 1 point = Rs.1, expire after 1 year)"><input name="rate" inputMode="decimal" className={input} defaultValue={s.loyalty_rate_bp ? Number(s.loyalty_rate_bp) / 100 : 1} key={s.loyalty_rate_bp} /></F>
-          <Btn type="submit">Save</Btn>
-        </form>
-      </Card>
       <Card title="Backup">
         <p className="mb-3 text-sm text-slate-600">Download a full copy of all business data (products, stock, invoices, customers, suppliers, expenses). Keep it safely, e.g. Google Drive. Do this weekly.</p>
         <Btn onClick={async () => { try { const d = await api("/admin/backup"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: "application/json" })); a.download = `paintzone-backup-${todayLK()}.json`; a.click(); toast.ok("Backup downloaded"); } catch (e) { toast.err(e); } }}><Download className="h-4 w-4" /> Download backup</Btn>
       </Card>
-      <Card title="SMS (Text.lk)">
-        <p className="text-sm text-slate-600">SMS is <b>off</b>. To switch on, the Text.lk API token must be added as a Worker secret (see cloudflare/README.md). Until then, use the WhatsApp “Send to customer” and “Remind” buttons.</p>
-      </Card>
+
     </div>
   );
 }
@@ -734,4 +733,33 @@ function DemoDataCard({toast}:{toast:Toast}) {
     </div>
     <p className="mt-3 text-xs text-slate-500">Owner only. Demo POS allows online sample billing; offline queue and other editing are disabled in demo mode.</p>
   </Card>;
+}
+
+function LoyaltyTab({toast}:{toast:Toast}){
+ const {data,reload}=useLoad<{items:{key:string;value:string}[]}>("/admin/settings",toast);
+ const s=Object.fromEntries((data?.items||[]).map(x=>[x.key,x.value]));
+ const ledger=useLoad<{items:{id:string;name:string;phone:string;points:number}[]}>("/admin/loyalty/summary",toast);
+ return <div className="space-y-4">      <Card title="Loyalty points">
+        <form className="space-y-3" onSubmit={async (e) => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>; try { await api("/admin/settings", "PATCH", { loyalty_enabled: f.en === "on" ? "1" : "0", loyalty_rate_bp: String(Math.round(Number(f.rate) * 100)) }); toast.ok("Saved"); reload(); } catch (er) { toast.err(er); } }}>
+          <label className="flex items-center gap-2 text-sm font-semibold"><input name="en" type="checkbox" className="h-5 w-5" defaultChecked={s.loyalty_enabled === "1"} key={s.loyalty_enabled} /> Give loyalty points (by phone number)</label>
+          <F l="Points earned (% of paid amount, 1 point = Rs.1, expire after 1 year)"><input name="rate" inputMode="decimal" className={input} defaultValue={s.loyalty_rate_bp ? Number(s.loyalty_rate_bp) / 100 : 1} key={s.loyalty_rate_bp} /></F>
+          <Btn type="submit">Save</Btn>
+        </form>
+      </Card>
+<Card title="Customer point balances"><div className="divide-y">{ledger.data?.items.map(x=><div key={x.id} className="flex justify-between gap-3 py-3 text-sm"><span>{x.name} · {x.phone}</span><b>{x.points} pts</b></div>)}</div></Card></div>;
+}
+function SmsTab({toast}:{toast:Toast}){
+ const {data,reload}=useLoad<{configured:boolean;enabled:boolean}>("/admin/sms/status",toast);
+ return <Card title="SMS Gateway — Text.lk"><p className="mb-3 text-sm">Worker API token: {data?.configured?"Configured":"Not configured"}. Sending: {data?.enabled?"Enabled":"Disabled"}.</p><p className="mb-3 text-sm text-slate-500">Keep credentials in Worker secrets. This panel does not send messages or schedule reminders.</p><Btn onClick={reload}>Refresh status</Btn></Card>;
+}
+function ClosingTab({toast}:{toast:Toast}){
+ const [date,setDate]=useState(todayLK());
+ const {data}=useLoad<{sales:number;net_sales:number;invoices:number;discount:number;returns:number;credit:number;collections:number;expenses:number;gross_profit:number;net_profit:number;methods:{method:string;amount:number}[]}>("/admin/report?from="+date+"&to="+date,toast);
+ return <Card title="Daily Business Closing"><input aria-label="Closing date" type="date" className={input} value={date} onChange={e=>setDate(e.target.value)}/>{data&&<div className="mt-4 grid gap-3 sm:grid-cols-2">{[["Invoices",String(data.invoices)],["Net sales",lkr(data.net_sales)],["Discounts",lkr(data.discount)],["Returns",lkr(data.returns)],["Credit sales",lkr(data.credit)],["Credit collections",lkr(data.collections)],["Expenses",lkr(data.expenses)],["Gross profit",lkr(data.gross_profit)],["Net profit",lkr(data.net_profit)],...data.methods.map(m=>[m.method+" payments",lkr(m.amount)])].map(([k,v])=><div key={k} className="rounded-xl border p-3"><p className="text-xs text-slate-500">{k}</p><b>{v}</b></div>)}</div>}<p className="mt-3 text-xs text-slate-500">Daily report only; payment totals may include pending cheques.</p></Card>;
+}
+function HistoryTab({toast}:{toast:Toast}){
+ const customers=useLoad<{items:Cust[]}>("/admin/customers/list",toast);
+ const [cid,setCid]=useState("");
+ const history=useLoad<{items:{id:string;number:string;created_at:string;total:number;credit_amount:number}[]}>("/admin/purchase-history?customer="+encodeURIComponent(cid),toast);
+ return <Card title="Customer Purchase History"><select aria-label="Customer" className={input} value={cid} onChange={e=>setCid(e.target.value)}><option value="">Select customer</option>{customers.data?.items.map(x=><option key={x.id} value={x.id}>{x.name} · {x.phone}</option>)}</select><div className="mt-3 divide-y">{history.data?.items.map(x=><div key={x.id} className="flex flex-wrap justify-between gap-2 py-3 text-sm"><span>{x.number} · {x.created_at.slice(0,10)}</span><b>{lkr(x.total)}</b><span>Credit: {lkr(x.credit_amount)}</span></div>)}</div></Card>;
 }
