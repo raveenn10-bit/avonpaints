@@ -185,8 +185,9 @@ export async function erpRoutes(c) {
     for (const pr of payRows) if (pr.amount > 0) stm.push(q("INSERT INTO payments(id,invoice_id,amount,method,status,reference) VALUES(?,?,?,?,?,?)", id(), key, pr.amount, pr.method, pr.method === 'cheque' ? 'pending' : 'cleared', pr.reference));
     // loyalty: earn on paid amount
     const loy = await first("SELECT (SELECT value FROM settings WHERE key='loyalty_enabled') en,(SELECT value FROM settings WHERE key='loyalty_rate_bp') bp");
-    if (custId && loy?.en === '1' && paid > 0) {
-      const pts = Math.floor((paid * Number(loy.bp || 0)) / 10000 / 100);
+    const clearedPaid = payRows.filter(pr => pr.method !== 'cheque').reduce((sum, pr) => sum + pr.amount, 0);
+    if (custId && loy?.en === '1' && clearedPaid > 0) {
+      const pts = Math.floor((clearedPaid * Number(loy.bp || 0)) / 10000 / 100);
       if (pts > 0) stm.push(q("INSERT INTO loyalty_ledger(id,customer_id,invoice_id,points,kind,expires_at) VALUES(?,?,?,?,'earn',date('now','+1 year'))", id(), custId, key, pts));
     }
     stm.push(audit('sale.create', key));
