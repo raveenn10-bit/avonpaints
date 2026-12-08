@@ -163,23 +163,24 @@ function Products({ toast, me }: { toast: Toast; me: Me }) {
       <p className="-mt-2 mb-3 text-xs text-slate-500">Everything here shows on the website: name, photo, description, prices, featured/offer flags. Hide a product with “Show on website” off.</p>
       <div className="relative mb-3"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products" aria-label="Search products" className={input + " pl-9"} /></div>
       {loading && !data ? <div className="flex justify-center py-10"><Spinner /></div> : (
-        <Table head={["", "Product", "Category", "Sizes / prices", "Stock", "Status", ""]} empty={!list.length}>
-          {list.map((p) => {
-            const stock = p.variants.reduce((a, v) => a + v.stock, 0);
-            const low = p.variants.some((v) => v.minimum_stock > 0 && v.stock <= v.minimum_stock);
-            return (
-              <tr key={p.id} className="align-top">
-                <td className="px-3 py-2"><span className="relative block h-12 w-12 overflow-hidden rounded-lg bg-slate-50">{p.image && <Image src={p.image} alt="" fill sizes="48px" className="object-contain" />}</span></td>
-                <td className="px-3 py-2"><p className="font-semibold">{p.name}</p><p className="text-xs text-slate-500">{p.brand_id}</p></td>
-                <td className="px-3 py-2 text-xs">{p.category_id}</td>
-                <td className="px-3 py-2 text-xs">{p.variants.slice(0, 4).map((v) => <div key={v.id}>{v.size} {v.colour && v.colour !== "white" ? `(${v.colour})` : ""}: <b>{lkr(v.retail)}</b></div>)}{p.variants.length > 4 && <span className="text-slate-400">+{p.variants.length - 4} more</span>}{!p.variants.length && <span className="text-red-600">No prices</span>}</td>
-                <td className={`px-3 py-2 font-bold ${low ? "text-red-600" : ""}`}>{stock}{low && " ⚠"}</td>
-                <td className="px-3 py-2">{p.active ? <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-700">Live</span> : <span className="rounded-full bg-slate-200 px-2 py-0.5 text-xs font-bold text-slate-600">Hidden</span>}</td>
-                <td className="px-3 py-2">{canEdit && <Btn variant="ghost" onClick={() => setEdit(p)}><Pencil className="h-4 w-4" /> Edit</Btn>}</td>
-              </tr>
-            );
+        <div className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200">
+          {!list.length && <p className="p-5 text-center text-sm text-slate-500">No products found</p>}
+          {list.map(p => {
+            const stock=p.variants.reduce((a,v)=>a+v.stock,0);
+            const low=p.variants.some(v=>v.minimum_stock>0&&v.stock<=v.minimum_stock);
+            return <details key={p.id} className="group bg-white">
+              <summary className="flex min-h-16 cursor-pointer list-none items-center gap-2 px-2 py-2 hover:bg-slate-50 sm:gap-3 sm:px-3 [&::-webkit-details-marker]:hidden">
+                <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-slate-50">{p.image&&<Image src={p.image} alt="" fill sizes="40px" className="object-contain"/>}</span>
+                <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold" title={p.name}>{p.name}</span><span className="block truncate text-xs text-slate-500">{p.category_id} · {p.variants.length} sizes</span></span>
+                <span className={`shrink-0 whitespace-nowrap text-xs font-bold ${low?"text-red-600":"text-slate-700"}`} title="Stock">{stock} <span className="hidden sm:inline">stock</span></span>
+                <span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${p.active?"bg-emerald-100 text-emerald-700":"bg-slate-100 text-slate-600"}`}>{p.active?"Live":"Hidden"}</span>
+                {canEdit&&<button type="button" aria-label={"Edit "+p.name} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100" onClick={e=>{e.preventDefault();e.stopPropagation();setEdit(p);}}><Pencil className="h-4 w-4"/></button>}
+                <span aria-hidden="true" className="shrink-0 text-slate-400 transition-transform group-open:rotate-180">⌄</span>
+              </summary>
+              <div className="border-t border-slate-100 bg-slate-50 px-3 py-3 text-xs"><p className="mb-2 font-semibold text-slate-700">{p.name} · {p.brand_id}</p><div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{p.variants.map(v=><div key={v.id} className="flex items-center justify-between gap-2 rounded-lg bg-white p-2"><span>{v.size} {v.colour&&v.colour!=="white"?v.colour:""}</span><b className="whitespace-nowrap">{lkr(v.retail)}</b></div>)}{!p.variants.length&&<span className="text-red-600">No prices</span>}</div></div>
+            </details>;
           })}
-        </Table>
+        </div>
       )}
       {edit && <ProductEditor product={edit === "new" ? null : edit} cats={cats.data?.items || []} brands={brands.data?.items || []} toast={toast} onClose={() => setEdit(null)} onSaved={() => { reload(); }} />}
     </Card>
