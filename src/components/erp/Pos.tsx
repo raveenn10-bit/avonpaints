@@ -9,7 +9,7 @@ import { Btn, Card, Modal, Spinner, UserChip, input, label, useToast, type Me } 
 import { InvoiceView } from "./InvoiceView";
 
 type Item = { id: string; name: string; brand: string | null; image: string | null; size: string; colour: string; barcode: string | null; retail: number | null; wholesale: number | null; mrp: number | null; stock: number };
-type Line = Item & { qty: number };
+type Line = Item & { qty: number; dType: "rs" | "pct"; dVal: string };
 type Customer = { id: string; name: string; phone: string; credit_limit: number; discount_bp: number; route: string | null; outstanding: number; points: number; customer_type: string };
 type Pay = { method: "cash" | "card" | "transfer" | "cheque"; amount: string; reference: string };
 type Queued = { id: string; payload: unknown; at: number };
@@ -75,14 +75,22 @@ export function Pos({ me, logout }: { me: Me; logout: () => void }) {
       const f = c.find((x) => x.id === it.id);
       const nextQty = (f?.qty || 0) + 1;
       if (nextQty > it.stock) { toast.err(`Only ${it.stock} in stock`); return c; }
-      return f ? c.map((x) => (x.id === it.id ? { ...x, qty: nextQty } : x)) : [...c, { ...it, qty: 1 }];
+      return f ? c.map((x) => (x.id === it.id ? { ...x, qty: nextQty } : x)) : [...c, { ...it, qty: 1, dType: "pct", dVal: "" }];
     });
   };
   const setQty = (id: string, qty: number) => setCart((c) => c.flatMap((x) => (x.id !== id ? [x] : qty <= 0 ? [] : [{ ...x, qty: Math.min(qty, x.stock) }])));
 
-  const subtotal = cart.reduce((a, l) => a + (price(l) || 0) * l.qty, 0);
-  const custDisc = customer?.discount_bp ? Math.round((subtotal * customer.discount_bp) / 10000) : 0;
-  const disc = Math.min(subtotal, (toCents(discount) || 0) + custDisc);
+  const gross = (l: Line) => (price(l) || 0) * l.qty;
+  const lineDisc = (l: Line) => {
+    const v = Math.max(0, Number(l.dVal) || 0);
+    return Math.min(gross(l), l.dType === "pct" ? Math.round((gross(l) * Math.min(v, 100)) / 100) : Math.round(v * 100));
+  };
+  const setLine = (id: string, patch: Partial<Line>) => setCart((c) => c.map((x) => (x.id === id ? { ...x, ...patch } : x)));
+  const subtotal = cart.reduce((a, l) => a + gross(l), 0);
+  const lineDiscTotal = cart.reduce((a, l) => a + lineDisc(l), 0);
+  const plainGross = cart.reduce((a, l) => a + (lineDisc(l) ? 0 : gross(l)), 0);
+  const custDisc = customer?.discount_bp ? Math.round((plainGross * customer.discount_bp) / 10000) : 0;
+  const disc = Math.min(subtotal, lineDiscTotal + (toCents(discount) || 0) + custDisc);
   const total = subtotal - disc;
   const paid = pays.reduce((a, p) => a + (toCents(p.amount) || 0), 0);
   const change = Math.max(0, paid - total);
@@ -107,7 +115,7 @@ export function Pos({ me, logout }: { me: Me; logout: () => void }) {
     const payload = {
       id: uid(), price_tier: tier, customer_id: customer?.id,
       customer_phone: !customer && phone ? phone : undefined, customer_name: !customer && phone ? newName || "Walk-in customer" : undefined,
-      lines: cart.map((l) => ({ variant_id: l.id, quantity: l.qty })),
+      lines: cart.map((l) => ({ variant_id: l.id, quantity: l.qty, discount_type: l.dType, discount_value: Number(l.dVal) || 0 })),
       discount: toCents(discount) || 0,
       payments: pays.filter((p) => toCents(p.amount)).map((p) => ({ method: p.method, amount: toCents(p.amount), reference: p.reference || undefined })),
     };
@@ -218,7 +226,7 @@ export function Pos({ me, logout }: { me: Me; logout: () => void }) {
           <Card className="!p-0">
             <ul className="max-h-[34vh] divide-y divide-slate-100 overflow-y-auto">
               {cart.map((l) => (
-                <li key={l.id} className="flex items-center gap-2 px-4 py-2.5">
+                <li key={l.id} className="px-4 py-2.5"><div className="flex items-center gap-2">
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold">{l.name}</p>
                     <p className="text-xs text-slate-500">{l.size}{l.colour ? ` · ${l.colour}` : ""} · {lkr(price(l))}</p>
@@ -226,17 +234,29 @@ export function Pos({ me, logout }: { me: Me; logout: () => void }) {
                   <button type="button" aria-label="Less" onClick={() => setQty(l.id, l.qty - 1)} className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100"><Minus className="h-4 w-4" /></button>
                   <input aria-label="Quantity" value={l.qty} onChange={(e) => setQty(l.id, Number(e.target.value) || 0)} inputMode="numeric" className="h-9 w-12 rounded-lg border border-slate-200 text-center text-sm font-bold" />
                   <button type="button" aria-label="More" onClick={() => setQty(l.id, l.qty + 1)} className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100"><Plus className="h-4 w-4" /></button>
-                  <span className="w-24 text-right text-sm font-bold">{lkr((price(l) || 0) * l.qty)}</span>
+                  <span className="w-24 text-right text-sm font-bold">{lkr(gross(l) - lineDisc(l))}{lineDisc(l) > 0 && <span className="block text-[11px] font-normal text-slate-400 line-through">{lkr(gross(l))}</span>}</span>
                   <button type="button" aria-label="Remove" onClick={() => setQty(l.id, 0)} className="flex h-9 w-9 items-center justify-center rounded-lg text-red-600 hover:bg-red-50"><Trash2 className="h-4 w-4" /></button>
+                  </div>
+                  <div className="mt-1.5 flex items-center gap-2 text-xs">
+                    <span className="text-slate-500">Discount</span>
+                    <input aria-label={`Discount for ${l.name}`} value={l.dVal} onChange={(e) => setLine(l.id, { dVal: e.target.value })} inputMode="decimal" placeholder="0" className="h-8 w-20 rounded-lg border border-slate-200 px-2 text-right text-sm" />
+                    <div className="inline-flex rounded-lg bg-slate-100 p-0.5" role="radiogroup" aria-label="Discount type">
+                      {(["pct", "rs"] as const).map((t) => (
+                        <button key={t} type="button" role="radio" aria-checked={l.dType === t} onClick={() => setLine(l.id, { dType: t })} className={`h-7 min-w-[38px] rounded-md px-2 font-bold ${l.dType === t ? "bg-[#E1251B] text-white" : "text-slate-600"}`}>{t === "pct" ? "%" : "Rs."}</button>
+                      ))}
+                    </div>
+                    {lineDisc(l) > 0 && <span className="font-semibold text-emerald-700">- {lkr(lineDisc(l))}</span>}
+                  </div>
                 </li>
               ))}
               {!cart.length && <li className="px-4 py-8 text-center text-sm text-slate-500">Tap a product or scan a barcode to start a bill.</li>}
             </ul>
             <div className="space-y-1.5 border-t border-slate-100 px-4 py-3 text-sm">
-              <div className="flex justify-between"><span>Subtotal</span><span>{lkr(subtotal)}</span></div>
+              <div className="flex justify-between"><span>Gross total</span><span>{lkr(subtotal)}</span></div>
+              {lineDiscTotal > 0 && <div className="flex justify-between text-emerald-700"><span>Item discounts</span><span>- {lkr(lineDiscTotal)}</span></div>}
               {custDisc > 0 && <div className="flex justify-between text-emerald-700"><span>Customer discount</span><span>- {lkr(custDisc)}</span></div>}
-              <div className="flex items-center justify-between gap-2"><span>Extra discount (Rs.)</span><input value={discount} onChange={(e) => setDiscount(e.target.value)} inputMode="decimal" aria-label="Discount" className="h-9 w-28 rounded-lg border border-slate-200 px-2 text-right" /></div>
-              <div className="flex justify-between font-display text-2xl font-extrabold text-[#0A2463]"><span>Total</span><span>{lkr(total)}</span></div>
+              {disc > 0 && <div className="flex justify-between font-semibold text-emerald-700"><span>Total discount</span><span>- {lkr(disc)}</span></div>}
+              <div className="flex justify-between font-display text-2xl font-extrabold text-[#0A2463]"><span>Net total</span><span>{lkr(total)}</span></div>
             </div>
           </Card>
 

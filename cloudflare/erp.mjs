@@ -102,7 +102,7 @@ export async function erpRoutes(c) {
     const newCustomer = !customer && b.customer_phone ? { id: id(), name: str(b.customer_name || 'Walk-in customer', 100), phone: str(String(b.customer_phone), 30) } : null;
 
     // price + FIFO batch allocation
-    let subtotal = 0;
+    let subtotal = 0, lineDiscTotal = 0, plainGross = 0;
     const items = [];
     const stm = [];
     for (const x of b.lines) {
@@ -115,6 +115,15 @@ export async function erpRoutes(c) {
         price = num(Math.round(x.unit_price));
       }
       if (price == null) fail(`No price set for ${v.name} ${v.size}`, 409);
+      const gross = price * qty;
+      let ld = 0, label = null;
+      const dv = Number(x.discount_value) || 0;
+      if (dv < 0) fail('Discount cannot be negative');
+      if (dv > 0 && x.discount_type === 'pct') { if (dv > 100) fail('Discount % must be 0-100'); ld = Math.round((gross * dv) / 100); label = `${+dv.toFixed(2)}%`; }
+      else if (dv > 0) { ld = Math.round(dv * 100); if (ld > gross) fail(`Discount is more than the price of ${v.name} ${v.size}`); label = `Rs.${(ld / 100).toFixed(2)}`; }
+      if (!ld) plainGross += gross;
+      lineDiscTotal += ld;
+      let ldLeft = ld;
       const batches = await all('SELECT id,quantity,unit_cost FROM batches WHERE variant_id=? AND quantity>0 ORDER BY received_at,id', vid);
       let left = qty;
       for (const bt of batches) {
@@ -122,7 +131,9 @@ export async function erpRoutes(c) {
         const take = Math.min(left, bt.quantity);
         left -= take;
         const iid = id();
-        items.push({ iid, bid: bt.id, vid, qty: take, price, cost: bt.unit_cost, name: v.name, size: v.size, colour: v.colour });
+        const share = left === 0 ? ldLeft : Math.round((ld * take) / qty);
+        ldLeft -= share;
+        items.push({ iid, bid: bt.id, vid, qty: take, price, cost: bt.unit_cost, name: v.name, size: v.size, colour: v.colour, ld: share, label });
         stm.push(
           q('UPDATE batches SET quantity=quantity-? WHERE id=?', take, bt.id),
           q('INSERT INTO stock_movements(id,batch_id,delta,reason,reference) VALUES(?,?,?,?,?)', id(), bt.id, -take, 'sale', key)
@@ -131,8 +142,8 @@ export async function erpRoutes(c) {
       if (left > 0) fail(`Not enough stock: ${v.name} ${v.size}${v.colour ? ' ' + v.colour : ''}`, 409);
       subtotal = num(subtotal + price * qty);
     }
-    const custDisc = customer?.discount_bp ? Math.round((subtotal * customer.discount_bp) / 10000) : 0;
-    const discount = num(Math.min(subtotal, (money(b.discount) || 0) + custDisc));
+    const custDisc = customer?.discount_bp ? Math.round((plainGross * customer.discount_bp) / 10000) : 0;
+    const discount = num(Math.min(subtotal, lineDiscTotal + (money(b.discount) || 0) + custDisc));
     const total = subtotal - discount;
 
     // payments
@@ -170,7 +181,7 @@ export async function erpRoutes(c) {
     const head = [];
     if (newCustomer) head.push(q('INSERT INTO customers(id,name,phone,created_at) VALUES(?,?,?,CURRENT_TIMESTAMP)', newCustomer.id, newCustomer.name, newCustomer.phone));
     head.push(q('INSERT INTO invoices(id,number,customer_id,cashier_id,subtotal,discount,total,credit_amount,price_tier,note) VALUES(?,?,?,?,?,?,?,?,?,?)', key, number, custId, user.id, subtotal, discount, total, credit, tier, opt(b.note, 300)));
-    for (const it of items) stm.push(q('INSERT INTO invoice_items(id,invoice_id,batch_id,variant_id,quantity,unit_price,unit_cost) VALUES(?,?,?,?,?,?,?)', it.iid, key, it.bid, it.vid, it.qty, it.price, it.cost));
+    for (const it of items) stm.push(q('INSERT INTO invoice_items(id,invoice_id,batch_id,variant_id,quantity,unit_price,unit_cost,discount,disc_label) VALUES(?,?,?,?,?,?,?,?,?)', it.iid, key, it.bid, it.vid, it.qty, it.price, it.cost, it.ld, it.label));
     for (const pr of payRows) if (pr.amount > 0) stm.push(q("INSERT INTO payments(id,invoice_id,amount,method,status,reference) VALUES(?,?,?,?,?,?)", id(), key, pr.amount, pr.method, pr.method === 'cheque' ? 'pending' : 'cleared', pr.reference));
     // loyalty: earn on paid amount
     const loy = await first("SELECT (SELECT value FROM settings WHERE key='loyalty_enabled') en,(SELECT value FROM settings WHERE key='loyalty_rate_bp') bp");
@@ -204,7 +215,7 @@ export async function erpRoutes(c) {
     );
     if (!inv) fail('Invoice not found', 404);
     const items = await all(
-      `SELECT t.id,t.quantity,t.unit_price,t.returned,p.name,v.size,v.colour FROM invoice_items t JOIN batches b ON b.id=t.batch_id JOIN variants v ON v.id=b.variant_id JOIN products p ON p.id=v.product_id WHERE t.invoice_id=?`,
+      `SELECT t.id,t.quantity,t.unit_price,t.discount,t.disc_label,t.returned,p.name,v.size,v.colour FROM invoice_items t JOIN batches b ON b.id=t.batch_id JOIN variants v ON v.id=b.variant_id JOIN products p ON p.id=v.product_id WHERE t.invoice_id=?`,
       inv.id
     );
     const payments = await all('SELECT method,amount,status,reference FROM payments WHERE invoice_id=?', inv.id);
@@ -215,7 +226,7 @@ export async function erpRoutes(c) {
   if (p === '/pos/return' && m === 'POST') {
     need('sell');
     const b = await body(r);
-    const inv = await first('SELECT * FROM invoices WHERE id=?', str(b.invoice_id));
+    const inv = await first('SELECT i.*,(SELECT COALESCE(SUM(discount),0) FROM invoice_items WHERE invoice_id=i.id) line_disc FROM invoices i WHERE i.id=?', str(b.invoice_id));
     if (!inv) fail('Invoice not found', 404);
     const method = ['cash', 'card', 'transfer', 'credit'].includes(b.method) ? b.method : 'cash';
     if (!Array.isArray(b.lines) || !b.lines.length) fail('Select items to return');
@@ -225,7 +236,8 @@ export async function erpRoutes(c) {
       const it = await first('SELECT * FROM invoice_items WHERE id=? AND invoice_id=?', str(x.item_id), inv.id);
       if (!it) fail('Item not on this invoice');
       const qty = num(x.quantity, 1, it.quantity - it.returned);
-      const amt = Math.round((it.unit_price * qty * (inv.total || 0)) / (inv.subtotal || 1));
+      const lineNet = it.unit_price * it.quantity - (it.discount || 0), billNet = (inv.subtotal || 0) - (inv.line_disc || 0);
+      const amt = Math.round(((lineNet * qty) / it.quantity) * ((inv.total || 0) / (billNet || 1)));
       amount += amt;
       stm.push(
         q('UPDATE invoice_items SET returned=returned+? WHERE id=? AND returned+?<=quantity', qty, it.id, qty),
@@ -447,7 +459,7 @@ export async function erpRoutes(c) {
     const exp = await first('SELECT COALESCE(SUM(amount),0) expenses FROM expenses WHERE expense_date BETWEEN ? AND ?', from, to);
     const methods = await all(`SELECT p.method,COALESCE(SUM(p.amount),0) amount FROM payments p JOIN invoices i ON i.id=p.invoice_id WHERE ${D} GROUP BY p.method`, from, to);
     const collections = await first("SELECT COALESCE(SUM(amount),0) amount FROM customer_payments WHERE date(created_at,'+330 minutes') BETWEEN ? AND ?", from, to);
-    const top = await all(`SELECT p.name,v.size,SUM(t.quantity) qty,SUM(t.quantity*t.unit_price) revenue,SUM(t.quantity*(t.unit_price-t.unit_cost)) profit FROM invoice_items t JOIN invoices i ON i.id=t.invoice_id JOIN variants v ON v.id=t.variant_id JOIN products p ON p.id=v.product_id WHERE ${D} GROUP BY v.id ORDER BY revenue DESC LIMIT 10`, from, to);
+    const top = await all(`SELECT p.name,v.size,SUM(t.quantity) qty,SUM(t.quantity*t.unit_price-t.discount) revenue,SUM(t.quantity*(t.unit_price-t.unit_cost)-t.discount) profit FROM invoice_items t JOIN invoices i ON i.id=t.invoice_id JOIN variants v ON v.id=t.variant_id JOIN products p ON p.id=v.product_id WHERE ${D} GROUP BY v.id ORDER BY revenue DESC LIMIT 10`, from, to);
     const stock = await first('SELECT COALESCE(SUM(quantity*unit_cost),0) value FROM batches');
     const low = await first('SELECT COUNT(*) n FROM variants v WHERE v.minimum_stock>0 AND COALESCE((SELECT SUM(quantity) FROM batches b WHERE b.variant_id=v.id),0)<=v.minimum_stock');
     const receivable = await first(`SELECT COALESCE((SELECT SUM(credit_amount) FROM invoices),0)-COALESCE((SELECT SUM(amount) FROM customer_payments),0)-COALESCE((SELECT SUM(amount) FROM returns WHERE method='credit'),0) amount`);

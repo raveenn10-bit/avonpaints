@@ -11,7 +11,7 @@ export type InvoiceData = {
     id: string; number: string | null; created_at: string; subtotal: number; discount: number; total: number; credit_amount: number;
     customer: string | null; phone: string | null; address: string | null; cashier: string; price_tier: string; points_earned: number; note: string | null;
   };
-  items: { id: string; name: string; size: string; colour: string; quantity: number; unit_price: number; returned: number }[];
+  items: { id: string; name: string; size: string; colour: string; quantity: number; unit_price: number; discount?: number; disc_label?: string | null; returned: number }[];
   payments: { method: string; amount: number; status: string; reference: string | null }[];
 };
 
@@ -32,7 +32,7 @@ export function InvoiceView({ id }: { id: string }) {
   const waText = [
     `${STORE_CONFIG.name} — Invoice ${inv.number}`,
     date,
-    ...items.map((it) => `${it.name} ${it.size}${it.colour ? " " + it.colour : ""} x${it.quantity} = ${lkr(it.unit_price * it.quantity)}`),
+    ...items.map((it) => `${it.name} ${it.size}${it.colour ? " " + it.colour : ""} x${it.quantity} = ${lkr(it.unit_price * it.quantity - (it.discount || 0))}${it.discount ? ` (disc ${it.disc_label})` : ""}`),
     `Total: ${lkr(inv.total)}`,
     inv.credit_amount ? `Balance due: ${lkr(inv.credit_amount)}` : "Paid in full. Thank you!",
   ].join("\n");
@@ -99,20 +99,21 @@ export function InvoiceView({ id }: { id: string }) {
                 <td className={thermal ? "py-0.5" : "px-3 py-2"}>
                   {it.name} {it.size}{it.colour && it.colour !== "white" && it.colour !== "colours" ? ` · ${it.colour}` : ""}
                   {thermal && <div className="text-[9px]">{it.quantity} x {(it.unit_price / 100).toFixed(2)}</div>}
+                  {!!it.discount && <div className={thermal ? "text-[9px]" : "text-xs text-emerald-700"}>Discount {it.disc_label} · Net {((it.unit_price * it.quantity - it.discount) / 100).toFixed(2)}</div>}
                   {it.returned > 0 && <span className="ml-1 text-[9px] text-red-600">({it.returned} returned)</span>}
                 </td>
                 <td className={`text-right align-top ${thermal ? "" : "px-3 py-2"}`}>{it.quantity}</td>
                 {!thermal && <td className="px-3 py-2 text-right">{lkr(it.unit_price)}</td>}
-                <td className={`text-right align-top ${thermal ? "" : "px-3 py-2"}`}>{(it.unit_price * it.quantity / 100).toFixed(2)}</td>
+                <td className={`text-right align-top ${thermal ? "" : "px-3 py-2"}`}>{(it.unit_price * it.quantity / 100).toFixed(2)}{!!it.discount && <div className={thermal ? "text-[9px]" : "text-xs text-emerald-700"}>-{(it.discount / 100).toFixed(2)}</div>}</td>
               </tr>
             ))}
           </tbody>
         </table>
 
         <div className={thermal ? "mt-1 border-t border-dashed border-black pt-1" : "ml-auto mt-4 w-64 space-y-1"}>
-          <Row k="Subtotal" v={lkr(inv.subtotal)} />
-          {inv.discount > 0 && <Row k="Discount" v={"- " + lkr(inv.discount)} />}
-          <Row k="TOTAL" v={lkr(inv.total)} bold />
+          <Row k="Gross total" v={lkr(inv.subtotal)} />
+          {inv.discount > 0 && <Row k="Total discount" v={"- " + lkr(inv.discount)} />}
+          <Row k="NET TOTAL" v={lkr(inv.total)} bold />
           {payments.map((p, i) => <Row key={i} k={`Paid (${p.method}${p.status === "pending" ? ", pending" : ""})`} v={lkr(p.amount)} />)}
           {inv.credit_amount > 0 && <Row k="Balance due (credit)" v={lkr(inv.credit_amount)} bold red />}
           {inv.points_earned > 0 && <Row k="Loyalty points earned" v={String(inv.points_earned)} />}
