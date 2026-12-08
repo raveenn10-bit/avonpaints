@@ -24,13 +24,15 @@ import { NutshellTiles, ServiceCards } from "./HomeNutshell";
 import { ProductSpotlight } from "./ProductSpotlight";
 import { Reveal, Stagger, StaggerItem } from "./motion/Reveal";
 import { AnimatePresence, motion } from "motion/react";
-import { BRANDS, CATEGORIES, PRODUCTS, type Product } from "@/data/catalog";
+import { BRANDS, CATEGORIES, type Product } from "@/data/catalog";
+import { useLiveProducts } from "@/lib/live-catalog";
 import { STORE_CONFIG, buildWhatsAppUrl } from "@/lib/config";
 
 export function HomeClient() {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [arrivalCategory, setArrivalCategory] = useState<string>("all");
 
+  const { products: PRODUCTS } = useLiveProducts();
   const featuredProducts = PRODUCTS.filter((p) => p.isFeatured).slice(0, 12);
   const newArrivals = PRODUCTS.filter((p) =>
     arrivalCategory === "all" ? p.isNewArrival : p.isNewArrival && p.categorySlug === arrivalCategory

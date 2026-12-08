@@ -1,3 +1,4 @@
+import { publicRoutes, erpRoutes } from './erp.mjs';
 const hex = a => Array.from(new Uint8Array(a), x=>x.toString(16).padStart(2,'0')).join('');
 const bytes = s => Uint8Array.from(s.match(/../g)||[], x=>parseInt(x,16));
 const enc = new TextEncoder();
@@ -10,21 +11,24 @@ function fail(m,s=400){throw Object.assign(new Error(m),{status:s});}
 function str(x,max=200){if(typeof x!=='string'||!x.trim()||x.length>max)fail('Invalid text');return x.trim();}
 function num(x,min=0,max=100000000000){if(!Number.isSafeInteger(x)||x<min||x>max)fail('Invalid number');return x;}
 async function body(r){if(!r.headers.get('content-type')?.includes('application/json'))fail('JSON required',415);let s=await r.text();if(s.length>1500000)fail('Request too large',413);try{return JSON.parse(s)}catch{fail('Invalid JSON')}}
+// eslint-disable-next-line import/no-anonymous-default-export
 export default {async fetch(r,e){
 const u=new URL(r.url), p=u.pathname,m=r.method,o=r.headers.get('Origin');
 const headers={'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'};
-if(o&&origins.has(o))Object.assign(headers,{'Access-Control-Allow-Origin':o,'Access-Control-Allow-Methods':'GET,POST,PATCH,OPTIONS','Access-Control-Allow-Headers':'Authorization,Content-Type'});
+const okOrigin=o&&(origins.has(o)||(e.DEV_ORIGIN&&o===e.DEV_ORIGIN));
+if(okOrigin)Object.assign(headers,{'Access-Control-Allow-Origin':o,'Access-Control-Allow-Methods':'GET,POST,PATCH,DELETE,OPTIONS','Access-Control-Allow-Headers':'Authorization,Content-Type'});
 const json=(v,s=200)=>new Response(JSON.stringify(v),{status:s,headers});
 const q=(s,...a)=>e.DB.prepare(s).bind(...a);
 const all=async(s,...a)=>(await q(s,...a).all()).results;
 const first=(s,...a)=>q(s,...a).first();
 try{
-if(o&&!origins.has(o))return json({error:'Origin not allowed'},403);
+if(o&&!okOrigin)return json({error:'Origin not allowed'},403);
 if(m==='OPTIONS')return new Response(null,{status:204,headers});
-if(p==='/health'&&m==='GET'){await first('SELECT 1 AS ok');return json({ok:true,service:'paintzone-api',database:'connected',version:'0.1.0'});}
+if(p==='/health'&&m==='GET'){await first('SELECT 1 AS ok');return json({ok:true,service:'paintzone-api',database:'connected',version:'0.2.0'});}
 if(p==='/catalog'&&m==='GET'){
 const limit=Math.min(100,Math.max(1,Number(u.searchParams.get('limit'))||50)),offset=Math.min(100000,Math.max(0,Number(u.searchParams.get('offset'))||0));
 return json({products:await all('SELECT p.id,p.slug,p.name,p.image,p.details,b.name brand,c.name category FROM products p LEFT JOIN brands b ON b.id=p.brand_id LEFT JOIN categories c ON c.id=p.category_id WHERE p.active=1 ORDER BY p.name LIMIT ? OFFSET ?',Math.floor(limit),Math.floor(offset)),limit,offset});}
+{const pub=await publicRoutes({r,e,u,p,m,json,q,all,first});if(pub)return pub;}
 if(p==='/auth/login'&&m==='POST'){
 const b=await body(r),name=str(b.username,100).toLowerCase(),pw=str(b.password,256),now=Date.now();
 const bucket=await digest('login:'+ (r.headers.get('CF-Connecting-IP')||'unknown'));
@@ -46,6 +50,7 @@ if(!user)fail('Session expired',401);
 if(p==='/auth/logout'&&m==='POST'){await q('DELETE FROM sessions WHERE token_hash=?',th).run();return json({ok:true});}
 if(p==='/auth/password'&&m==='POST'){const b=await body(r);const old=str(b.currentPassword,256),next=str(b.newPassword,256);if(next.length<14||next===old)fail('Use a different password of at least 14 characters');if(!same(await hash(old,user.salt),user.password_hash))fail('Invalid current password',401);const salt=hex(crypto.getRandomValues(new Uint8Array(16)));await e.DB.batch([q('UPDATE users SET salt=?,password_hash=?,must_change=0 WHERE id=?',salt,await hash(next,salt),user.id),q('DELETE FROM sessions WHERE user_id=?',user.id)]);return json({ok:true,loginAgain:true});}
 if(user.must_change)fail('Change initial password before continuing',403);
+{const x=await erpRoutes({r,e,u,p,m,json,q,all,first,user,body,str,num,id,fail,hash,hex});if(x)return x;}
 if(!['owner','admin'].includes(user.role))fail('Owner/admin permission required',403);
 const audit=(action,entity)=>q('INSERT INTO audit_logs(id,user_id,action,entity_id) VALUES(?,?,?,?)',id(),user.id,action,entity);
 if(p==='/admin/catalog/import'&&m==='POST'){

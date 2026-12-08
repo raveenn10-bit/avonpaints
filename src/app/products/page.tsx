@@ -3,7 +3,8 @@
 import React, { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { BRANDS, CATEGORIES, PRODUCTS, type Product } from "@/data/catalog";
+import { BRANDS, CATEGORIES, type Product } from "@/data/catalog";
+import { useLiveProducts } from "@/lib/live-catalog";
 import { ProductCard } from "@/components/ProductCard";
 import { QuickViewModal } from "@/components/QuickViewModal";
 
@@ -14,6 +15,7 @@ function ProductsContent() {
   const initialQ = searchParams.get("q") || "";
 
   const [query, setQuery] = useState(initialQ);
+  const { products } = useLiveProducts();
   const [category, setCategory] = useState(initialCat);
   const [brand, setBrand] = useState(initialBrand);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
@@ -27,7 +29,7 @@ function ProductsContent() {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
   const filtered = useMemo(() => {
-    return PRODUCTS.filter((p) => {
+    return products.filter((p) => {
       const matchCat = category === "all" || p.categorySlug === category;
       const matchBrand = brand === "all" || p.brand.toLowerCase() === brand.toLowerCase();
       const q = query.trim().toLowerCase();
@@ -39,7 +41,7 @@ function ProductsContent() {
         p.subCategory.toLowerCase().includes(q);
       return matchCat && matchBrand && matchQ;
     });
-  }, [query, category, brand]);
+  }, [products, query, category, brand]);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">

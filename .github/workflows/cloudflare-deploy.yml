@@ -21,6 +21,7 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PZ_OWNER_PASSWORD: ${{ secrets.PZ_OWNER_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -47,6 +48,23 @@ jobs:
       - name: Apply D1 migrations (non-destructive)
         if: steps.secrets.outputs.ok == 'true'
         run: npx --yes wrangler@3 d1 migrations apply paintzone-db --remote
+
+      - name: Provision owner account (one-time, only if it does not exist)
+        if: steps.secrets.outputs.ok == 'true' && env.PZ_OWNER_PASSWORD != ''
+        env:
+          PZ_OWNER_USERNAME: ${{ secrets.PZ_OWNER_USERNAME }}
+          PZ_OWNER_PASSWORD: ${{ secrets.PZ_OWNER_PASSWORD }}
+        run: |
+          node -e '
+            const c=require("crypto"),fs=require("fs");
+            const u=(process.env.PZ_OWNER_USERNAME||"admin").trim().toLowerCase();
+            if(!/^[a-z0-9._-]{3,60}$/.test(u)) throw new Error("Bad username");
+            const salt=c.randomBytes(16).toString("hex");
+            const h=c.pbkdf2Sync(process.env.PZ_OWNER_PASSWORD,Buffer.from(salt,"hex"),100000,32,"sha256").toString("hex");
+            fs.writeFileSync("/tmp/owner.sql",`INSERT OR IGNORE INTO users(id,username,salt,password_hash,role,must_change,active) VALUES(\x27owner-${u}\x27,\x27${u}\x27,\x27${salt}\x27,\x27${h}\x27,\x27owner\x27,1,1);`);
+          '
+          npx --yes wrangler@3 d1 execute paintzone-db --remote --file=/tmp/owner.sql
+          rm -f /tmp/owner.sql
 
       - name: Deploy Worker
         if: steps.secrets.outputs.ok == 'true'

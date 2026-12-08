@@ -10,6 +10,11 @@ export function sizePrice(product: Product, size: string, colourName?: string) {
   const wantsWhite = !colourName || /white/i.test(colourName);
   const mrp = (wantsWhite ? row.white ?? row.colours : row.colours ?? row.white) ?? null;
   if (!mrp) return null;
+  const useWhite = wantsWhite ? row.white != null : row.colours == null;
+  const saleOverride = useWhite ? row.whiteSale : row.coloursSale;
+  if (saleOverride != null) {
+    return { mrp, sale: saleOverride, discount: mrp > saleOverride ? Math.round((1 - saleOverride / mrp) * 100) : 0 };
+  }
   const d = product.discountPct ?? 0;
   return { mrp, sale: mrp * (1 - d / 100), discount: d };
 }

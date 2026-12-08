@@ -21,7 +21,7 @@ export interface Product {
   shortDesc: string;
   demoNote: string;
   /** MRP per pack size (LKR). */
-  prices?: Record<string, { white?: number; colours?: number }>;
+  prices?: Record<string, { white?: number; colours?: number; whiteSale?: number; coloursSale?: number }>;
   /** Shop discount off MRP, in percent. */
   discountPct?: number;
   specs?: {

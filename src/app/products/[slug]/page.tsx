@@ -8,14 +8,23 @@ import { cardBrand, hasColourOption, hasWhiteOption, isWhite, sizesFor, type Pai
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ShoppingBag, MessageCircle } from "lucide-react";
-import { PRODUCTS } from "@/data/catalog";
+import { type Product } from "@/data/catalog";
+import { useLiveProducts } from "@/lib/live-catalog";
 import { useCart } from "@/lib/cart-context";
 import { buildWhatsAppUrl } from "@/lib/config";
 
 export default function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
-  const product = PRODUCTS.find((p) => p.slug === slug);
-  if (!product) notFound();
+  const { products, ready } = useLiveProducts();
+  const product = products.find((p) => p.slug === slug);
+  if (!product) {
+    if (!ready) return <div className="mx-auto max-w-6xl px-4 py-24 text-center text-sm text-[#0F172A]/60">Loading product…</div>;
+    notFound();
+  }
+  return <ProductDetail key={product.slug} product={product} />;
+}
+
+function ProductDetail({ product }: { product: Product }) {
 
   const { addItem } = useCart();
   const brandCard = cardBrand(product);

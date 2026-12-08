@@ -10,6 +10,7 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { STORE_CONFIG } from "@/lib/config";
+import { SiteChrome } from "@/components/SiteChrome";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 
 export const viewport: Viewport = {
@@ -73,12 +74,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <ScrollProgress />
         <CartProvider>
-          <AnnouncementBar />
-          <Navbar />
+          <SiteChrome>
+            <AnnouncementBar />
+            <Navbar />
+          </SiteChrome>
           <main id="main" className="flex-1">{children}</main>
-          <Footer />
-          <CartDrawer />
-          <WhatsAppFloat />
+          <SiteChrome>
+            <Footer />
+            <CartDrawer />
+            <WhatsAppFloat />
+          </SiteChrome>
         </CartProvider>
       </body>
     </html>

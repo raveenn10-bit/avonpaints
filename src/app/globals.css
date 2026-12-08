@@ -149,3 +149,12 @@ a,
     scroll-behavior: auto !important;
   }
 }
+
+/* Invoice / report printing */
+@media print {
+  @page { margin: 4mm; }
+  body * { visibility: hidden !important; }
+  #print-area, #print-area * { visibility: visible !important; }
+  #print-area { position: absolute; left: 0; top: 0; box-shadow: none !important; border: 0 !important; }
+  .no-print { display: none !important; }
+}

@@ -1,13 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import { PRODUCTS, type Product } from "@/data/catalog";
+import { type Product } from "@/data/catalog";
+import { useLiveProducts } from "@/lib/live-catalog";
 import { ProductCard } from "@/components/ProductCard";
 import { QuickViewModal } from "@/components/QuickViewModal";
 
 export default function OffersPage() {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
-  const offers = PRODUCTS.filter((p) => p.isOffer);
+  const { products } = useLiveProducts();
+  const offers = products.filter((p) => p.isOffer);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">

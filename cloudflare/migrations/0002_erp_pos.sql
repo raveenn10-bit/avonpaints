@@ -1,0 +1,23 @@
+-- 0002: ERP/POS extensions. Additive only (no DROP/DELETE).
+ALTER TABLE invoices ADD COLUMN number TEXT;
+ALTER TABLE invoices ADD COLUMN credit_amount INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE invoices ADD COLUMN price_tier TEXT NOT NULL DEFAULT 'retail';
+ALTER TABLE invoices ADD COLUMN note TEXT;
+ALTER TABLE invoice_items ADD COLUMN variant_id TEXT;
+ALTER TABLE invoice_items ADD COLUMN returned INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE products ADD COLUMN sort INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE categories ADD COLUMN slug TEXT;
+ALTER TABLE categories ADD COLUMN name_si TEXT;
+ALTER TABLE categories ADD COLUMN active INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE brands ADD COLUMN logo TEXT;
+ALTER TABLE customers ADD COLUMN email TEXT;
+ALTER TABLE customers ADD COLUMN customer_type TEXT NOT NULL DEFAULT 'retail';
+ALTER TABLE customers ADD COLUMN created_at TEXT;
+CREATE UNIQUE INDEX IF NOT EXISTS idx_invoices_number ON invoices(number);
+CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, value INTEGER NOT NULL);
+INSERT OR IGNORE INTO counters(name,value) VALUES('invoice',0),('return',0);
+CREATE TABLE IF NOT EXISTS customer_payments (id TEXT PRIMARY KEY, customer_id TEXT NOT NULL REFERENCES customers(id), amount INTEGER NOT NULL CHECK(amount>0), method TEXT NOT NULL CHECK(method IN ('cash','card','transfer','cheque')), reference TEXT, user_id TEXT REFERENCES users(id), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX IF NOT EXISTS idx_customer_payments ON customer_payments(customer_id);
+CREATE TABLE IF NOT EXISTS returns (id TEXT PRIMARY KEY, number TEXT UNIQUE, invoice_id TEXT NOT NULL REFERENCES invoices(id), amount INTEGER NOT NULL CHECK(amount>=0), method TEXT NOT NULL CHECK(method IN ('cash','card','transfer','credit')), user_id TEXT REFERENCES users(id), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS return_items (id TEXT PRIMARY KEY, return_id TEXT NOT NULL REFERENCES returns(id), invoice_item_id TEXT NOT NULL REFERENCES invoice_items(id), quantity INTEGER NOT NULL CHECK(quantity>0), amount INTEGER NOT NULL CHECK(amount>=0));
+CREATE INDEX IF NOT EXISTS idx_invoices_customer ON invoices(customer_id);
