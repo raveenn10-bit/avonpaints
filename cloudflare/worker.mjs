@@ -1,4 +1,5 @@
 import { publicRoutes, erpRoutes } from './erp.mjs';
+import { checkedDemo, demoRoutes } from './demo.mjs';
 const hex = a => Array.from(new Uint8Array(a), x=>x.toString(16).padStart(2,'0')).join('');
 const bytes = s => Uint8Array.from(s.match(/../g)||[], x=>parseInt(x,16));
 const enc = new TextEncoder();
@@ -16,7 +17,7 @@ export default {async fetch(r,e){
 const u=new URL(r.url), p=u.pathname,m=r.method,o=r.headers.get('Origin');
 const headers={'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'};
 const okOrigin=o&&(origins.has(o)||(e.DEV_ORIGIN&&o===e.DEV_ORIGIN));
-if(okOrigin)Object.assign(headers,{'Access-Control-Allow-Origin':o,'Access-Control-Allow-Methods':'GET,POST,PATCH,DELETE,OPTIONS','Access-Control-Allow-Headers':'Authorization,Content-Type'});
+if(okOrigin)Object.assign(headers,{'Access-Control-Allow-Origin':o,'Access-Control-Allow-Methods':'GET,POST,PATCH,DELETE,OPTIONS','Access-Control-Allow-Headers':'Authorization,Content-Type,X-Paintzone-Demo'});
 const json=(v,s=200)=>new Response(JSON.stringify(v),{status:s,headers});
 const q=(s,...a)=>e.DB.prepare(s).bind(...a);
 const all=async(s,...a)=>(await q(s,...a).all()).results;
@@ -50,6 +51,19 @@ if(!user)fail('Session expired',401);
 if(p==='/auth/logout'&&m==='POST'){await q('DELETE FROM sessions WHERE token_hash=?',th).run();return json({ok:true});}
 if(p==='/auth/password'&&m==='POST'){const b=await body(r);const old=str(b.currentPassword,256),next=str(b.newPassword,256);if(next.length<14||next===old)fail('Use a different password of at least 14 characters');if(!same(await hash(old,user.salt),user.password_hash))fail('Invalid current password',401);const salt=hex(crypto.getRandomValues(new Uint8Array(16)));await e.DB.batch([q('UPDATE users SET salt=?,password_hash=?,must_change=0 WHERE id=?',salt,await hash(next,salt),user.id),q('DELETE FROM sessions WHERE user_id=?',user.id)]);return json({ok:true,loginAgain:true});}
 if(user.must_change)fail('Change initial password before continuing',403);
+{const d=await demoRoutes({r,e,p,m,json,user,body,fail});if(d)return d;}
+if(r.headers.get('X-Paintzone-Demo')==='1'){
+  if(user.role!=='owner')fail('Owner permission required for demo mode',403);
+  const db=await checkedDemo(e,fail);
+  // Demo reads and online demo POS sales only. No production fallback or shared storage writes.
+  if(m!=='GET' && !(m==='POST'&&p==='/pos/sale'))fail('Demo mode: editing is disabled outside sample POS sales',403);
+  const dq=(s,...a)=>db.prepare(s).bind(...a);
+  const da=async(s,...a)=>(await dq(s,...a).all()).results;
+  const df=(s,...a)=>dq(s,...a).first();
+  const x=await erpRoutes({r,e:{DB:db},u,p,m,json,q:dq,all:da,first:df,user:{...user,id:'demo-cashier'},body,str,num,id,fail,hash,hex});
+  if(x)return x;
+  fail('Not available in demo mode',404);
+}
 {const x=await erpRoutes({r,e,u,p,m,json,q,all,first,user,body,str,num,id,fail,hash,hex});if(x)return x;}
 if(!['owner','admin'].includes(user.role))fail('Owner/admin permission required',403);
 const audit=(action,entity)=>q('INSERT INTO audit_logs(id,user_id,action,entity_id) VALUES(?,?,?,?)',id(),user.id,action,entity);

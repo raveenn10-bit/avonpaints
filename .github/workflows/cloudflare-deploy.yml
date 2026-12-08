@@ -48,6 +48,10 @@ jobs:
         if: steps.secrets.outputs.ok == 'true'
         run: npx --yes wrangler@3 d1 migrations apply paintzone-db --remote
 
+      - name: Apply isolated demo D1 migrations
+        if: steps.secrets.outputs.ok == 'true'
+        run: npx --yes wrangler@3 d1 migrations apply paintzone-demo --remote
+
       - name: Provision owner account (one-time, only if it does not exist)
         if: steps.secrets.outputs.ok == 'true' && env.PZ_OWNER_PASSWORD != ''
         env:

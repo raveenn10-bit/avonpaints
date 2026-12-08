@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Plus, Minus, Trash2, User, Banknote, CreditCard, Landmark, Clock, ScanBarcode, WifiOff, CheckCircle2, LayoutDashboard } from "lucide-react";
-import { api, lkr, toCents } from "@/lib/api";
+import { api, lkr, toCents, isDemoMode } from "@/lib/api";
 import { Btn, Card, Modal, Spinner, UserChip, input, label, useToast, type Me } from "./ui";
 import { InvoiceView } from "./InvoiceView";
 
@@ -21,6 +21,7 @@ const uid = () => crypto.randomUUID();
 
 export function Pos({ me, logout }: { me: Me; logout: () => void }) {
   const toast = useToast();
+  const demo = isDemoMode();
   const [q, setQ] = useState("");
   const [results, setResults] = useState<Item[]>([]);
   const [searching, setSearching] = useState(false);
@@ -49,6 +50,7 @@ export function Pos({ me, logout }: { me: Me; logout: () => void }) {
 
   // offline queue
   const flush = useCallback(async () => {
+    if (isDemoMode()) return;
     const list = readQ();
     if (!list.length) return;
     const left: Queued[] = [];
@@ -59,7 +61,7 @@ export function Pos({ me, logout }: { me: Me; logout: () => void }) {
     if (!left.length) toast.ok("Offline bills synced");
   }, [toast]);
   useEffect(() => {
-    setQueue(readQ()); setOnline(navigator.onLine);
+    if (!isDemoMode()) setQueue(readQ()); setOnline(navigator.onLine);
     const on = () => { setOnline(true); flush(); }, off = () => setOnline(false);
     window.addEventListener("online", on); window.addEventListener("offline", off);
     const t = setInterval(flush, 30000);
@@ -99,6 +101,7 @@ export function Pos({ me, logout }: { me: Me; logout: () => void }) {
   const reset = () => { setCart([]); setCustomer(null); setPhone(""); setNewName(""); setDiscount(""); setPays([{ method: "cash", amount: "", reference: "" }]); setTier("retail"); searchRef.current?.focus(); };
 
   const complete = async () => {
+    if (isDemoMode() && !navigator.onLine) return toast.err("Demo billing requires internet; no offline records will be stored.");
     if (!cart.length) return toast.err("Cart is empty");
     if (credit > 0 && !customer) return toast.err("Credit balance needs a registered customer");
     const payload = {
@@ -113,7 +116,7 @@ export function Pos({ me, logout }: { me: Me; logout: () => void }) {
       const r = await api<{ id: string; number: string }>("/pos/sale", "POST", payload);
       setDone(r.id); toast.ok(`Saved ${r.number}`); reset();
     } catch (e) {
-      if ((e as { status?: number }).status === 0) {
+      if ((e as { status?: number }).status === 0 && !isDemoMode()) {
         const qd = [...readQ(), { id: payload.id, payload, at: Date.now() }]; writeQ(qd); setQueue(qd);
         toast.ok("Offline: bill saved on this device and will sync automatically"); reset();
       } else toast.err(e);
@@ -139,12 +142,13 @@ export function Pos({ me, logout }: { me: Me; logout: () => void }) {
         </div>
         <div className="flex items-center gap-2">
           {["owner", "admin", "accountant", "inventory"].includes(me.role) && (
-            <Link href="/admin" className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white/10 px-3 text-sm font-semibold hover:bg-white/20"><LayoutDashboard className="h-4 w-4" /> Admin</Link>
+            <Link href={demo ? "/admin?demo=1" : "/admin"} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white/10 px-3 text-sm font-semibold hover:bg-white/20"><LayoutDashboard className="h-4 w-4" /> Admin</Link>
           )}
           <UserChip me={me} logout={logout} />
         </div>
       </header>
 
+      {demo && <div role="status" className="bg-amber-100 px-4 py-3 text-sm font-bold text-amber-900">DEMO POS — Sample bills only. No real stock, payments or offline queue affected. <a href="/pos" className="underline">Exit demo</a></div>}
       <div className="grid gap-4 p-3 lg:grid-cols-[1fr_420px] lg:p-4">
         {/* products */}
         <Card>

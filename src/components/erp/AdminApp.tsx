@@ -6,7 +6,7 @@ import Link from "next/link";
 import {
   LayoutDashboard, Package, Tags, Boxes, Users, Truck, Receipt, Wallet, BarChart3, UserCog, Settings as SettingsIcon, ShoppingCart, Plus, Search, Pencil, Upload, Download, Menu, X,
 } from "lucide-react";
-import { API_URL, api, getToken, lkr, toCents } from "@/lib/api";
+import { API_URL, api, getToken, lkr, toCents, isDemoMode, demoHeaders } from "@/lib/api";
 import { Btn, Card, Modal, Spinner, Stat, UserChip, input, label, useToast, type Me } from "./ui";
 import { InvoiceView } from "./InvoiceView";
 
@@ -33,7 +33,8 @@ const todayLK = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0,
 const monthStart = () => todayLK().slice(0, 8) + "01";
 
 export function AdminApp({ me, logout }: { me: Me; logout: () => void }) {
-  const tabs = TABS.filter((t) => (t.roles as readonly string[]).includes(me.role));
+  const demo = isDemoMode();
+  const tabs = TABS.filter((t) => (t.roles as readonly string[]).includes(me.role) && (!demo || t.id !== "staff"));
   const [tab, setTab] = useState<TabId>(tabs[0]?.id || "invoices");
   const [nav, setNav] = useState(false);
   const toast = useToast();
@@ -46,10 +47,11 @@ export function AdminApp({ me, logout }: { me: Me; logout: () => void }) {
           <span className="hidden font-display text-lg font-bold sm:inline">Admin</span>
         </div>
         <div className="flex items-center gap-2">
-          {["owner", "admin", "cashier"].includes(me.role) && <Link href="/pos" className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#FFC20E] px-4 text-sm font-bold text-[#0A2463]"><ShoppingCart className="h-4 w-4" /> POS</Link>}
+          {["owner", "admin", "cashier"].includes(me.role) && <Link href={demo ? "/pos?demo=1" : "/pos"} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#FFC20E] px-4 text-sm font-bold text-[#0A2463]"><ShoppingCart className="h-4 w-4" /> POS</Link>}
           <UserChip me={me} logout={logout} />
         </div>
       </header>
+      {demo && <div role="status" className="flex flex-wrap items-center justify-between gap-2 bg-amber-100 px-4 py-3 text-sm font-bold text-amber-900"><span>DEMO MODE — Sample business data only. Real business records are separate.</span><a href="/admin" className="rounded-lg bg-amber-900 px-3 py-2 text-white">Exit demo / Live data</a></div>}
       <div className="flex">
         <aside className={`${nav ? "block" : "hidden"} fixed inset-y-0 left-0 top-16 z-20 w-64 overflow-y-auto border-r border-slate-200 bg-white p-3 lg:sticky lg:block lg:h-[calc(100vh-64px)]`}>
           {tabs.map((t) => (
@@ -70,7 +72,7 @@ export function AdminApp({ me, logout }: { me: Me; logout: () => void }) {
           {tab === "expenses" && <Expenses toast={toast} />}
           {tab === "reports" && <Reports toast={toast} />}
           {tab === "staff" && <Staff toast={toast} me={me} />}
-          {tab === "settings" && <SettingsTab toast={toast} />}
+          {tab === "settings" && <SettingsTab toast={toast} me={me} />}
         </main>
       </div>
       {toast.node}
@@ -199,7 +201,7 @@ function ProductEditor({ product, cats, brands, toast, onClose, onSaved }: { pro
     if (!["image/webp", "image/png", "image/jpeg"].includes(file.type) || file.size > 5 * 1024 * 1024) return toast.err("Use a WebP/PNG/JPG under 5MB");
     setBusy(true);
     try {
-      const r = await fetch(API_URL + "/admin/images", { method: "POST", headers: { Authorization: "Bearer " + getToken(), "Content-Type": file.type }, body: file });
+      const r = await fetch(API_URL + "/admin/images", { method: "POST", headers: { ...demoHeaders(), Authorization: "Bearer " + getToken(), "Content-Type": file.type }, body: file });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "Upload failed");
       const key = j.key || j.path || j.id;
@@ -682,11 +684,12 @@ function Staff({ toast, me }: { toast: Toast; me: Me }) {
 }
 
 /* ---------- Settings ---------- */
-function SettingsTab({ toast }: { toast: Toast }) {
+function SettingsTab({ toast, me }: { toast: Toast; me: Me }) {
   const { data, reload } = useLoad<{ items: { key: string; value: string }[] }>("/admin/settings", toast);
   const s = Object.fromEntries((data?.items || []).map((x) => [x.key, x.value]));
   return (
     <div className="grid gap-4 lg:grid-cols-2">
+      {me.role === "owner" && <DemoDataCard toast={toast} />}
       <Card title="Loyalty points">
         <form className="space-y-3" onSubmit={async (e) => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>; try { await api("/admin/settings", "PATCH", { loyalty_enabled: f.en === "on" ? "1" : "0", loyalty_rate_bp: String(Math.round(Number(f.rate) * 100)) }); toast.ok("Saved"); reload(); } catch (er) { toast.err(er); } }}>
           <label className="flex items-center gap-2 text-sm font-semibold"><input name="en" type="checkbox" className="h-5 w-5" defaultChecked={s.loyalty_enabled === "1"} key={s.loyalty_enabled} /> Give loyalty points (by phone number)</label>
@@ -703,4 +706,31 @@ function SettingsTab({ toast }: { toast: Toast }) {
       </Card>
     </div>
   );
+}
+
+/* Demo is isolated from all production records. Full-page navigation resets UI caches. */
+function DemoDataCard({toast}:{toast:Toast}) {
+  const {data,reload}=useLoad<{invoices:number;customers:number}>("/admin/demo",toast);
+  const [busy,setBusy]=useState(false);
+  const demo=isDemoMode();
+  const run=async(clear:boolean)=>{
+    if(clear && !window.confirm("Delete ALL sample demo data? Real business data will not be changed.")) return;
+    setBusy(true);
+    try {
+      await api(clear?"/admin/demo/clear":"/admin/demo/generate","POST",clear?{confirm:"DELETE DEMO"}:{});
+      toast.ok(clear?"Demo data removed":"Demo data generated");
+      reload();
+      if(clear && demo) window.location.assign("/admin");
+    } catch(e){toast.err(e);} finally{setBusy(false);}
+  };
+  return <Card title="Demo Data Management" className="lg:col-span-2">
+    <p className="mb-3 text-sm text-slate-600">Show a realistic sample business without changing your live data. Demo records are stored in a separate database. No real SMS or payments are sent.</p>
+    <div className="mb-3 rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-900">{data ? data.invoices+" sample invoices · "+data.customers+" sample customers" : "Checking demo status..."}</div>
+    <div className="flex flex-wrap gap-2">
+      <Btn variant="green" disabled={busy||!data||data.invoices>0} onClick={()=>run(false)}>Generate Demo Data</Btn>
+      <Btn disabled={busy||!data||data.invoices===0} onClick={()=>window.location.assign(demo?"/admin":"/admin?demo=1")}>{demo?"Exit Demo Mode":"Open Demo Dashboard"}</Btn>
+      <Btn variant="danger" disabled={busy||!data||data.invoices===0} onClick={()=>run(true)}>Delete All Demo Data</Btn>
+    </div>
+    <p className="mt-3 text-xs text-slate-500">Owner only. Demo POS allows online sample billing; offline queue and other editing are disabled in demo mode.</p>
+  </Card>;
 }

@@ -13,3 +13,9 @@ migrations_dir = "migrations"
 [[r2_buckets]]
 binding = "STORAGE"
 bucket_name = "paintzone-storage"
+
+[[d1_databases]]
+binding = "DEMO_DB"
+database_name = "paintzone-demo"
+database_id = "6ed58db4-1be2-48d3-ab9d-25fa890b5248"
+migrations_dir = "demo-migrations"

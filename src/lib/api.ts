@@ -13,6 +13,8 @@ export const setToken = (t: string) => {
   try { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); } catch { /* ignore */ }
 };
 
+export const isDemoMode = () => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("demo") === "1";
+export const demoHeaders = (): Record<string,string> => isDemoMode() ? {"X-Paintzone-Demo":"1"} : {};
 export class ApiError extends Error {
   status: number;
   constructor(msg: string, status: number) { super(msg); this.status = status; }
@@ -24,7 +26,7 @@ export async function api<T = unknown>(path: string, method = "GET", data?: unkn
   try {
     r = await fetch(API_URL + path, {
       method,
-      headers: { ...(t ? { Authorization: "Bearer " + t } : {}), ...(data !== undefined ? { "Content-Type": "application/json" } : {}) },
+      headers: { ...(!path.startsWith("/auth/") && path !== "/me" ? demoHeaders() : {}), ...(t ? { Authorization: "Bearer " + t } : {}), ...(data !== undefined ? { "Content-Type": "application/json" } : {}) },
       ...(data !== undefined ? { body: JSON.stringify(data) } : {}),
     });
   } catch {
