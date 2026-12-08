@@ -1,0 +1,15 @@
+# Paintzone API — Cloudflare Worker (uses EXISTING resources; do not recreate)
+name = "paintzone-api"
+main = "worker.mjs"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "paintzone-db"
+database_id = "c0fc8603-8303-4ba3-a577-0512124b4496"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "STORAGE"
+bucket_name = "paintzone-storage"
