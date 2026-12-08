@@ -239,7 +239,7 @@ function ProductEditor({ product, cats, brands, toast, onClose, onSaved }: { pro
     <Modal open onClose={onClose} title={product ? `Edit: ${product.name}` : "Add product"} wide>
       <div className="grid gap-4 md:grid-cols-[180px_1fr]">
         <div>
-          <span className="relative block aspect-square overflow-hidden rounded-2xl bg-slate-50 ring-1 ring-slate-200">{f.image && <Image src={f.image} alt="" fill sizes="180px" className="object-contain" />}</span>
+          <span className="relative mx-auto flex h-28 w-full max-w-[180px] items-center justify-center overflow-hidden rounded-xl bg-slate-50 ring-1 ring-slate-200 md:h-40">{f.image ? <Image src={f.image} alt="Product photo" fill sizes="180px" className="object-contain" /> : <span className="text-xs text-slate-500">No product photo</span>}</span>
           <label className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-slate-100 px-3 py-2 text-sm font-semibold text-[#0A2463] hover:bg-slate-200">
             <Upload className="h-4 w-4" /> Upload photo
             <input type="file" accept="image/webp,image/png,image/jpeg" className="sr-only" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
