@@ -646,6 +646,7 @@ type U = { id: string; username: string; role: string; active: number; must_chan
 function Staff({ toast, me }: { toast: Toast; me: Me }) {
   const { data, reload } = useLoad<{ items: U[] }>("/admin/users", toast);
   const [reset, setReset] = useState<U | null>(null);
+  const [pinUser,setPinUser]=useState<U|null>(null);
   const roles = me.role === "owner" ? ["owner", "admin", "cashier", "inventory", "accountant"] : ["admin", "cashier", "inventory", "accountant"];
   const patch = async (u: U, data: Record<string, unknown>, msg: string) => { try { await api("/admin/users", "PATCH", { id: u.id, ...data }); toast.ok(msg); reload(); } catch (e) { toast.err(e); } };
   return (
@@ -672,7 +673,7 @@ function Staff({ toast, me }: { toast: Toast; me: Me }) {
               <td className="px-3 py-2"><select aria-label="Role" className={input + " !py-1.5"} value={u.role} disabled={u.role === "owner" && me.role !== "owner"} onChange={(e) => patch(u, { role: e.target.value }, "Role updated")}>{Array.from(new Set([...roles, u.role])).map((r) => <option key={r}>{r}</option>)}</select></td>
               <td className="px-3 py-2">{u.active ? <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-700">Active</span> : <span className="rounded-full bg-slate-200 px-2 py-0.5 text-xs font-bold">Removed</span>}</td>
               <td className="flex flex-wrap gap-1 px-3 py-2">
-                <Btn variant="ghost" onClick={() => setReset(u)}>Reset password</Btn>
+                <Btn variant="ghost" onClick={() => setReset(u)}>Reset password</Btn><Btn variant="ghost" onClick={()=>setPinUser(u)}>Set PIN</Btn>
                 {u.username !== me.username && (u.active ? <Btn variant="danger" onClick={() => confirm(`Remove ${u.username}? They will be signed out and blocked.`) && patch(u, { active: false }, "Staff removed")}>Remove</Btn> : <Btn variant="ghost" onClick={() => patch(u, { active: true }, "Staff re-activated")}>Re-activate</Btn>)}
               </td>
             </tr>
@@ -680,6 +681,7 @@ function Staff({ toast, me }: { toast: Toast; me: Me }) {
         </Table>
         <p className="mt-2 text-xs text-slate-500">Removing keeps their past bills for records (accounts are deactivated, never deleted).</p>
       </Card>
+      {pinUser&&<Modal open onClose={()=>setPinUser(null)} title={"Set PIN for "+pinUser.username}><form className="space-y-3" onSubmit={async e=>{e.preventDefault();const f=new FormData(e.currentTarget);try{await api("/admin/staff-pin","POST",{username:pinUser.username,pin:f.get("pin")});toast.ok("PIN saved");setPinUser(null);}catch(e){toast.err(e);}}}><input name="pin" aria-label="Four digit PIN" type="password" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} required className={input}/><Btn type="submit">Save PIN</Btn></form></Modal>}
       {reset && (
         <Modal open onClose={() => setReset(null)} title={`New password for ${reset.username}`}>
           <form className="space-y-3" onSubmit={async (e) => { e.preventDefault(); const f = new FormData(e.currentTarget); await patch(reset, { password: f.get("pw") }, "Password reset. They must change it at next login."); setReset(null); }}>

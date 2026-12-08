@@ -51,6 +51,36 @@ if(!user)fail('Session expired',401);
 if(p==='/auth/logout'&&m==='POST'){await q('DELETE FROM sessions WHERE token_hash=?',th).run();return json({ok:true});}
 if(p==='/auth/password'&&m==='POST'){const b=await body(r);const old=str(b.currentPassword,256),next=str(b.newPassword,256);if(next.length<14||next===old)fail('Use a different password of at least 14 characters');if(!same(await hash(old,user.salt),user.password_hash))fail('Invalid current password',401);const salt=hex(crypto.getRandomValues(new Uint8Array(16)));await e.DB.batch([q('UPDATE users SET salt=?,password_hash=?,must_change=0 WHERE id=?',salt,await hash(next,salt),user.id),q('DELETE FROM sessions WHERE user_id=?',user.id)]);return json({ok:true,loginAgain:true});}
 if(user.must_change)fail('Change initial password before continuing',403);
+const pinState=await first('SELECT locked FROM quick_locks WHERE token_hash=?',th);
+if(p==='/auth/pin/status'&&m==='GET')return json({locked:!!pinState?.locked,configured:!!(await first('SELECT user_id FROM staff_pins WHERE user_id=?',user.id))});
+if(p==='/auth/pin/unlock'&&m==='POST'){
+ const b=await body(r),pin=String(b.pin||''),now=Date.now();
+ if(!/^\d{4}$/.test(pin))fail('Enter four digits');
+ const a=await first('SELECT * FROM staff_pins WHERE user_id=?',user.id);
+ if(!a)fail('PIN not configured',403);
+ if(a.blocked_until>now)fail('Try again in 15 minutes',429);
+ if(!same(await hash(pin,a.salt),a.pin_hash)){
+ await q('UPDATE staff_pins SET attempts=CASE WHEN blocked_until>0 AND blocked_until<=? THEN 1 ELSE attempts+1 END,blocked_until=CASE WHEN attempts>=4 AND blocked_until=0 THEN ? ELSE 0 END WHERE user_id=?',now,now+900000,user.id).run();
+ fail('Incorrect PIN',401);
+ }
+ await e.DB.batch([q('UPDATE staff_pins SET attempts=0,blocked_until=0 WHERE user_id=?',user.id),q('DELETE FROM quick_locks WHERE token_hash=?',th)]);
+ return json({ok:true});
+}
+if(pinState?.locked)fail('Session locked',423);
+if(p==='/auth/pin/lock'&&m==='POST'){
+ if(!await first('SELECT user_id FROM staff_pins WHERE user_id=?',user.id))fail('Ask an administrator to set your PIN');
+ await q('INSERT OR REPLACE INTO quick_locks(token_hash,locked) VALUES(?,1)',th).run();return json({ok:true});
+}
+if(p==='/admin/staff-pin'&&m==='POST'){
+ if(!['owner','admin'].includes(user.role))fail('Permission denied',403);
+ const b=await body(r),target=await first('SELECT id,role FROM users WHERE username=? AND active=1',str(b.username,100).toLowerCase()),pin=String(b.pin||'');
+ if(!target|| (target.role==='owner'&&user.role!=='owner'))fail('Permission denied',403);
+ if(!/^\d{4}$/.test(pin))fail('Enter four digits');
+ const salt=hex(crypto.getRandomValues(new Uint8Array(16)));
+ await q('INSERT INTO staff_pins(user_id,salt,pin_hash) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET salt=excluded.salt,pin_hash=excluded.pin_hash,attempts=0,blocked_until=0',target.id,salt,await hash(pin,salt)).run();
+ return json({ok:true});
+}
+
 {const d=await demoRoutes({r,e,p,m,json,user,body,fail});if(d)return d;}
 if(r.headers.get('X-Paintzone-Demo')==='1'){
   if(user.role!=='owner')fail('Owner permission required for demo mode',403);

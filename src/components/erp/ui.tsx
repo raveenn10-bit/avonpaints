@@ -93,19 +93,22 @@ export const Spinner = () => <Loader2 className="h-4 w-4 animate-spin" />;
 export function AuthGate({ title, children }: { title: string; children: (me: Me, logout: () => void) => React.ReactNode }) {
   const [me, setMe] = useState<Me | null>(null);
   const [checking, setChecking] = useState(true);
+  const [locked,setLocked]=useState(false);
+  const [pin,setPin]=useState("");
   const [mustChange, setMustChange] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
     if (!getToken()) { setChecking(false); return; }
-    api<Me>("/me").then(setMe).catch((e) => { if (e.status === 403) setMustChange(true); else setToken(""); }).finally(() => setChecking(false));
+    api<{locked:boolean}>("/auth/pin/status").then(async s=>{if(s.locked){setLocked(true);return;}setMe(await api<Me>("/me"));}).catch((e) => { if (e.status === 403) setMustChange(true); else setToken(""); }).finally(() => setChecking(false));
   }, []);
 
   const logout = () => { api("/auth/logout", "POST", {}).catch(() => {}); setToken(""); setMe(null); };
 
   if (checking) return <div className="flex min-h-[70vh] items-center justify-center text-slate-500"><Spinner /></div>;
-  if (me) return <>{children(me, logout)}</>;
+  if (locked) return <div className="flex min-h-[80vh] items-center justify-center bg-[#F4F7FC] p-4"><div className="w-full max-w-xs space-y-4 rounded-3xl bg-white p-6 shadow-xl"><h1 className="text-center text-xl font-bold text-[#0A2463]">Quick Access PIN</h1><input aria-label="Four digit PIN" type="password" inputMode="numeric" maxLength={4} value={pin} onChange={e=>setPin(e.target.value.replace(/[^0-9]/g,""))} className={input+" text-center text-2xl tracking-widest"}/><div className="grid grid-cols-3 gap-2">{["1","2","3","4","5","6","7","8","9","C","0","⌫"].map(n=><button key={n} type="button" className="rounded-xl bg-slate-100 p-3 text-lg font-bold" onClick={()=>setPin(v=>n==="C"?"":n==="⌫"?v.slice(0,-1):(v+n).slice(0,4))}>{n}</button>)}</div>{error&&<p role="alert" className="text-sm text-red-600">{error}</p>}<Btn className="w-full" disabled={busy||pin.length!==4} onClick={async()=>{setBusy(true);setError("");try{await api("/auth/pin/unlock","POST",{pin});setMe(await api<Me>("/me"));setLocked(false);setPin("");}catch(e){setError(e instanceof Error?e.message:"Unlock failed");setPin("");}finally{setBusy(false);}}}>Unlock</Btn><Btn variant="ghost" className="w-full" onClick={()=>{logout();setLocked(false);setError("");}}>Use password instead</Btn></div></div>;
+  if (me) return <>{children(me, logout)}<button type="button" className="fixed bottom-4 right-4 z-40 rounded-full bg-[#0A2463] px-4 py-3 text-sm font-bold text-white shadow-lg" onClick={async()=>{try{await api("/auth/pin/lock","POST",{});setLocked(true);setError("");}catch(e){window.alert(e instanceof Error?e.message:"Lock failed");}}}>Lock PIN</button></>;
 
   return (
     <div className="flex min-h-[80vh] items-center justify-center bg-[#F4F7FC] px-4 py-10">
