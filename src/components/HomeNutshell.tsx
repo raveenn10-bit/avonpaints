@@ -7,7 +7,7 @@ import { Reveal, Stagger, StaggerItem } from "./motion/Reveal";
 import { buildWhatsAppUrl } from "@/lib/config";
 
 const TILES = [
-  { href: "/colours#colour-cards", label: "Colour Cards", sub: "Dulux & Multilac shades", icon: Palette, tone: "from-[#E1251B] to-[#FF8A00]" },
+  { href: "/colours#colour-cards", label: "Colour Cards", sub: "Dulux, Multilac & Nippon shades", icon: Palette, tone: "from-[#E1251B] to-[#FF8A00]" },
   { href: "/products?category=waterproofing-paints", label: "Waterproofing", sub: "Walls, roofs & damp areas", icon: Droplets, tone: "from-[#0A7CFF] to-[#0A2463]" },
   { href: "/products?category=water-based-wood-coatings", label: "Wood Care", sub: "Stains, topcoats & PU", icon: TreePine, tone: "from-[#8B5A2B] to-[#C4160F]" },
   { href: "/products?category=weather-shield-paints", label: "Exterior Protection", sub: "Weathershield range", icon: PaintBucket, tone: "from-[#22A447] to-[#0A7CFF]" },

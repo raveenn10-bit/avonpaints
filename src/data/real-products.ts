@@ -7,6 +7,8 @@ import type { Product } from "./catalog";
 export interface SizePrice {
   white?: number; // Brilliant White MRP
   colours?: number; // Colours MRP
+  whiteSale?: number;
+  coloursSale?: number;
 }
 
 export interface ProductSpecs {
@@ -211,13 +213,6 @@ export const REAL_PRODUCTS: Real[] = [
     specs: { surfaces: "Interior and exterior wooden and steel surfaces", dilution: "Use 850-8 Dulux Thinner (10% - 20%)", recoat: "16 to 24 hrs", coverage: "Up to 160 sq. ft. per litre", coats: "2 coat application. Use a primer (Wood Aluminium Primer & Sealer)" },
   },
   {
-    ...base, id: "dulux-superkote-super-gloss-enamel", slug: "dulux-superkote-super-gloss-enamel", name: "Dulux SuperKote Super Gloss Enamel", brand: "Dulux",
-    category: "Enamel Paints", categorySlug: "enamel-paints", subCategory: "Enamel", image: PENDING, sizes: ["200ml", "500ml", "1L", "4L"],
-    colors: [{ name: "Brilliant White", hex: "#FFFFFF" }, { name: "Golden Yellow", hex: "#F6A21C" }, { name: "Navy Blue", hex: "#24427A" }],
-    shortDesc: "Super gloss enamel for all interior and exterior wood and metal.",
-    specs: { surfaces: "All types of interior and exterior wood and metal surfaces", dilution: "For normal use, thinning is usually not necessary; if required add up to 10% thinner", recoat: "4 hrs", coverage: "Up to 160 sq. ft. per litre", coats: "2 coat application" },
-  },
-  {
     ...base, id: "dulux-aquatech-waterproofing", slug: "dulux-aquatech-waterproofing", name: "Dulux AquaTech Premium Waterproofing Paint", brand: "Dulux",
     category: "Waterproofing Paints", categorySlug: "waterproofing-paints", subCategory: "Waterproofing", image: PENDING, sizes: ["1L", "4L", "10L", "20L"],
     colors: [{ name: "Brilliant White", hex: "#FFFFFF" }, { name: "Cool Blue", hex: "#A6DCE3" }, { name: "Flint Grey", hex: "#5F6162" }],
@@ -255,6 +250,95 @@ export const REAL_PRODUCTS: Real[] = [
     category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Floor Coating", image: PENDING, sizes: ["1L", "5L"], colors: [{ name: "Standard", hex: "#E5E7EB" }],
     shortDesc: "Water-based PU coating for interior wooden floors.",
     specs: { surfaces: "Well sanded smooth interior wooden surfaces", dilution: "1st coat with 20% water, 2nd & 3rd coat as is (no thinning)", recoat: "1 to 4 hrs depending on weather", coverage: "Up to 150 sq. ft. per litre" },
+  },
+  // ---------------- Enamel ----------------
+  {
+    ...base, id: "dulux-stellar-enamel", slug: "dulux-stellar-high-gloss-enamel", name: "Dulux Stellar High Gloss Enamel", brand: "Dulux",
+    category: "Enamel Paints", categorySlug: "enamel-paints", subCategory: "Gloss Enamel", image: `${P}dulux-stellar-enamel.webp`, sizes: ["500ml", "1L", "4L"], isFeatured: true,
+    shortDesc: "Solvent-based high gloss enamel with Diamond Strong formula for a long-lasting mirror-like finish on wood and metal.",
+    prices: { "4L": { white: 14990, colours: 14690 }, "1L": { white: 4100, colours: 4000 }, "500ml": { white: 2360, colours: 2350 } },
+    discountPct: 25,
+    specs: { surfaces: "Interior & exterior wood and metal", dilution: "Usually not needed; up to 20% with Dulux Thinner 850-8 or Mineral Turpentine", recoat: "Touch dry 2-4 hrs, recoat 16-24 hrs", coverage: "200-220 sq. ft. per litre", coats: "2 coats", note: "Specs from the pack label." },
+  },
+  {
+    ...base, id: "dulux-superkote-enamel", slug: "dulux-superkote-super-gloss-enamel", name: "Dulux SuperKote Super Gloss Enamel", brand: "Dulux",
+    category: "Enamel Paints", categorySlug: "enamel-paints", subCategory: "Gloss Enamel", image: `${P}dulux-superkote-enamel.webp`, sizes: ["500ml", "1L", "4L"],
+    shortDesc: "High gloss enamel with a mirror-like finish, high opacity and fast drying for wood and metal.",
+    prices: { "4L": { white: 13645, colours: 12850 }, "1L": { white: 3625, colours: 3410 }, "500ml": { white: 1990, colours: 1915 } },
+    discountPct: 22,
+    specs: { surfaces: "Interior & exterior wood and metal", dilution: "Up to 20% (4 parts paint, 1 part Dulux Thinner 850-8 or Mineral Turpentine)", recoat: "Touch dry 2-4 hrs", coverage: "Up to 220 sq. ft. per litre", coats: "2 coats", note: "Prime wood with Dulux Wood Aluminium Sealer, metal with Dulux Stellar QD Zinc Phosphate Primer." },
+  },
+  {
+    ...base, id: "multilac-premium-gloss-enamel", slug: "multilac-premium-gloss-enamel", name: "Multilac Premium Gloss Enamel", brand: "Multilac",
+    category: "Enamel Paints", categorySlug: "enamel-paints", subCategory: "Gloss Enamel", image: `${P}multilac-premium-gloss-enamel.webp`, sizes: ["500ml", "1L", "4L"], isOffer: true,
+    shortDesc: "Alkyd gloss enamel for wood and metal with long-lasting shine. Lead safe.",
+    prices: { "4L": { white: 12290, colours: 11790 }, "1L": { white: 3490, colours: 3290 }, "500ml": { white: 1990, colours: 1890 } },
+    discountPct: 25,
+    specs: { surfaces: "Interior & exterior wood and metal", coverage: "16-18 m² per litre", coats: "2 coats", note: "Specs from the pack label." },
+  },
+  {
+    ...base, id: "multilac-premium-matt-enamel", slug: "multilac-premium-matt-enamel", name: "Multilac Premium Matt Enamel", brand: "Multilac",
+    category: "Enamel Paints", categorySlug: "enamel-paints", subCategory: "Matt Enamel", image: `${P}multilac-premium-matt-enamel.webp`, sizes: ["500ml", "1L", "4L"], colors: [{ name: "Cool Blue", hex: "#9CC9CB" }, { name: "Buttermilk", hex: "#F3DFA6" }],
+    shortDesc: "Alkyd matt enamel for wood and metal with a smooth, low-sheen finish. Lead safe.",
+    prices: { "4L": { colours: 11990 }, "1L": { colours: 3590 }, "500ml": { colours: 1990 } },
+    discountPct: 25,
+    specs: { surfaces: "Interior & exterior wood and metal", coverage: "16-18 m² per litre", coats: "2 coats", note: "Specs from the pack label." },
+  },
+  {
+    ...base, id: "dulux-bright-aluminium", slug: "dulux-bright-aluminium", name: "Dulux Bright Aluminium", brand: "Dulux",
+    category: "Enamel Paints", categorySlug: "enamel-paints", subCategory: "Aluminium Paint", image: PENDING, sizes: ["500ml", "1L", "4L"], colors: [{ name: "Standard", hex: "#C0C4C8" }],
+    shortDesc: "Dulux bright aluminium finish for metal and wood.",
+    prices: { "4L": { white: 16275 }, "1L": { white: 4530 }, "500ml": { white: 2500 } },
+    discountPct: 10,
+  },
+  {
+    ...base, id: "multilac-bright-aluminium", slug: "multilac-bright-aluminium", name: "Multilac Bright Aluminium", brand: "Multilac",
+    category: "Enamel Paints", categorySlug: "enamel-paints", subCategory: "Aluminium Paint", image: `${P}multilac-bright-aluminium.webp`, sizes: ["500ml", "1L", "4L"], colors: [{ name: "Standard", hex: "#C0C4C8" }],
+    shortDesc: "Heat and rust resistant bright aluminium paint for metal and wood, interior and exterior. Lead safe.",
+    prices: { "4L": { white: 13490 }, "1L": { white: 3890 }, "500ml": { white: 2190 } },
+    discountPct: 20,
+    specs: { surfaces: "Metal and wood, interior & exterior", coverage: "14-16 m² per litre", note: "Specs from the pack label." },
+  },
+  // ---------------- Waterproofing ----------------
+  {
+    ...base, id: "dulux-aquatech-damp-protect", slug: "dulux-aquatech-damp-protect", name: "Dulux AquaTech Damp Protect", brand: "Dulux",
+    category: "Waterproofing Paints", categorySlug: "waterproofing-paints", subCategory: "Exterior Waterproofing", image: `${P}dulux-aquatech-damp-protect.webp`, sizes: ["1L", "4L", "10L", "20L"], isFeatured: true,
+    shortDesc: "Premium 8-in-1 waterproofing top coat for exterior vertical walls with HydroResist technology.",
+    prices: { "20L": { white: 59000 }, "10L": { white: 31970, colours: 31970, coloursSale: 23978 }, "4L": { white: 13200, colours: 13500, coloursSale: 10125 }, "1L": { white: 3470, colours: 3550, coloursSale: 2663 } },
+    discountPct: 30,
+    specs: { surfaces: "Exterior vertical walls", dilution: "Primer coat 25%, finish coats 10% with water", recoat: "4-6 hrs", coats: "1 primer coat + 1-2 finish coats", note: "Clean thoroughly and treat algae with Dulux Fungicidal Wash first. Colours: 25% off, Brilliant White: 30% off." },
+  },
+  {
+    ...base, id: "multilac-3in1-waterproofing", slug: "multilac-3in1-waterproofing", name: "Multilac 3 in 1 Waterproofing Paint", brand: "Multilac",
+    category: "Waterproofing Paints", categorySlug: "waterproofing-paints", subCategory: "Interior & Exterior", image: `${P}multilac-3in1-waterproofing.webp`, sizes: ["1L", "4L", "10L", "20L"], isOffer: true,
+    shortDesc: "All-in-one waterproofing super brilliant white for exterior and interior walls, bathrooms and roofs. Nano UVR Plus with heat shield.",
+    prices: { "20L": { white: 52990, colours: 52990 }, "10L": { white: 27190, colours: 27190 }, "4L": { white: 11490, colours: 11490 }, "1L": { white: 3390, colours: 3390 } },
+    discountPct: 40,
+    specs: { surfaces: "Walls, bathrooms, roofs and concrete surfaces", recoat: "4-6 hrs", coverage: "6-9 m² per litre", note: "Prime with Multilac Alkali Resistant Primer. Specs from the pack label." },
+  },
+  {
+    ...base, id: "causeway-aqua-safe", slug: "asian-paints-causeway-aqua-safe", name: "Asian Paints Causeway SmartCare Aqua Safe", brand: "Causeway Paint",
+    category: "Waterproofing Paints", categorySlug: "waterproofing-paints", subCategory: "Exterior Waterproofing", image: `${P}causeway-aqua-safe.webp`, sizes: ["1L", "4L", "10L", "20L"],
+    shortDesc: "Premium 6-in-1 exterior waterproofing with Rain Guard technology, anti-dirt and algae resistance. 3 year waterproofing warranty.",
+    prices: { "20L": { white: 52100 }, "10L": { white: 27100 }, "4L": { white: 11250 }, "1L": { white: 3050 } },
+    discountPct: 35,
+    specs: { surfaces: "Exterior walls", dilution: "20% with water", recoat: "4-6 hrs", coverage: "8-9 m² per litre per coat", coats: "2-3 coats", note: "Do not apply when humidity exceeds 85%. Specs from the pack label." },
+  },
+  {
+    ...base, id: "wapp-waterproofing", slug: "wapp-ultimate-waterproofing-paint", name: "WAPP The Ultimate Waterproofing Paint", brand: "WAPP",
+    category: "Waterproofing Paints", categorySlug: "waterproofing-paints", subCategory: "Waterproofing", image: `${P}wapp-waterproofing.webp`, sizes: ["1L", "4L", "10L", "20L"],
+    shortDesc: "Water-based acrylic waterproofing for blind walls, parapet walls, terraces and concrete surfaces. Truly Sri Lankan.",
+    prices: { "20L": { white: 60880, colours: 54180 }, "10L": { white: 31060, colours: 27620 }, "4L": { white: 12880, colours: 11580 }, "1L": { white: 3380, colours: 3060 } },
+    discountPct: 30,
+    specs: { surfaces: "Blind walls, parapet walls, terraces and concrete surfaces", dilution: "1st coat 2:1 paint:water, 2nd & 3rd coats 3:1", recoat: "About 6 hrs; keep dry from water for 72 hrs", coverage: "40-50 sq. ft. per litre (smooth surface)", coats: "3 coats", note: "Specs from the pack label." },
+  },
+  {
+    ...base, id: "thames-aquaseale", slug: "thames-aquaseale-weather-coat", name: "Thames Aquaseale Weather Coat", brand: "Thames",
+    category: "Waterproofing Paints", categorySlug: "waterproofing-paints", subCategory: "Waterproofing", image: `${P}thames-aquaseale.webp`, sizes: ["1L", "4L", "10L", "20L"], isOffer: true,
+    shortDesc: "3-in-1 water repellent coating: waterproofing, weather shield and fungus-resistant roofing paint.",
+    prices: { "20L": { white: 59620, colours: 59620 }, "10L": { white: 30360, colours: 30360 }, "4L": { white: 12760, colours: 12760 }, "1L": { white: 3290, colours: 3290 } },
+    discountPct: 50,
+    specs: { surfaces: "Roofs (asbestos/tile), concrete, water tanks and exterior walls", dilution: "1st coat 2:1 paint:water, 2nd & 3rd coats 3:1", recoat: "4-6 hrs; keep dry from water for 72 hrs", coverage: "100-120 sq. ft. per litre", coats: "3 coats", note: "Specs from the pack label." },
   },
 ];
 

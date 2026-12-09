@@ -5,17 +5,19 @@ import { AnimatePresence, motion } from "motion/react";
 import { Search, X, Check } from "lucide-react";
 import { DULUX_COLOURS, DULUX_RANGES } from "@/data/dulux-colours";
 import { MULTILAC_COLOURS, MULTILAC_RANGES } from "@/data/multilac-colours";
+import { NIPPOLAC_COLOURS, NIPPOLAC_RANGES } from "@/data/nippolac-colours";
 import type { CardColour } from "@/data/colour-card-types";
 
 const CARDS = {
   Dulux: { colours: DULUX_COLOURS as CardColour[], ranges: DULUX_RANGES.map((r) => r.id as string), title: "Dulux Warna colour card" },
   Multilac: { colours: MULTILAC_COLOURS, ranges: MULTILAC_RANGES.map((r) => r.id), title: "Multilac colour card" },
+  "Nippon Paint": { colours: NIPPOLAC_COLOURS, ranges: NIPPOLAC_RANGES.map((r) => r.id), title: "Nippon Paint Nippolac colour card" },
 };
 
 export function ColourCardPicker({
   brand, open, onClose, onPick, selectedId,
 }: {
-  brand: "Dulux" | "Multilac"; open: boolean; onClose: () => void; onPick: (c: CardColour) => void; selectedId?: string;
+  brand: "Dulux" | "Multilac" | "Nippon Paint"; open: boolean; onClose: () => void; onPick: (c: CardColour) => void; selectedId?: string;
 }) {
   const card = CARDS[brand];
   const [q, setQ] = useState("");

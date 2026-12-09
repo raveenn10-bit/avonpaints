@@ -3,9 +3,10 @@ import type { Product } from "@/data/catalog";
 export type PaintMode = "white" | "colours";
 
 /** Brands with a full colour card on /colours. */
-export function cardBrand(p: Product): "Dulux" | "Multilac" | null {
+export function cardBrand(p: Product): "Dulux" | "Multilac" | "Nippon Paint" | null {
   if (p.brand === "Dulux" && p.colors.length > 1) return "Dulux";
   if (p.brand === "Multilac" && p.colors.length > 1) return "Multilac";
+  if (p.brand === "Nippon Paint" && p.colors.length > 1) return "Nippon Paint";
   return null;
 }
 
