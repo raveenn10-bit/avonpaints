@@ -1,11 +1,8 @@
 import { PRODUCTS, CATEGORIES, type Product } from "@/data/catalog";
 import { STORE_CONFIG } from "@/lib/config";
 
-/** Public site URL. Set NEXT_PUBLIC_SITE_URL once the paintzone.lk domain is connected. */
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://avonpaints.vercel.app")
-).replace(/\/$/, "");
+/** Live domain (www.paintzone.lk). Override with NEXT_PUBLIC_SITE_URL only if the domain changes. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.paintzone.lk").replace(/\/$/, "");
 
 export const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path.startsWith("/") ? "" : "/"}${path}`);
 
