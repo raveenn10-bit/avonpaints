@@ -359,6 +359,67 @@ export const REAL_PRODUCTS: Real[] = [
     discountPct: 30,
     specs: { surfaces: "Roof tiles, cement fibre sheets and roofing surfaces", coverage: "120-140 sq. ft. per litre", colours: "Clay, Green, Torrid Blue, Tile Red, Red", note: "Water base. Also packed in 20L (contact for price)." },
   },
+  // ---------------- Wall fillers ----------------
+  {
+    ...base, id: "dulux-acrylic-wall-filler", slug: "dulux-acrylic-wall-filler", name: "Dulux Acrylic Wall Filler", brand: "Dulux",
+    category: "Wall Fillers", categorySlug: "wall-fillers", subCategory: "Wall Filler", image: PENDING, sizes: ["1L", "4L", "10L", "20L"], colors: [{ name: "White", hex: "#F4F4F2" }],
+    shortDesc: "Dulux acrylic wall filler for a smooth base before painting.",
+    prices: { "20L": { white: 14430 }, "10L": { white: 8300 }, "4L": { white: 3350 }, "1L": { white: 1090 } },
+    discountPct: 30,
+  },
+  {
+    ...base, id: "dulux-superkote-wall-filler", slug: "dulux-superkote-wall-filler", name: "Dulux SuperKote Wall Filler", brand: "Dulux",
+    category: "Wall Fillers", categorySlug: "wall-fillers", subCategory: "Wall Filler", image: PENDING, sizes: ["1L", "4L", "10L", "20L"], colors: [{ name: "White", hex: "#F4F4F2" }],
+    shortDesc: "Dulux SuperKote wall filler for smoothing interior and exterior walls.",
+    prices: { "20L": { white: 10840 }, "10L": { white: 5790 }, "4L": { white: 2420 }, "1L": { white: 705 } },
+    discountPct: 30,
+    specs: { dilution: "20-25% with water", recoat: "2-4 hrs", coverage: "110-180 sq. ft. per litre", note: "Specs from the pack label." },
+  },
+  {
+    ...base, id: "multilac-acrylic-wall-filler", slug: "multilac-acrylic-wall-filler", name: "Multilac Acrylic Wall Filler (Interior)", brand: "Multilac",
+    category: "Wall Fillers", categorySlug: "wall-fillers", subCategory: "Wall Filler", image: PENDING, sizes: ["1L", "4L", "10L", "20L"], colors: [{ name: "White", hex: "#F4F4F2" }],
+    shortDesc: "Multilac acrylic wall filler for interior walls.",
+    prices: { "20L": { white: 13990 }, "10L": { white: 7590 }, "4L": { white: 3390 }, "1L": { white: 1090 } },
+    discountPct: 40,
+  },
+  {
+    ...base, id: "multilac-exterior-wall-filler", slug: "multilac-exterior-wall-filler", name: "Multilac Exterior Wall Filler", brand: "Multilac",
+    category: "Wall Fillers", categorySlug: "wall-fillers", subCategory: "Wall Filler", image: PENDING, sizes: ["1L", "4L", "10L", "20L"], colors: [{ name: "White", hex: "#F4F4F2" }],
+    shortDesc: "Multilac wall filler for exterior walls.",
+    prices: { "20L": { white: 15990 }, "10L": { white: 8590 }, "4L": { white: 3790 }, "1L": { white: 1390 } },
+    discountPct: 40,
+  },
+  {
+    ...base, id: "sf-wall-filler", slug: "sf-wall-filler", name: "SF Interior & Exterior Wall Filler", brand: "SF",
+    category: "Wall Fillers", categorySlug: "wall-fillers", subCategory: "Wall Filler", image: PENDING, sizes: ["1L", "4L", "10L", "20L"], colors: [{ name: "White", hex: "#F4F4F2" }],
+    shortDesc: "SF Eco wall filler for interior and exterior walls.",
+    prices: { "20L": { white: 13500 }, "10L": { white: 7400 }, "4L": { white: 3100 }, "1L": { white: 925 } },
+    discountPct: 40,
+    specs: { dilution: "20-30% with water", recoat: "15 mins to 1 hr", coverage: "12-14 m² per litre", note: "Specs from the pack label." },
+  },
+  {
+    ...base, id: "nippon-wall-filler", slug: "nippon-wall-filler", name: "Nippon Paint Wall Filler", brand: "Nippon Paint",
+    category: "Wall Fillers", categorySlug: "wall-fillers", subCategory: "Wall Filler", image: PENDING, sizes: ["1L", "4L", "10L", "20L"], colors: [{ name: "White", hex: "#F4F4F2" }],
+    shortDesc: "Nippon interior wall filler that seals and smooths walls before painting.",
+    prices: { "20L": { white: 12940 }, "10L": { white: 7250 }, "4L": { white: 2990 }, "1L": { white: 890 } },
+    discountPct: 30,
+    specs: { surfaces: "Interior walls", note: "Reduces absorption and saves on the first top coat." },
+  },
+  {
+    ...base, id: "causeway-wall-filler", slug: "causeway-wall-filler", name: "Asian Paints Causeway Wall Filler", brand: "Causeway Paint",
+    category: "Wall Fillers", categorySlug: "wall-fillers", subCategory: "Wall Filler", image: PENDING, sizes: ["1L", "4L", "10L", "20L"], colors: [{ name: "White", hex: "#F4F4F2" }],
+    shortDesc: "Asian Paints Causeway wall filler for smooth wall preparation.",
+    prices: { "20L": { white: 13100 }, "10L": { white: 7200 }, "4L": { white: 3150 }, "1L": { white: 1000 } },
+    discountPct: 30,
+    specs: { dilution: "40% with water", coats: "1 coat", note: "Specs from the pack label." },
+  },
+  {
+    ...base, id: "universal-wall-filler", slug: "universal-wall-filler", name: "Universal Wall Filler", brand: "Universal Paint",
+    category: "Wall Fillers", categorySlug: "wall-fillers", subCategory: "Wall Filler", image: PENDING, sizes: ["1L", "4L", "10L", "20L"], colors: [{ name: "White", hex: "#F4F4F2" }],
+    shortDesc: "Universal Paint wall filler for everyday wall preparation.",
+    prices: { "20L": { white: 10150 }, "10L": { white: 5540 }, "4L": { white: 2280 }, "1L": { white: 740 } },
+    discountPct: 30,
+  },
 ];
 
 export const lkr = (n: number) => `Rs. ${n.toLocaleString("en-LK")}`;
