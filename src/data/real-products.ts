@@ -340,6 +340,25 @@ export const REAL_PRODUCTS: Real[] = [
     discountPct: 50,
     specs: { surfaces: "Roofs (asbestos/tile), concrete, water tanks and exterior walls", dilution: "1st coat 2:1 paint:water, 2nd & 3rd coats 3:1", recoat: "4-6 hrs; keep dry from water for 72 hrs", coverage: "100-120 sq. ft. per litre", coats: "3 coats", note: "Specs from the pack label." },
   },
+  // ---------------- Roofing ----------------
+  {
+    ...base, id: "dulux-weathershield-roof", slug: "dulux-weathershield-roof", name: "Dulux Weathershield Roof", brand: "Dulux",
+    category: "Roofing Paints", categorySlug: "roofing-paints", subCategory: "Roof Paint (Water Based)", image: `${P}dulux-weathershield-roof.webp`, sizes: ["1L", "4L", "10L"], isFeatured: true,
+    colors: [{ name: "Autumn Red", hex: "#9B3324" }],
+    shortDesc: "Premium 100% acrylic water-based roof paint. Repels rain, fights fungus, UV protect colour lock technology.",
+    prices: { "10L": { colours: 29900 }, "4L": { colours: 12050 }, "1L": { colours: 3155 } },
+    discountPct: 25,
+    specs: { surfaces: "Old and new cement fibre sheets, roof tiles and concrete roofs (not for new glazed tiles)", dilution: "4 parts paint, 1 part water (20%)", coats: "Primer: 1 coat Dulux Exterior/Interior Sealer, finish: 1-2 coats", coverage: "Up to 110 sq. ft. per litre", note: "Clean thoroughly and treat algae with Dulux Fungicidal Wash. Do not apply in wet weather. All colours, water base." },
+  },
+  {
+    ...base, id: "nippon-roofing-paint", slug: "nippon-nippolac-roofing-paint", name: "Nippon Paint Nippolac Roofing Paint (W/B)", brand: "Nippon Paint",
+    category: "Roofing Paints", categorySlug: "roofing-paints", subCategory: "Roof Paint (Water Based)", image: `${P}nippon-roofing-paint.webp`, sizes: ["1L", "4L", "10L"],
+    colors: [{ name: "Red", hex: "#B23A2E" }],
+    shortDesc: "Low sheen elastomeric acrylic roof paint that resists fungal and algal growth, fading, flaking and harsh tropical weather.",
+    prices: { "10L": { colours: 25210 }, "4L": { colours: 10430 }, "1L": { colours: 2890 } },
+    discountPct: 30,
+    specs: { surfaces: "Roof tiles, cement fibre sheets and roofing surfaces", coverage: "120-140 sq. ft. per litre", colours: "Clay, Green, Torrid Blue, Tile Red, Red", note: "Water base. Also packed in 20L (contact for price)." },
+  },
 ];
 
 export const lkr = (n: number) => `Rs. ${n.toLocaleString("en-LK")}`;
