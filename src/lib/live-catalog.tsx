@@ -1,4 +1,5 @@
 "use client";
+import { PRODUCT_IMAGES } from "@/data/product-images";
 
 import { useEffect, useState } from "react";
 import { PRODUCTS, type Product } from "@/data/catalog";
@@ -28,7 +29,7 @@ function merge(api: ApiProduct[]): Product[] {
     const base: Product = {
       id: a.id, slug: a.slug, name: a.name, brand: a.brand || "Other",
       category: a.category || "Others", categorySlug: a.category_slug || slugCat(a.category || "others"), subCategory: String(d.subCategory || ""),
-      image: a.image || "/images/packshots/pending.webp", sizes: sizes.length ? sizes : ["1L"],
+      image: (a.image && !a.image.startsWith("/images/packshots/") ? a.image : PRODUCT_IMAGES[a.id]) || a.image || "/images/packshots/pending.webp", sizes: sizes.length ? sizes : ["1L"],
       colors: Array.isArray(d.colors) && d.colors.length ? (d.colors as Product["colors"]) : [{ name: "Brilliant White", hex: "#FFFFFF" }],
       isFeatured: !!d.isFeatured, isNewArrival: d.isNewArrival !== false, isOffer: !!d.isOffer,
       priceLabel: "Contact for Price", shortDesc: String(d.shortDesc || d.description || ""), demoNote: "Contact Paintzone.lk to confirm stock and pricing.",
@@ -54,7 +55,8 @@ function apply(p: Product, a: ApiProduct): Product {
   return {
     ...p,
     name: a.name || p.name,
-    image: a.image || p.image,
+    // Imported legacy packshot paths never override the new product images; admin uploads (R2 URLs) still do.
+    image: a.image && !a.image.startsWith("/images/packshots/") ? a.image : p.image,
     shortDesc: typeof d.shortDesc === "string" && d.shortDesc ? d.shortDesc : typeof d.description === "string" && d.description ? d.description : p.shortDesc,
     isFeatured: typeof d.isFeatured === "boolean" ? d.isFeatured : p.isFeatured,
     isNewArrival: typeof d.isNewArrival === "boolean" ? d.isNewArrival : p.isNewArrival,
