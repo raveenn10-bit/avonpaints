@@ -3,14 +3,16 @@ import type { Product } from "@/data/catalog";
 export type PaintMode = "white" | "colours";
 
 /** Brands with a full colour card on /colours. */
-export function cardBrand(p: Product): "Dulux" | "Multilac" | "Nippon Paint" | null {
+export function cardBrand(p: Product): "Dulux" | "Multilac" | "Nippon Paint" | "WAPP" | null {
   if (p.brand === "Dulux" && p.colors.length > 1) return "Dulux";
   if (p.brand === "Multilac" && p.colors.length > 1) return "Multilac";
   if (p.brand === "Nippon Paint" && p.colors.length > 1) return "Nippon Paint";
+  if (p.brand === "WAPP" && p.colors.length > 1) return "WAPP";
   return null;
 }
 
-export const isWhite = (name?: string) => !!name && /white/i.test(name);
+/** Brilliant White base (white price). Tinted shades like "Cream White" or "Lily White" use the colours price. */
+export const isWhite = (name?: string) => !!name && /brilliant white/i.test(name);
 
 /** Does this product come in both Brilliant White and colours? */
 export function hasColourOption(p: Product): boolean {

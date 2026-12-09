@@ -1,3 +1,4 @@
+import { WAPP_COLOURS } from "./wapp-colours";
 // Real products from Avon Paint & Hardware (Paintzone.lk) — prices from the shop's own
 // handwritten price list (MRP, LKR) and specs from the original Dulux "Products at a glance"
 // catalogue. Packshots are the shop's own photos of Sri Lankan packs (background removed).
@@ -321,6 +322,7 @@ export const REAL_PRODUCTS: Real[] = [
   {
     ...base, id: "wapp-waterproofing", slug: "wapp-ultimate-waterproofing-paint", name: "WAPP The Ultimate Waterproofing Paint", brand: "WAPP",
     category: "Waterproofing Paints", categorySlug: "waterproofing-paints", subCategory: "Waterproofing", image: `${P}wapp-waterproofing.webp`, sizes: ["1L", "4L", "10L", "20L"],
+    colors: [{ name: "Brilliant White", hex: "#FFFFFF" }, ...WAPP_COLOURS.filter((c) => c.name !== "Brilliant White").map((c) => ({ name: c.name, hex: c.hex }))],
     shortDesc: "Water-based acrylic waterproofing for blind walls, parapet walls, terraces and concrete surfaces. Truly Sri Lankan.",
     prices: { "20L": { white: 60880, colours: 54180 }, "10L": { white: 31060, colours: 27620 }, "4L": { white: 12880, colours: 11580 }, "1L": { white: 3380, colours: 3060 } },
     discountPct: 30,

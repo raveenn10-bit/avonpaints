@@ -149,7 +149,7 @@ export function ColourExplorer() {
                 className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#F4F7FC] py-3 text-sm font-semibold text-[#0A2463] ring-1 ring-[#0A2463]/15 transition-colors hover:bg-[#FFC20E]/25"
               >
                 <Palette className="h-4 w-4 text-[#C4160F]" />
-                <span>Browse 600+ Dulux, Multilac &amp; Nippon Colours</span>
+                <span>Browse 650+ Dulux, Multilac, Nippon &amp; WAPP Colours</span>
               </Link>
               <a
                 href={buildWhatsAppUrl(

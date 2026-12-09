@@ -1,3 +1,4 @@
+import { isWhite } from "@/lib/pack-sizes";
 import React from "react";
 import type { Product } from "@/data/catalog";
 
@@ -7,7 +8,7 @@ const lkr = (n: number) => `Rs. ${Math.round(n).toLocaleString("en-LK")}`;
 export function sizePrice(product: Product, size: string, colourName?: string) {
   const row = product.prices?.[size];
   if (!row) return null;
-  const wantsWhite = !colourName || /white/i.test(colourName);
+  const wantsWhite = !colourName || isWhite(colourName);
   const mrp = (wantsWhite ? row.white ?? row.colours : row.colours ?? row.white) ?? null;
   if (!mrp) return null;
   const useWhite = wantsWhite ? row.white != null : row.colours == null;

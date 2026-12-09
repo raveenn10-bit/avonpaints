@@ -7,6 +7,7 @@ import { Search, MessageCircle, ShoppingBag, Check, Blend, X, Minus, Plus, Palet
 import { DULUX_COLOURS, DULUX_RANGES } from "@/data/dulux-colours";
 import { MULTILAC_COLOURS, MULTILAC_RANGES } from "@/data/multilac-colours";
 import { NIPPOLAC_COLOURS, NIPPOLAC_RANGES } from "@/data/nippolac-colours";
+import { WAPP_COLOURS, WAPP_RANGES } from "@/data/wapp-colours";
 import { COLOUR_FAMILIES, type CardColour } from "@/data/colour-card-types";
 import { STORE_CONFIG, buildWhatsAppUrl } from "@/lib/config";
 import { useCart } from "@/lib/cart-context";
@@ -40,6 +41,14 @@ const CARDS = [
     colours: NIPPOLAC_COLOURS,
     ranges: NIPPOLAC_RANGES,
     start: "Sea Blue",
+  },
+  {
+    brand: "WAPP",
+    logo: "/images/brand-wapp.webp",
+    title: "WAPP waterproofing colour card",
+    colours: WAPP_COLOURS,
+    ranges: WAPP_RANGES,
+    start: "Banana Green",
   },
 ] as const;
 
@@ -168,7 +177,7 @@ export function BrandColourCards() {
             <span className="paint-underline">{TOTAL}+ brand shades</span>, ready to order
           </h2>
           <p className="font-sinhala mt-2 max-w-2xl text-sm sm:text-base text-[#0F172A]/70">
-            Dulux, Multilac සහ Nippon Paint වර්ණ පත්‍රවල සියලුම වර්ණ මෙතනින් බලලා, ඔබේ බිත්තියට කොහොමද පේන්නේ කියලා බලලා, WhatsApp හරහා ඇණවුම් කරන්න.
+            Dulux, Multilac, Nippon Paint සහ WAPP වර්ණ පත්‍රවල සියලුම වර්ණ මෙතනින් බලලා, ඔබේ බිත්තියට කොහොමද පේන්නේ කියලා බලලා, WhatsApp හරහා ඇණවුම් කරන්න.
           </p>
         </div>
         <div className="inline-flex self-start rounded-full bg-white p-1.5 shadow-md ring-1 ring-[#0A2463]/10 sm:self-auto" role="tablist" aria-label="Colour card brand">
@@ -326,7 +335,7 @@ export function BrandColourCards() {
                 setQuery(e.target.value);
                 setLimit(PAGE);
               }}
-              placeholder={brand === "Dulux" ? "Search name or code, e.g. Magnolia, 30YY…" : brand === "Nippon Paint" ? "Search name, e.g. Sea Blue, Magnolia…" : "Search name or code, e.g. Neelam, MWGC-346…"}
+              placeholder={brand === "Dulux" ? "Search name or code, e.g. Magnolia, 30YY…" : brand === "Nippon Paint" ? "Search name, e.g. Sea Blue, Magnolia…" : brand === "WAPP" ? "Search name, e.g. Banana Green, Tile Red…" : "Search name or code, e.g. Neelam, MWGC-346…"}
               aria-label={`Search ${brand} colours`}
               className="w-full rounded-full border border-[#0A2463]/15 bg-white py-3 pl-11 pr-11 text-sm outline-none transition-shadow focus:border-[#0A2463] focus:ring-2 focus:ring-[#FFC20E]"
             />

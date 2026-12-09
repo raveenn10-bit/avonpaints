@@ -68,7 +68,7 @@ function ProductDetail({ product }: { product: Product }) {
             <div className="mt-3">
               <PriceTag product={product} size={size} colourName={color?.name} large />
               {product.prices && (
-                <p className="mt-1 text-xs text-[#0F172A]/55">Price for {size} · {/white/i.test(color?.name ?? "") || !product.prices[size]?.colours ? "Brilliant White" : "Colours"}. Prices in LKR, subject to change.</p>
+                <p className="mt-1 text-xs text-[#0F172A]/55">Price for {size} · {isWhite(color?.name) || !product.prices[size]?.colours ? "Brilliant White" : "Colours"}. Prices in LKR, subject to change.</p>
               )}
             </div>
             <p className="mt-4 text-base text-[#0F172A]/75 leading-relaxed">{product.shortDesc}</p>
