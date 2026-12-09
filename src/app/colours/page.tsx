@@ -5,9 +5,10 @@ import { ColourStudio } from "@/components/ColourStudio";
 import { BrandColourCards } from "@/components/BrandColourCards";
 
 export const metadata: Metadata = {
-  title: "Colour Explorer & Custom Colour Studio | Paintzone.lk",
+  title: "Paint Colour Cards: Dulux, Multilac & Nippon Shades",
   description:
-    "Browse 400+ Dulux and Multilac colour card shades, preview wall colours and mix your own custom paint colour from our palettes, then order it on WhatsApp from Paintzone.lk, Delgoda.",
+    "Browse 600+ Dulux, Multilac and Nippon Paint colour card shades, preview wall colours and mix your own custom colour, then order it tinted on WhatsApp from Paintzone.lk, Delgoda.",
+  alternates: { canonical: "/colours" },
 };
 
 export default function ColoursPage() {

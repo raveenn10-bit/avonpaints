@@ -10,6 +10,8 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { STORE_CONFIG } from "@/lib/config";
+import { SITE_URL, businessSchema } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteChrome } from "@/components/SiteChrome";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 
@@ -18,53 +20,55 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://paintzone.lk"),
-  title: `${STORE_CONFIG.name} | Architectural Paints, Coatings & Hardware in Delgoda`,
-  description:
-    "Paintzone.lk at 338/C, New Kandy Road, Delgoda, Sri Lanka. Explore interior and exterior paints, wood coatings, waterproofing, brushes, rollers, and hardware essentials.",
-  icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
-    apple: "/apple-icon.png",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Paintzone.lk | Paint Shop in Delgoda: Dulux, Multilac, Nippon Prices",
+    template: "%s | Paintzone.lk Delgoda",
   },
+  description:
+    "Paint and hardware shop at 338/C New Kandy Road, Delgoda, Sri Lanka. Dulux, Multilac, Nippon Paint, Causeway, WAPP and Thames paints below MRP: emulsion, weather shield, enamel, waterproofing, roofing paint, primers and wall fillers. Order on WhatsApp 077 958 8885.",
+  applicationName: STORE_CONFIG.name,
+  keywords: [
+    "paint shop Delgoda", "paint prices Sri Lanka", "Dulux price Sri Lanka", "Multilac price list", "Nippon paint price Sri Lanka",
+    "waterproofing paint Sri Lanka", "roof paint Sri Lanka", "wall filler price", "enamel paint price", "hardware shop Delgoda", "Gampaha paint shop", "තීන්ත කඩ දෙල්ගොඩ",
+  ],
+  alternates: { canonical: "/" },
+  icons: { icon: "/icon.png", shortcut: "/icon.png", apple: "/apple-icon.png" },
   openGraph: {
-    title: `${STORE_CONFIG.name} — Delgoda, Sri Lanka`,
-    description: STORE_CONFIG.taglineSinhala,
+    siteName: STORE_CONFIG.name,
+    title: "Paintzone.lk: Paint & Hardware Shop in Delgoda, Sri Lanka",
+    description: "Dulux, Multilac, Nippon, Causeway, WAPP and Thames paints below MRP. Colour tinting and WhatsApp ordering.",
+    url: "/",
     type: "website",
     locale: "en_LK",
-    images: [
-      {
-        url: "/images/paintzone-logo-og.png",
-        width: 2048,
-        height: 2048,
-        alt: "Paintzone.lk — The Art of Luxury Spaces",
-      },
-    ],
+    alternateLocale: ["si_LK"],
+    images: [{ url: "/images/paintzone-logo-og.png", width: 2048, height: 2048, alt: "Paintzone.lk" }],
   },
+  twitter: { card: "summary_large_image", title: "Paintzone.lk: Paint Shop in Delgoda", description: "Paint prices below MRP. Order on WhatsApp 077 958 8885.", images: ["/images/paintzone-logo-og.png"] },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  category: "shopping",
+  other: { "geo.region": "LK-12", "geo.placename": "Delgoda" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": "HardwareStore",
-    name: STORE_CONFIG.name,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "338/C, New Kandy Road",
-      addressLocality: "Delgoda",
-      addressCountry: "LK",
-    },
-    telephone: STORE_CONFIG.primaryPhone,
-    email: STORE_CONFIG.email,
-    hasMap: STORE_CONFIG.googleMapsUrl,
-  };
 
   return (
     <html lang="en">
       <body className="font-sans antialiased bg-[#F4F7FC] text-[#0F172A] min-h-screen flex flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        <JsonLd
+          data={[
+            businessSchema(),
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/#website`,
+              url: SITE_URL,
+              name: STORE_CONFIG.name,
+              inLanguage: ["en-LK", "si-LK"],
+              publisher: { "@id": `${SITE_URL}/#store` },
+              potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/products?q={search_term_string}`, "query-input": "required name=search_term_string" },
+            },
+          ]}
         />
         <a
           href="#main"
