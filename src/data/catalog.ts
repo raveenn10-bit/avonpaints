@@ -1,3 +1,4 @@
+import { PRODUCT_IMAGES } from "./product-images";
 export interface ProductColor {
   name: string;
   hex: string;
@@ -529,4 +530,6 @@ import { REAL_PRODUCTS } from "./real-products";
 // Demo entries replaced by real catalogue products.
 const REPLACED = new Set(["prod-01", "prod-02", "prod-03", "prod-04", "prod-10", "prod-12"]);
 
-export const PRODUCTS: Product[] = [...REAL_PRODUCTS, ...DEMO_PRODUCTS.filter((p) => !REPLACED.has(p.id))];
+export const PRODUCTS: Product[] = [...REAL_PRODUCTS, ...DEMO_PRODUCTS.filter((p) => !REPLACED.has(p.id))].map((p) =>
+  PRODUCT_IMAGES[p.id] ? { ...p, image: PRODUCT_IMAGES[p.id] } : p,
+);

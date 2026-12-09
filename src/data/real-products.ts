@@ -194,13 +194,6 @@ export const REAL_PRODUCTS: Real[] = [
 
   // ---------------- Other Dulux products (catalogue specs, price pending) ----------------
   {
-    ...base, id: "dulux-weathershield-roof", slug: "dulux-weathershield-roof", name: "Dulux Weathershield Roof", brand: "Dulux",
-    category: "Roofing Paints", categorySlug: "roofing-paints", subCategory: "Roof Paint", image: PENDING, sizes: ["1L", "4L", "10L", "20L"],
-    colors: [{ name: "Harish Red", hex: "#C9473A" }, { name: "Tile Red", hex: "#A55427" }, { name: "Spruce", hex: "#1F4A34" }],
-    shortDesc: "Roof paint for old and new roofs.",
-    specs: { surfaces: "Old and new roofs (cement fibre sheet and unglazed roof tiles)", dilution: "Up to 25%", recoat: "1 to 4 hrs", coverage: "Up to 110 sq. ft. per litre", coats: "2 coat application" },
-  },
-  {
     ...base, id: "dulux-gloss-plus", slug: "dulux-gloss-plus", name: "Dulux Gloss Plus", brand: "Dulux",
     category: "Enamel Paints", categorySlug: "enamel-paints", subCategory: "Enamel", image: PENDING, sizes: ["500ml", "1L", "4L"],
     colors: [{ name: "Brilliant White", hex: "#FFFFFF" }, { name: "Post Office Red", hex: "#8E1420" }, { name: "Black", hex: "#111111" }],
