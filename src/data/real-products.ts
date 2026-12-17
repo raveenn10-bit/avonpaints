@@ -215,7 +215,7 @@ export const REAL_PRODUCTS: Real[] = [
   },
   {
     ...base, id: "dulux-woodcare-wb-sanding-sealer", slug: "dulux-woodcare-water-based-sanding-sealer", name: "Dulux Woodcare Diamond Tough Water-Based Sanding Sealer", brand: "Dulux",
-    category: "Sanding Sealers", categorySlug: "sanding-sealers", subCategory: "Water-Based Sanding Sealer", image: PENDING, sizes: ["1L", "5L"], colors: [{ name: "Clear", hex: "#EDE6D8" }],
+    category: "Sanding Sealers", categorySlug: "sanding-sealers", subCategory: "Water-Based Sanding Sealer", image: "/images/products/dulux-woodcare-wb-sanding-sealer.webp", sizes: ["1L", "5L"], colors: [{ name: "Clear", hex: "#EDE6D8" }],
     shortDesc: "Premium water-based sanding sealer for interior and exterior wood with excellent sealing, filling and sanding properties. Fast curing, very good barrier properties and increases the load-bearing capacity of wooden surfaces. Low odour and environmentally friendly.",
     prices: { "5L": { colours: 30425 }, "1L": { colours: 6505 } },
     discountPct: 30,
@@ -223,7 +223,7 @@ export const REAL_PRODUCTS: Real[] = [
   },
   {
     ...base, id: "jade-woodshield-sanding-sealer", slug: "jade-woodshield-sanding-sealer", name: "Jade Woodshield Water-Based Sanding Sealer", brand: "Jade",
-    category: "Sanding Sealers", categorySlug: "sanding-sealers", subCategory: "Water-Based Sanding Sealer", image: PENDING, sizes: ["500ml", "1L", "4L"], colors: [{ name: "Clear", hex: "#EDE6D8" }],
+    category: "Sanding Sealers", categorySlug: "sanding-sealers", subCategory: "Water-Based Sanding Sealer", image: "/images/products/jade-woodshield-sanding-sealer.webp", sizes: ["500ml", "1L", "4L"], colors: [{ name: "Clear", hex: "#EDE6D8" }],
     shortDesc: "Water-based, eco-friendly premium wood sealer from Colour Max Lanka (Australian technology). Self-levelling filler, sander and primer with excellent sealing, filling, levelling and sanding properties for all types of wooden surfaces. Low VOC, UV protection, no added lead.",
     prices: { "4L": { colours: 21740 }, "1L": { colours: 5550 }, "500ml": { colours: 3025 } },
     discountPct: 25,
@@ -300,7 +300,7 @@ export const REAL_PRODUCTS: Real[] = [
   },
   {
     ...base, id: "jat-masters-wb-primer-exm1500", slug: "jat-masters-water-based-primer-exm1500", name: "JAT Masters Water-Based Primer for Interior & Exterior (EXM1500)", brand: "JAT Paints",
-    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Wood Primer", image: PENDING, sizes: ["500ml", "1L", "4L"], colors: [{ name: "Clear", hex: "#EDE6D8" }],
+    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Wood Primer", image: "/images/products/jat-masters-wb-primer-exm1500.webp", sizes: ["500ml", "1L", "4L"], colors: [{ name: "Clear", hex: "#EDE6D8" }],
     shortDesc: "Masters by JAT: a thixotropic, high-build clear water-based primer for interior and exterior wood with better filling and easy sanding. Ideal for garden furniture, doors, windows and interior woodwork.",
     prices: { "4L": { colours: 32630 }, "1L": { colours: 8620 }, "500ml": { colours: 4790 } },
     discountPct: 25,
@@ -326,7 +326,7 @@ export const REAL_PRODUCTS: Real[] = [
   },
   {
     ...base, id: "jade-woodshield-floor-top-coat", slug: "jade-woodshield-floor-top-coat", name: "Jade Woodshield Water-Based Floor Top Coat", brand: "Jade",
-    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Floor Coating", image: PENDING, sizes: ["500ml", "1L", "4L"], colors: [{ name: "Clear", hex: "#EDE6D8" }],
+    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Floor Coating", image: "/images/products/jade-woodshield-floor-top-coat.webp", sizes: ["500ml", "1L", "4L"], colors: [{ name: "Clear", hex: "#EDE6D8" }],
     shortDesc: "Water-based, eco-friendly clear floor top coat from Colour Max Lanka for wooden floors. Self-levelling for long-lasting beauty, durability, water resistance and colour retention. Low VOC, UV protection, no added lead.",
     prices: { "4L": { colours: 31150 }, "1L": { colours: 9540 }, "500ml": { colours: 5045 } },
     discountPct: 25,
