@@ -253,7 +253,7 @@ export const REAL_PRODUCTS: Real[] = [
     shortDesc: "Italian Sayerlack water-based wood stain that penetrates and preserves exterior timber. Protects against rain, UV and sea salt spray, does not crack, peel or fade, and is self-levelling for easy DIY brushing. Odourless and environment friendly.",
     prices: { "4L": { colours: 21580 }, "1L": { colours: 5580 }, "500ml": { colours: 2890 } },
     discountPct: 30,
-    specs: { surfaces: "Exterior timber sanded up to 180 grit (80, 120, 180)", dilution: "Do not mix with water", recoat: "1 to 4 hrs depending on weather", coverage: "50 g per sq. m per coat", coats: "2 coats, then 2 coats of AZ32 Exterior Top Coat. Light sand with 320 grit between coats", note: "Stir well before use" },
+    specs: { surfaces: "Exterior timber sanded up to 180 grit (80, 120, 180)", dilution: "Do not mix with water", recoat: "1 to 4 hrs depending on weather", coverage: "50 g per sq. m per coat", coats: "2 coats, then 2 coats of AZ32 Exterior Top Coat. Light sand with 320 grit between coats", colours: "Larch / Teak", note: "Stir well before use" },
   },
   {
     ...base, id: "jat-sayerlack-wb-exterior-topcoat", slug: "jat-sayerlack-water-based-exterior-top-coat", name: "JAT Sayerlack Water-Based Exterior Top Coat (AZ32)", brand: "JAT Paints",
@@ -289,7 +289,7 @@ export const REAL_PRODUCTS: Real[] = [
     shortDesc: "Water-based, eco-friendly, high performance wood stain from Colour Max Lanka (Australian technology) for interior and exterior wood. A long-lasting colour enhancer with optimum colour retention, durability and block resistance. Low VOC, UV protection, no added lead.",
     prices: { "4L": { colours: 14790 }, "1L": { colours: 3810 }, "500ml": { colours: 2155 } },
     discountPct: 25,
-    specs: { surfaces: "Interior & exterior wood, fine sanded up to 180 grit", dilution: "Thinning is not recommended", recoat: "1 to 2 hrs", coverage: "10 to 11 sq. m per litre", coats: "2 to 3 coats, light sand with 320 grit between coats. Finish with Jade Top Coat", note: "Shake well before use. Do not apply outside if rain is expected within 24 hrs" },
+    specs: { surfaces: "Interior & exterior wood, fine sanded up to 180 grit", dilution: "Thinning is not recommended", recoat: "1 to 2 hrs", coverage: "10 to 11 sq. m per litre", coats: "2 to 3 coats, light sand with 320 grit between coats. Finish with Jade Top Coat", colours: "Dark Teak", note: "Shake well before use. Do not apply outside if rain is expected within 24 hrs" },
   },
   {
     ...base, id: "jade-woodshield-top-coat", slug: "jade-woodshield-top-coat", name: "Jade Woodshield Top Coat (Gloss / Matt)", brand: "Jade",
@@ -306,7 +306,7 @@ export const REAL_PRODUCTS: Real[] = [
     colors: [{ name: "Burma Teak", hex: "#522D1D" }],
     shortDesc: "Water-based, eco-friendly stain and top coat in one from Colour Max Lanka (Australian technology). A self-levelling coat giving long-lasting beauty, durability, water resistance and colour retention for exterior and interior wood. Low VOC, UV protection, no added lead.",
     prices: { "4L": { colours: 18250 } },
-    specs: { surfaces: "Exterior & interior wood, fine sanded up to 180 grit", dilution: "1st coat 10% to 20% water; 2nd coat 5% to 20% if needed", recoat: "1 to 2 hrs", coverage: "10 to 11 sq. m per litre", coats: "2 to 3 coats, light sand with 320 grit between coats", note: "Re-applying every 1½ years gives a service life of up to 6 years. Do not apply if rain is expected within 24 hrs" },
+    specs: { surfaces: "Exterior & interior wood, fine sanded up to 180 grit", dilution: "1st coat 10% to 20% water; 2nd coat 5% to 20% if needed", recoat: "1 to 2 hrs", coverage: "10 to 11 sq. m per litre", coats: "2 to 3 coats, light sand with 320 grit between coats", colours: "Burma Teak", note: "Re-applying every 1½ years gives a service life of up to 6 years. Do not apply if rain is expected within 24 hrs" },
   },
   // ---------------- Enamel ----------------
   {

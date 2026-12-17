@@ -236,10 +236,11 @@ function ProductDetail({ product }: { product: Product }) {
                   ["Recoat drying time", product.specs.recoat],
                   ["Number of coats", product.specs.coats],
                   ["Available colours", product.specs.colours],
+                  ["Good to know", product.specs.note],
                 ] as const)
                   .filter(([, v]) => v)
                   .map(([k, v]) => (
-                    <div key={k}>
+                    <div key={k} className={k === "Good to know" ? "sm:col-span-2" : undefined}>
                       <dt className="text-[11px] font-bold uppercase tracking-wider text-[#0F172A]/55">{k}</dt>
                       <dd className="mt-0.5 text-[#0F172A]">{v}</dd>
                     </div>
