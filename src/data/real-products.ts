@@ -265,6 +265,22 @@ export const REAL_PRODUCTS: Real[] = [
     specs: { surfaces: "Exterior timber, over AM549 stain or bare sanded wood", dilution: "20% to 30% clean drinking water", recoat: "1 to 4 hrs depending on weather", coverage: "90 to 125 g per sq. m per coat", coats: "2 coats. Light sand with 320 grit between coats", colours: "Gloss & Matt" },
   },
   {
+    ...base, id: "nippon-wb-wood-stain", slug: "nippon-water-based-wood-stain", name: "Nippon Paint Water-Based Wood Stain", brand: "Nippon Paint",
+    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Wood Stain", image: "/images/products/nippon-wb-wood-stain.webp", sizes: ["4L"],
+    colors: [{ name: "Teak", hex: "#9A5B2E" }, { name: "Mahogany", hex: "#602F20" }, { name: "Walnut", hex: "#4D3426" }],
+    shortDesc: "Premium water-based wood stain from Nippon Paint (Japanese technology) in a wide range of colours. High quality transparent pigments enhance the natural beauty of wood and act as a barrier to UV rays that cause discolouration and decay. Anti-fungal, water repellent and lead safe.",
+    specs: { surfaces: "Interior & exterior wood. Sand with 80, 120 then 180 grit; fill gaps with Nippon Wood Putty", dilution: "Ready to use", recoat: "4 to 5 hrs", coverage: "140 to 150 sq. ft. per litre per coat", coats: "2 coats (more to darken), light sand with 400 grit between coats. Finish with 2 coats of Nippon Water-Based Exterior Top Coat", note: "Brush, cloth rag or spray. Stir well before use; colours can be mixed for a custom shade" },
+  },
+  {
+    ...base, id: "nippon-wb-exterior-top-coat", slug: "nippon-water-based-exterior-top-coat", name: "Nippon Paint Water-Based Exterior Top Coat (Gloss / Matt)", brand: "Nippon Paint",
+    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Top Coat", image: "/images/products/nippon-wb-exterior-top-coat.webp", sizes: ["500ml", "1L", "2.5L", "5L"],
+    colors: [{ name: "Gloss", hex: "#F5F0E6" }, { name: "Matt", hex: "#E5E0D6" }],
+    shortDesc: "Premium water-based clear top coat from Nippon Paint that protects and enhances the natural beauty of interior and exterior wood. Resistant to UV, rain and sea breeze; no cracks, peeling or fading. Environmentally friendly and easy to apply.",
+    prices: { "5L": { colours: 34150 }, "2.5L": { colours: 17520 }, "1L": { colours: 7520 }, "500ml": { colours: 3940 } },
+    discountPct: 30,
+    specs: { surfaces: "Interior & exterior wood sanded up to 180 grit, over Nippon Water-Based Wood Stain", dilution: "20% to 30% clean water", recoat: "4 to 5 hrs", coverage: "140 to 160 sq. ft. per litre per coat", coats: "2 coats, light sand with 400 grit between coats", colours: "Gloss & Matt" },
+  },
+  {
     ...base, id: "jade-woodshield-wood-stain", slug: "jade-woodshield-wood-stain", name: "Jade Woodshield Interior & Exterior Wood Stain", brand: "Jade",
     category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Wood Stain", image: "/images/products/jade-woodshield-wood-stain.webp", sizes: ["500ml", "1L", "4L"],
     colors: [{ name: "Dark Teak", hex: "#5A3220" }],
