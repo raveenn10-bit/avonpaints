@@ -80,8 +80,8 @@ export function SearchSuggest({
                     <span className="block truncate text-sm font-semibold text-[#0F172A]">{p.name}</span>
                     <span className="block truncate text-xs text-[#0F172A]/55">
                       {p.brand} · {p.subCategory || p.category}
-                      {price != null && <> · <span className="font-semibold text-[#0A2463]">from {lkr(price)}</span></>}
                     </span>
+                    {price != null && <span className="block text-xs font-semibold text-[#0A2463]">from {lkr(price)}</span>}
                   </span>
                   <ArrowUpRight className="h-4 w-4 flex-none text-[#0F172A]/35" />
                 </Link>
