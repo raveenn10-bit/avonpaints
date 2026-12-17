@@ -223,9 +223,17 @@ export const REAL_PRODUCTS: Real[] = [
     discountPct: 30,
   },
   {
+    ...base, id: "dulux-woodguard-topcoat", slug: "dulux-woodguard-water-based-topcoat", name: "Dulux WoodGuard Water-Based Exterior & Interior Topcoat", brand: "Dulux",
+    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Top Coat", image: PENDING, sizes: ["500ml", "1L", "4L"], colors: [{ name: "Gloss (70%)", hex: "#F5F0E6" }, { name: "Semi Gloss (30%)", hex: "#EDE6D8" }, { name: "True Matt", hex: "#E5E0D6" }],
+    shortDesc: "Diamond Tough water-based clear topcoat that protects interior and exterior wood from household stains, chemicals, abrasion and rain water. Low odour and environmentally friendly.",
+    prices: { "4L": { colours: 34465 }, "1L": { colours: 10245 }, "500ml": { colours: 5295 } },
+    discountPct: 30,
+    specs: { surfaces: "Well prepared smooth wood", dilution: "4 parts product, 1 part water (20%)", recoat: "30 mins", coverage: "Up to 150 sq. ft. per litre", coats: "2 coats, brush or spray (one pass per coat when spraying)", colours: "Gloss (70%), Semi Gloss (30%) & True Matt (10%)" },
+  },
+  {
     ...base, id: "dulux-woodguard-deck-protector", slug: "dulux-woodguard-deck-furniture-protector", name: "Dulux WoodGuard Water-Based Exterior Deck & Furniture Protector", brand: "Dulux",
     category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Wood Protection", image: PENDING, sizes: ["500ml", "1L", "4L"],
-    colors: [{ name: "Sunflower", hex: "#C88332" }, { name: "Burma Teak", hex: "#522D1D" }, { name: "Black Ash", hex: "#1A1A18" }],
+    colors: [{ name: "African Walnut", hex: "#6B3E26" }, { name: "Sunflower", hex: "#C88332" }, { name: "Burma Teak", hex: "#522D1D" }, { name: "Black Ash", hex: "#1A1A18" }],
     shortDesc: "3-in-1 sealer, stain and top coat — a highly abrasion-resistant water-based acrylic protector for timber decks, garden furniture and exterior timber facing high UV, salt spray and abrasion. The water-proofing film protects wood from decay, fungus and algae.",
     isOffer: true,
     prices: { "4L": { colours: 25415 }, "1L": { colours: 6880 }, "500ml": { colours: 4025 } },
@@ -233,12 +241,10 @@ export const REAL_PRODUCTS: Real[] = [
     specs: { surfaces: "Well prepared smooth wood", dilution: "4 parts product, 1 part water (20%) for 1st coat only. No dilution for the 2nd and 3rd coat", recoat: "30 mins", coverage: "Up to 240 sq. ft. per litre", coats: "3 coats, brush application recommended. Shake well before use", colours: "African Walnut, Sunflower, Antique Pine, Mahogany, Burma Teak, Dark Palisander, Black Ash, Teak, Jack" },
   },
   {
-    ...base, id: "dulux-woodguard-topcoat", slug: "dulux-woodguard-water-based-topcoat", name: "Dulux WoodGuard Water-Based Exterior & Interior Topcoat", brand: "Dulux",
-    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Top Coat", image: PENDING, sizes: ["500ml", "1L", "4L"], colors: [{ name: "Gloss (70%)", hex: "#F5F0E6" }, { name: "Semi Gloss (30%)", hex: "#EDE6D8" }, { name: "True Matt", hex: "#E5E0D6" }],
-    shortDesc: "Diamond Tough water-based clear topcoat that protects interior and exterior wood from household stains, chemicals, abrasion and rain water. Low odour and environmentally friendly.",
-    prices: { "4L": { colours: 34465 }, "1L": { colours: 10245 }, "500ml": { colours: 5295 } },
-    discountPct: 30,
-    specs: { surfaces: "Well prepared smooth wood", dilution: "4 parts product, 1 part water (20%)", recoat: "30 mins", coverage: "Up to 150 sq. ft. per litre", coats: "2 coats, brush or spray (one pass per coat when spraying)", colours: "Gloss (70%), Semi Gloss (30%) & True Matt (10%)" },
+    ...base, id: "dulux-woodguard-pu-floor", slug: "dulux-woodguard-pu-floor-coating", name: "Dulux WoodGuard Water-Based Interior PU Floor Coating", brand: "Dulux",
+    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Floor Coating", image: PENDING, sizes: ["1L", "5L"], colors: [{ name: "Standard", hex: "#E5E7EB" }],
+    shortDesc: "Water-based PU coating for interior wooden floors.",
+    specs: { surfaces: "Well sanded smooth interior wooden surfaces", dilution: "1st coat with 20% water, 2nd & 3rd coat as is (no thinning)", recoat: "1 to 4 hrs depending on weather", coverage: "Up to 150 sq. ft. per litre" },
   },
   {
     ...base, id: "jat-sayerlack-wb-wood-stain", slug: "jat-sayerlack-water-based-wood-stain", name: "JAT Sayerlack Water-Based Penetrative & Preservative Wood Stain (AM549)", brand: "JAT Paints",
@@ -259,14 +265,6 @@ export const REAL_PRODUCTS: Real[] = [
     specs: { surfaces: "Exterior timber, over AM549 stain or bare sanded wood", dilution: "20% to 30% clean drinking water", recoat: "1 to 4 hrs depending on weather", coverage: "90 to 125 g per sq. m per coat", coats: "2 coats. Light sand with 320 grit between coats", colours: "Gloss & Matt" },
   },
   {
-    ...base, id: "jade-woodshield-all-in-one", slug: "jade-woodshield-all-in-one", name: "Jade Woodshield All in One (Stain + Top Coat)", brand: "Jade",
-    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Wood Protection", image: "/images/products/jade-woodshield-all-in-one.webp", sizes: ["4L"],
-    colors: [{ name: "Burma Teak", hex: "#522D1D" }],
-    shortDesc: "Water-based, eco-friendly stain and top coat in one from Colour Max Lanka (Australian technology). A self-levelling coat giving long-lasting beauty, durability, water resistance and colour retention for exterior and interior wood. Low VOC, UV protection, no added lead.",
-    prices: { "4L": { colours: 18250 } },
-    specs: { surfaces: "Exterior & interior wood, fine sanded up to 180 grit", dilution: "1st coat 10% to 20% water; 2nd coat 5% to 20% if needed", recoat: "1 to 2 hrs", coverage: "10 to 11 sq. m per litre", coats: "2 to 3 coats, light sand with 320 grit between coats", note: "Re-applying every 1½ years gives a service life of up to 6 years. Do not apply if rain is expected within 24 hrs" },
-  },
-  {
     ...base, id: "jade-woodshield-wood-stain", slug: "jade-woodshield-wood-stain", name: "Jade Woodshield Interior & Exterior Wood Stain", brand: "Jade",
     category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Wood Stain", image: "/images/products/jade-woodshield-wood-stain.webp", sizes: ["500ml", "1L", "4L"],
     colors: [{ name: "Dark Teak", hex: "#5A3220" }],
@@ -285,10 +283,12 @@ export const REAL_PRODUCTS: Real[] = [
     specs: { surfaces: "Interior & exterior wood, over Jade Wood Stain", dilution: "Exterior: 3 parts paint to 1 part water. Interior: 9 parts paint to 1 part water", recoat: "2 hrs", coverage: "9 to 10 sq. m per litre", coats: "2 coats, light sand with 320 grit between coats", colours: "Gloss & Matt", note: "Re-applying the exterior top coat every 1½ years gives a service life of up to 6 years. Do not apply outside if rain is expected within 24 hrs" },
   },
   {
-    ...base, id: "dulux-woodguard-pu-floor", slug: "dulux-woodguard-pu-floor-coating", name: "Dulux WoodGuard Water-Based Interior PU Floor Coating", brand: "Dulux",
-    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Floor Coating", image: PENDING, sizes: ["1L", "5L"], colors: [{ name: "Standard", hex: "#E5E7EB" }],
-    shortDesc: "Water-based PU coating for interior wooden floors.",
-    specs: { surfaces: "Well sanded smooth interior wooden surfaces", dilution: "1st coat with 20% water, 2nd & 3rd coat as is (no thinning)", recoat: "1 to 4 hrs depending on weather", coverage: "Up to 150 sq. ft. per litre" },
+    ...base, id: "jade-woodshield-all-in-one", slug: "jade-woodshield-all-in-one", name: "Jade Woodshield All in One (Stain + Top Coat)", brand: "Jade",
+    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Wood Protection", image: "/images/products/jade-woodshield-all-in-one.webp", sizes: ["4L"],
+    colors: [{ name: "Burma Teak", hex: "#522D1D" }],
+    shortDesc: "Water-based, eco-friendly stain and top coat in one from Colour Max Lanka (Australian technology). A self-levelling coat giving long-lasting beauty, durability, water resistance and colour retention for exterior and interior wood. Low VOC, UV protection, no added lead.",
+    prices: { "4L": { colours: 18250 } },
+    specs: { surfaces: "Exterior & interior wood, fine sanded up to 180 grit", dilution: "1st coat 10% to 20% water; 2nd coat 5% to 20% if needed", recoat: "1 to 2 hrs", coverage: "10 to 11 sq. m per litre", coats: "2 to 3 coats, light sand with 320 grit between coats", note: "Re-applying every 1½ years gives a service life of up to 6 years. Do not apply if rain is expected within 24 hrs" },
   },
   // ---------------- Enamel ----------------
   {
