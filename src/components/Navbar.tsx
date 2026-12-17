@@ -18,6 +18,7 @@ const MENU_GROUPS = [
 
 const CAT_COUNTS = Object.fromEntries(CATEGORIES.map((c) => [c.slug, PRODUCTS.filter((p) => p.categorySlug === c.slug).length]));
 import { BrandLogo } from "./BrandLogo";
+import { SearchSuggest } from "./SearchSuggest";
 import { useCart } from "@/lib/cart-context";
 import { buildWhatsAppUrl } from "@/lib/config";
 
@@ -254,23 +255,27 @@ export function Navbar() {
       <AnimatePresence>
       {searchOpen && (
         <motion.div
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: "auto", opacity: 1 }}
-          exit={{ height: 0, opacity: 0 }}
-          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="overflow-hidden border-t border-[#0A2463]/10 bg-[#F4F7FC]"
+          initial={{ y: -8, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -8, opacity: 0 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-40 border-t border-[#0A2463]/10 bg-[#F4F7FC]"
         >
         <div className="px-4 py-3">
           <form onSubmit={handleSearch} className="mx-auto flex max-w-2xl gap-2">
+            <div className="relative w-full">
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              autoComplete="off"
               aria-label="Search products"
               placeholder="Search Dulux, Multilac, wall filler, brushes, waterproofing..."
               className="w-full rounded-xl border border-[#0A2463]/15 bg-white px-4 py-2.5 text-sm text-[#0F172A] placeholder:text-[#0F172A]/45 focus:outline-none focus:ring-2 focus:ring-[#FFC20E]"
               autoFocus
             />
+            <SearchSuggest query={query} open onPick={() => { setSearchOpen(false); setQuery(""); }} />
+            </div>
             <button
               type="submit"
               className="rounded-xl bg-[#FFC20E] px-5 py-2.5 text-sm font-semibold text-[#0A2463] hover:bg-[#F5B400]"

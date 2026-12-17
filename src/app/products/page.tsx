@@ -7,6 +7,7 @@ import { BRANDS, CATEGORIES, type Product } from "@/data/catalog";
 import { useLiveProducts } from "@/lib/live-catalog";
 import { ProductCard } from "@/components/ProductCard";
 import { QuickViewModal } from "@/components/QuickViewModal";
+import { SearchSuggest } from "@/components/SearchSuggest";
 
 function ProductsContent() {
   const searchParams = useSearchParams();
@@ -19,6 +20,7 @@ function ProductsContent() {
   const [category, setCategory] = useState(initialCat);
   const [brand, setBrand] = useState(initialBrand);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [suggestOpen, setSuggestOpen] = useState(false);
 
   // Keep filters in sync when the URL changes (e.g. from the navbar dropdown).
   useEffect(() => {
@@ -58,10 +60,15 @@ function ProductsContent() {
             <input
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => { setQuery(e.target.value); setSuggestOpen(true); }}
+              onFocus={() => setSuggestOpen(true)}
+              onBlur={() => setSuggestOpen(false)}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === "Escape") { setSuggestOpen(false); (e.target as HTMLInputElement).blur(); } }}
+              autoComplete="off"
               placeholder="Search paints, tools..."
               className="w-full rounded-full border border-[#0A2463]/15 bg-white pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0A2463]"
             />
+            <SearchSuggest query={query} open={suggestOpen} onPick={() => setSuggestOpen(false)} className="sm:left-auto sm:w-[26rem]" />
           </div>
           <button
             type="button"
