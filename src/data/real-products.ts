@@ -214,6 +214,22 @@ export const REAL_PRODUCTS: Real[] = [
     specs: { surfaces: "Interior and exterior walls", recoat: "12 hrs", coverage: "210 sq. ft. per litre" },
   },
   {
+    ...base, id: "dulux-woodcare-wb-sanding-sealer", slug: "dulux-woodcare-water-based-sanding-sealer", name: "Dulux Woodcare Diamond Tough Water-Based Sanding Sealer", brand: "Dulux",
+    category: "Sanding Sealers", categorySlug: "sanding-sealers", subCategory: "Water-Based Sanding Sealer", image: PENDING, sizes: ["1L", "5L"], colors: [{ name: "Clear", hex: "#EDE6D8" }],
+    shortDesc: "Premium water-based sanding sealer for interior and exterior wood with excellent sealing, filling and sanding properties. Fast curing, very good barrier properties and increases the load-bearing capacity of wooden surfaces. Low odour and environmentally friendly.",
+    prices: { "5L": { colours: 30425 }, "1L": { colours: 6505 } },
+    discountPct: 30,
+    specs: { surfaces: "Interior & exterior wood sanded to a smooth finish (use Dulux Woodcare Grain Filler to fill grains)", dilution: "Up to 20% water depending on surface; can be tinted with Dulux Woodcare Water-Based Wood Stain", recoat: "30 mins between coats", coverage: "100 to 120 sq. ft. per litre", coats: "2 coats, brush or spray gun (one pass per coat when spraying)", note: "Stir well before use. Do not over-thin when mixing with water-based wood stain" },
+  },
+  {
+    ...base, id: "jade-woodshield-sanding-sealer", slug: "jade-woodshield-sanding-sealer", name: "Jade Woodshield Water-Based Sanding Sealer", brand: "Jade",
+    category: "Sanding Sealers", categorySlug: "sanding-sealers", subCategory: "Water-Based Sanding Sealer", image: PENDING, sizes: ["500ml", "1L", "4L"], colors: [{ name: "Clear", hex: "#EDE6D8" }],
+    shortDesc: "Water-based, eco-friendly premium wood sealer from Colour Max Lanka (Australian technology). Self-levelling filler, sander and primer with excellent sealing, filling, levelling and sanding properties for all types of wooden surfaces. Low VOC, UV protection, no added lead.",
+    prices: { "4L": { colours: 21740 }, "1L": { colours: 5550 }, "500ml": { colours: 3025 } },
+    discountPct: 25,
+    specs: { surfaces: "All wooden surfaces, fine sanded up to 180 grit and free of dust", dilution: "Thinning is not recommended", recoat: "1 to 2 hrs", coverage: "9 to 10 sq. m per litre", coats: "1 to 2 coats, sand each coat with 320 grit. Apply Jade Wood Stain first and finish with Jade Top Coat", colours: "Clear", note: "Shake well before use. Do not apply outside if rain is expected within 24 hrs" },
+  },
+  {
     ...base, id: "dulux-woodguard-stain", slug: "dulux-woodguard-water-based-stain", name: "Dulux WoodGuard Water-Based Exterior & Interior Stain", brand: "Dulux",
     category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Wood Stain", image: PENDING, sizes: ["500ml", "1L", "4L"],
     colors: [{ name: "Teak 121", hex: "#8F4929" }, { name: "Mahogany", hex: "#602F20" }, { name: "Jack", hex: "#A95924" }],
@@ -283,6 +299,14 @@ export const REAL_PRODUCTS: Real[] = [
     specs: { surfaces: "Interior & exterior wood sanded up to 180 grit, over Nippon Water-Based Wood Stain", dilution: "20% to 30% clean water", recoat: "4 to 5 hrs", coverage: "140 to 160 sq. ft. per litre per coat", coats: "2 coats, light sand with 400 grit between coats", colours: "Gloss & Matt" },
   },
   {
+    ...base, id: "jat-masters-wb-primer-exm1500", slug: "jat-masters-water-based-primer-exm1500", name: "JAT Masters Water-Based Primer for Interior & Exterior (EXM1500)", brand: "JAT Paints",
+    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Wood Primer", image: PENDING, sizes: ["500ml", "1L", "4L"], colors: [{ name: "Clear", hex: "#EDE6D8" }],
+    shortDesc: "Masters by JAT: a thixotropic, high-build clear water-based primer for interior and exterior wood with better filling and easy sanding. Ideal for garden furniture, doors, windows and interior woodwork.",
+    prices: { "4L": { colours: 32630 }, "1L": { colours: 8620 }, "500ml": { colours: 4790 } },
+    discountPct: 25,
+    specs: { surfaces: "Interior & exterior wood sanded up to 120 grit (80, 120); fill joints and nail holes with JAT Wood Putty, then sand with 180 grit", recoat: "1 to 4 hrs between coats (longer the better)", coverage: "100 g per sq. m", coats: "1 coat over 2 coats of WM5400 stain (50 g/m²), then 2 coats of WB top coat (interior SFM1200, exterior WZ87)", colours: "Clear", note: "Sand the primer with 320 grit; use 400 grit for stain and top coats" },
+  },
+  {
     ...base, id: "jade-woodshield-wood-stain", slug: "jade-woodshield-wood-stain", name: "Jade Woodshield Interior & Exterior Wood Stain", brand: "Jade",
     category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Wood Stain", image: "/images/products/jade-woodshield-wood-stain.webp", sizes: ["500ml", "1L", "4L"],
     colors: [{ name: "Dark Teak", hex: "#5A3220" }],
@@ -301,12 +325,27 @@ export const REAL_PRODUCTS: Real[] = [
     specs: { surfaces: "Interior & exterior wood, over Jade Wood Stain", dilution: "Exterior: 3 parts paint to 1 part water. Interior: 9 parts paint to 1 part water", recoat: "2 hrs", coverage: "9 to 10 sq. m per litre", coats: "2 coats, light sand with 320 grit between coats", colours: "Gloss & Matt", note: "Re-applying the exterior top coat every 1½ years gives a service life of up to 6 years. Do not apply outside if rain is expected within 24 hrs" },
   },
   {
+    ...base, id: "jade-woodshield-floor-top-coat", slug: "jade-woodshield-floor-top-coat", name: "Jade Woodshield Water-Based Floor Top Coat", brand: "Jade",
+    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Floor Coating", image: PENDING, sizes: ["500ml", "1L", "4L"], colors: [{ name: "Clear", hex: "#EDE6D8" }],
+    shortDesc: "Water-based, eco-friendly clear floor top coat from Colour Max Lanka for wooden floors. Self-levelling for long-lasting beauty, durability, water resistance and colour retention. Low VOC, UV protection, no added lead.",
+    prices: { "4L": { colours: 31150 }, "1L": { colours: 9540 }, "500ml": { colours: 5045 } },
+    discountPct: 25,
+    specs: { surfaces: "Wooden floors, over Jade Wood Stain / Sanding Sealer", dilution: "Interior: 9 parts paint to 1 part water. Exterior: 3 parts paint to 1 part water", recoat: "2 hrs", coverage: "9 to 10 sq. m per litre", coats: "2 coats, light sand with 320 grit between coats", colours: "Clear", note: "Do not apply outside if rain is expected within 24 hrs" },
+  },
+  {
     ...base, id: "jade-woodshield-all-in-one", slug: "jade-woodshield-all-in-one", name: "Jade Woodshield All in One (Stain + Top Coat)", brand: "Jade",
     category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Wood Protection", image: "/images/products/jade-woodshield-all-in-one.webp", sizes: ["4L"],
     colors: [{ name: "Burma Teak", hex: "#522D1D" }],
     shortDesc: "Water-based, eco-friendly stain and top coat in one from Colour Max Lanka (Australian technology). A self-levelling coat giving long-lasting beauty, durability, water resistance and colour retention for exterior and interior wood. Low VOC, UV protection, no added lead.",
     prices: { "4L": { colours: 18250 } },
     specs: { surfaces: "Exterior & interior wood, fine sanded up to 180 grit", dilution: "1st coat 10% to 20% water; 2nd coat 5% to 20% if needed", recoat: "1 to 2 hrs", coverage: "10 to 11 sq. m per litre", coats: "2 to 3 coats, light sand with 320 grit between coats", colours: "Burma Teak", note: "Re-applying every 1½ years gives a service life of up to 6 years. Do not apply if rain is expected within 24 hrs" },
+  },
+  {
+    ...base, id: "jade-masoguard-wet-look-paving-sealer", slug: "jade-masoguard-wet-look-paving-sealer", name: "Jade Masoguard Wet Look Paving Sealer", brand: "Jade",
+    category: "Floor Paints", categorySlug: "floor-paints", subCategory: "Paving Sealer", image: PENDING, sizes: ["500ml", "1L", "4L"], colors: [{ name: "Clear (Wet Look)", hex: "#D9D4CC" }],
+    shortDesc: "Water-based clear sealer from Jade (Colour Max Lanka) that gives paving stones and masonry a rich wet-look finish while protecting the surface.",
+    prices: { "4L": { colours: 19150 }, "1L": { colours: 4950 }, "500ml": { colours: 2725 } },
+    discountPct: 25,
   },
   // ---------------- Enamel ----------------
   {
