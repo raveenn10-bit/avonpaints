@@ -266,10 +266,12 @@ export const REAL_PRODUCTS: Real[] = [
   },
   {
     ...base, id: "nippon-wb-wood-stain", slug: "nippon-water-based-wood-stain", name: "Nippon Paint Water-Based Wood Stain", brand: "Nippon Paint",
-    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Wood Stain", image: "/images/products/nippon-wb-wood-stain.webp", sizes: ["4L"],
+    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Wood Stain", image: "/images/products/nippon-wb-wood-stain.webp", sizes: ["500ml", "1L", "4L"],
     colors: [{ name: "Teak", hex: "#9A5B2E" }, { name: "Mahogany", hex: "#602F20" }, { name: "Walnut", hex: "#4D3426" }],
     shortDesc: "Premium water-based wood stain from Nippon Paint (Japanese technology) in a wide range of colours. High quality transparent pigments enhance the natural beauty of wood and act as a barrier to UV rays that cause discolouration and decay. Anti-fungal, water repellent and lead safe.",
-    specs: { surfaces: "Interior & exterior wood. Sand with 80, 120 then 180 grit; fill gaps with Nippon Wood Putty", dilution: "Ready to use", recoat: "4 to 5 hrs", coverage: "140 to 150 sq. ft. per litre per coat", coats: "2 coats (more to darken), light sand with 400 grit between coats. Finish with 2 coats of Nippon Water-Based Exterior Top Coat", note: "Brush, cloth rag or spray. Stir well before use; colours can be mixed for a custom shade" },
+    prices: { "4L": { colours: 13130 }, "1L": { colours: 3460 }, "500ml": { colours: 1800 } },
+    discountPct: 30,
+    specs: { colours: "All colours, same price", surfaces: "Interior & exterior wood. Sand with 80, 120 then 180 grit; fill gaps with Nippon Wood Putty", dilution: "Ready to use", recoat: "4 to 5 hrs", coverage: "140 to 150 sq. ft. per litre per coat", coats: "2 coats (more to darken), light sand with 400 grit between coats. Finish with 2 coats of Nippon Water-Based Exterior Top Coat", note: "Brush, cloth rag or spray. Stir well before use; colours can be mixed for a custom shade" },
   },
   {
     ...base, id: "nippon-wb-exterior-top-coat", slug: "nippon-water-based-exterior-top-coat", name: "Nippon Paint Water-Based Exterior Top Coat (Gloss / Matt)", brand: "Nippon Paint",
