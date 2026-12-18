@@ -281,6 +281,15 @@ export const REAL_PRODUCTS: Real[] = [
     specs: { surfaces: "Exterior timber, over AM549 stain or bare sanded wood", dilution: "20% to 30% clean drinking water", recoat: "1 to 4 hrs depending on weather", coverage: "90 to 125 g per sq. m per coat", coats: "2 coats. Light sand with 320 grit between coats", colours: "Gloss & Matt" },
   },
   {
+    ...base, id: "jat-sayerlack-af6050-floor-coating", slug: "jat-sayerlack-af6050-wooden-floor-coating", name: "JAT Sayerlack AF6050 WB 2-Pack Self-Priming Wooden Floor Top Coat", brand: "JAT Paints",
+    category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Floor Coating", image: "/images/products/jat-sayerlack-af6050-floor-coating.webp", sizes: ["1L", "5L"],
+    colors: [{ name: "Clear", hex: "#EDE6D8" }],
+    shortDesc: "Italian Sayerlack AF6050: a water-based, 2-pack self-priming top coat made for timber floors. Acts as its own primer, so it goes straight onto sanded wood, and gives a hard-wearing clear finish for heavy foot traffic.",
+    prices: { "5L": { colours: 52500 }, "1L": { colours: 10760 } },
+    discountPct: 25,
+    specs: { surfaces: "Interior timber and parquet floors", colours: "Clear", note: "2-pack product: mix both components as directed on the pack before use" },
+  },
+  {
     ...base, id: "nippon-wb-wood-stain", slug: "nippon-water-based-wood-stain", name: "Nippon Paint Water-Based Wood Stain", brand: "Nippon Paint",
     category: "Water-Based Wood Coatings", categorySlug: "water-based-wood-coatings", subCategory: "Wood Stain", image: "/images/products/nippon-wb-wood-stain.webp", sizes: ["500ml", "1L", "4L"],
     colors: [{ name: "Teak", hex: "#9A5B2E" }, { name: "Mahogany", hex: "#602F20" }, { name: "Walnut", hex: "#4D3426" }],
@@ -343,9 +352,10 @@ export const REAL_PRODUCTS: Real[] = [
   {
     ...base, id: "jade-masoguard-wet-look-paving-sealer", slug: "jade-masoguard-wet-look-paving-sealer", name: "Jade Masoguard Wet Look Paving Sealer", brand: "Jade",
     category: "Floor Paints", categorySlug: "floor-paints", subCategory: "Paving Sealer", image: PENDING, sizes: ["500ml", "1L", "4L"], colors: [{ name: "Clear (Wet Look)", hex: "#D9D4CC" }],
-    shortDesc: "Water-based clear sealer from Jade (Colour Max Lanka) that gives paving stones and masonry a rich wet-look finish while protecting the surface.",
+    shortDesc: "Water-based, eco-friendly, hard-wearing masonry sealer from Jade (Colour Max Lanka) with a rich wet-look finish. Resists household chemicals, algae and fungal growth, efflorescence, dirt pickup, hot tyre marks and salt spray. Low VOC, UV protection, no added lead.",
     prices: { "4L": { colours: 19150 }, "1L": { colours: 4950 }, "500ml": { colours: 2725 } },
     discountPct: 25,
+    specs: { surfaces: "Interior & exterior bare masonry, concrete, paving, asbestos and clay surfaces, clean and dry", dilution: "1st coat: 4 parts sealer to 1 part water. 2nd coat: do not dilute", recoat: "Touch dry in 45 mins at 25°C; full cure up to 24 hrs (avoid heavy traffic)", coverage: "6 to 8 sq. m per litre", coats: "2 to 3 coats on porous surfaces, 2 on smooth. Low pressure spray, brush or roller", colours: "Clear (wet look)", note: "Shake well. Re-applying every year gives a service life of up to 5 years. Do not apply outside if rain is expected within 24 hrs" },
   },
   // ---------------- Enamel ----------------
   {
